@@ -59,7 +59,7 @@ L^c &= \operatorname{ReLU}\!\left(\sum_k \alpha_k^c A^k\right).
 \end{aligned}
 $$
 
-Trong đó `Z = h * w`, `alpha_k^c` nói mức gradient trung bình của scalar đích đối với kênh `k`, còn `L^c` là map thô sau tổng có trọng số và ReLU. Sau đó map thường được resize về kích thước input để quan sát. Công thức này là reconstruction sư phạm cho chương, không phải trích dẫn đã kiểm chứng từ paper Grad-CAM trong kho.
+Trong đó `Z = h * w`, `alpha_k^c` nói mức gradient trung bình của scalar đích đối với kênh `k`, còn `L^c` là map thô sau tổng có trọng số và ReLU. Sau đó map thường được resize về kích thước input để quan sát. Công thức này là reconstruction sư phạm cho chương, không phải trích dẫn đã đối chiếu với bài báo Grad-CAM gốc.
 
 Điểm quan trọng nằm ở chữ “đích”. Nếu đổi từ logit class lỗi sang xác suất sau softmax, loss, hoặc một score khác, đạo hàm thay đổi. Nếu đổi target layer, activation shape và ngữ nghĩa map thay đổi. Nếu đổi checkpoint, transform, chế độ `train/eval` hoặc normalization, kết quả cũng là một attribution khác. Vì thế provenance tối thiểu phải giữ `source_hash`, transform, tensor shape, model/checkpoint/run, scalar đích và layer name.
 
@@ -75,7 +75,7 @@ Thay bất kỳ đối số nào, câu hỏi thay đổi.
 
 ## Một bản đồ nhìn đúng vẫn có thể sai
 
-Minh muốn một ví dụ nhỏ đủ rõ để cả nhóm không tranh luận bằng trực giác. Tôi mở artifact cục bộ của . Harness Python tiêu chuẩn chạy trên hai feature map `2 x 2`, gradient khai báo, input và hệ số score được bịa sẵn. Nó tính một map Grad-CAM-like bằng trung bình gradient theo kênh, rồi tính occlusion một ô bằng cách thay ô đó bằng zero và đo chênh lệch score. Đây là phép thử an toàn trên máy cục bộ, không dùng checkpoint, dữ liệu hay target của project.
+Minh muốn một ví dụ nhỏ đủ rõ để cả nhóm không tranh luận bằng trực giác. Tôi mở một artifact cục bộ. Harness Python tiêu chuẩn chạy trên hai feature map `2 x 2`, gradient khai báo, input và hệ số score được bịa sẵn. Nó tính một map Grad-CAM-like bằng trung bình gradient theo kênh, rồi tính occlusion một ô bằng cách thay ô đó bằng zero và đo chênh lệch score. Đây là phép thử an toàn trên máy cục bộ, không dùng checkpoint, dữ liệu hay target của project.
 
 ### Tính thử từng ô
 
@@ -147,4 +147,4 @@ An vào phòng khi Minh đang điền provenance card.
 
 Tôi đóng ảnh heatmap lại. Màu đỏ đã trở về đúng vị trí của nó: một dấu hiệu để hỏi tiếp, không phải lời khai.
 
-Câu hỏi tiếp theo không còn là “vùng đỏ có đúng không?”. Một vùng attribution nhỏ có thể nằm trong một vùng tiếp nhận lớn hơn; ngược lại, map coarse có thể che mất quan hệ giữa những vùng xa nhau. Muốn biết CNN có thể tiếp nhận ngữ cảnh bao xa, chúng tôi phải tính receptive field lý thuyết và phân biệt nó với effective receptive field. phần đang xét sẽ bắt đầu từ khoảng cách đó.
+Câu hỏi tiếp theo không còn là “vùng đỏ có đúng không?”. Một vùng attribution nhỏ có thể nằm trong một vùng tiếp nhận lớn hơn; ngược lại, map coarse có thể che mất quan hệ giữa những vùng xa nhau. Muốn biết CNN có thể tiếp nhận ngữ cảnh bao xa, chúng tôi phải tính receptive field lý thuyết và phân biệt nó với effective receptive field. Chương sau sẽ bắt đầu từ khoảng cách đó.
