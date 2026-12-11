@@ -24,7 +24,7 @@ Ngòi bút xanh khựng lại. Nhát chặn của Huy kéo cả nhóm vào đún
 
 Trong Swin Transformer v1 (Liu et al., ICCV 2021), khác ViT cắt ngay patch `16×16`, ảnh RGB qua **Patch Partition `4×4`** không chồng lấn (`4×4×3 = 48` giá trị trên lưới `H/4 × W/4`), rồi qua **Linear Embedding** chiếu sang chiều ẩn `C` (`C = 96` ở **Swin-T**) kèm `LayerNorm` — tương đương `nn.Conv2d(3, C, kernel_size=4, stride=4)` theo sau bởi đổi trục `NHWC` và `LayerNorm` trong mã nguồn Microsoft và Torchvision. Xương sống gồm **4 stage phân cấp** (`H/4, H/8, H/16, H/32`; kênh `C, 2C, 4C, 8C`), khớp bộ tỉ lệ VGG/ResNet để gắn trực tiếp FPN hay U-Net (bước giảm phân giải `2×`, tăng kênh `2×` giữa các stage sẽ giải phẫu riêng ở buổi sau). Swin-T đặt `depths = [2, 2, 6, 2]` (`12` khối), `num_heads = [3, 6, 12, 24]` giữ cố định `d_h = C_s/h_s = 32`, `M = 7`, tỉ lệ mở rộng MLP `4`, và đọc đầu ra bằng **Global Average Pooling** trên Stage 4 thay cho `CLS`.
 
-Mốc tham khảo công bố (không phải dữ liệu hay phần cứng xưởng): Table 1(a) bài báo ghi Swin-T `224×224` khoảng `29M` tham số, `4,5G` FLOPs, `755,2 img/s` (V100), `81,3%` ImageNet-1K top-1; Torchvision `0.29` (`swin_t`, `IMAGENET1K_V1`) ghi `28.288.354` tham số, `4,49` GFLOPS, `min_size = 224×224`, `acc@1 = 81,474%`, `acc@5 = 95,776%`, `108,2 MB`, `Resize(232, BICUBIC) → CenterCrop(224)`.
+Mốc tham khảo công bố (không phải dữ liệu hay phần cứng xưởng): Table 1(a) bài báo ghi Swin-T `224×224` khoảng `29M` tham số, `4,5G` FLOPs, `755,2 img/s` (V100), `81,3%` ImageNet-1K top-1; Torchvision (`swin_t`, `IMAGENET1K_V1`) ghi `28.288.354` tham số, `4,49` GFLOPS, `min_size = 224×224`, `acc@1 = 81,474%`, `acc@5 = 95,776%`, `108,2 MB`, `Resize(232, BICUBIC) → CenterCrop(224)`.
 
 Cho đầu vào `(B, 3, 224, 224)` với `M = 7`, hợp đồng kích thước 4 stage trải ra gọn gàng:
 
@@ -39,7 +39,7 @@ Vì `224 = 32×7`, cả bốn lưới đều chia hết cho `M = 7`; riêng Stag
 
 Để chia `(B, H, W, C)` (`H = n_H·M`, `W = n_W·M`) thành lô cửa sổ mà giữ nguyên ô vuông `M×M`, **`window_partition`** bắt buộc tách 6 chiều rồi hoán vị trục: `view(B, n_H, M, n_W, M, C)` → **`permute(0, 1, 3, 2, 4, 5)`** → `.contiguous().view(B·n_win, M², C)`. Phép nghịch **`window_reverse`** dùng lại chính `permute(0, 1, 3, 2, 4, 5)` (tự nghịch đảo) để khôi phục `(B, H, W, C)`. Song ánh tọa độ chính xác giữa `(b, r, c)` và `(idx_win, t)` là:
 
-$$w_r = \lfloor r/M \rfloor,\; w_c = \lfloor c/M \rfloor,\; u = r \bmod M,\; v = c \bmod M,\quad \text{idx\_win} = (b\,n_H + w_r)n_W + w_c,\; t = uM + v$$
+$$w_r = \lfloor r/M \rfloor,\  w_c = \lfloor c/M \rfloor,\  u = r \bmod M,\  v = c \bmod M,\quad \text{idx\_win} = (b\ n_H + w_r)n_W + w_c,\  t = uM + v$$
 
 Nếu bỏ `permute` mà gọi thẳng `reshape(B·n_win, M², C)`, thứ tự bộ nhớ hàng ngang (*row-major*) sẽ gom `M²` phần tử nối tiếp dọc hàng rộng `W` thay vì ô vuông 2D — không hề báo lỗi shape.
 
@@ -117,7 +117,7 @@ Mười một giờ mười lăm, Linh vừa tới bàn thì Minh cầm bút đ�
 
 Tôi viết ngay dưới nét đỏ: gom token theo từng cửa sổ, ma trận tương tác toàn lưới $A_{\text{equiv}} \in \mathbb{R}^{hw \times hw}$ của W-MSA thuần có dạng **khối-chéo tuyệt đối** — mọi phần tử ngoài `n_win` khối `M²×M²` đều bằng `0`:
 
-$$A_{\text{equiv}} = \operatorname{diag}\!\bigl(A^{(0)},\; A^{(1)},\; \dots,\; A^{(n_{\text{win}}-1)}\bigr)$$
+$$A_{\text{equiv}} = \operatorname{diag}\bigl(A^{(0)},\  A^{(1)},\  \dots,\  A^{(n_{\text{win}}-1)}\bigr)$$
 
 Linh nối mắt xích quyết định: `LayerNorm` và `MLP` tác động **độc lập từng token (*position-wise*)**, còn tích của bao nhiêu ma trận khối-chéo cùng phân vùng vẫn là khối-chéo. Chồng `2`, `6` hay `100` khối `W-MSA + LN + MLP` thuần cố định, hai ô sát vách `(r, M - 1)` và `(r, M)` vẫn bị ngăn cách tuyệt đối:
 
@@ -144,7 +144,7 @@ Minh thở hắt, cười tự giễu nhìn nét đỏ bị cắt đôi: “Sậ
 
 ## Ranh giới kiểm chứng và đề bài cho bước tiếp theo
 
-Trước buổi họp ngắn với An, tôi ghi ranh giới kiểm chứng cho toàn bộ **Check A–D**: kịch bản thuần Python xác định trên `Python 3.15.2`, dùng lưới tổng hợp mã hóa tọa độ và trọng số đặt tay chưa huấn luyện, không randomness, không phải dữ liệu dự án hay benchmark phần cứng, và cố ý chưa cài dịch cửa sổ, mặt nạ che biên, bias vị trí tương đối hay gộp patch.
+Trước buổi họp ngắn với An, tôi ghi ranh giới kiểm chứng cho toàn bộ **Check A–D**: kịch bản thuần Python xác định trên Python, dùng lưới tổng hợp mã hóa tọa độ và trọng số đặt tay chưa huấn luyện, không randomness, không phải dữ liệu dự án hay benchmark phần cứng, và cố ý chưa cài dịch cửa sổ, mặt nạ che biên, bias vị trí tương đối hay gộp patch.
 
 Linh khóa nguyên trạng thái dự án: nguyên nhân gốc chưa xác định, lựa chọn mô hình để ngỏ, so sánh kiến trúc và kiểm định đóng góp trên dữ liệu dự án chưa chạy, F-19 vẫn thiếu ảnh gốc, nhãn chuẩn, nhật ký dự đoán cùng hình học camera, còn đo đạc hộp suy luận xưởng vẫn chưa thực thi.
 
