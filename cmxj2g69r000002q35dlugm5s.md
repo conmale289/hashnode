@@ -6,7 +6,7 @@ slug: ch-ng-1-ch-m-v-o-tri-u-ch-ng
 
 ---
 
-![Sơ đồ tách ảnh màu 4×4 pixel thành ba ma trận cường độ kênh Red, Green, Blue trong khoảng 0 đến 255](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/cf7dc80d-467f-4041-85a1-680834132e9f.png align="center")
+![Sơ đồ tách ảnh màu 4×4 pixel thành ba ma trận cường độ kênh Red, Green, Blue trong khoảng 0 đến 255](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/cf7dc80d-467f-4041-85a1-680834132e9f.png)
 
 *Biểu diễn ảnh số thành ba kênh cường độ R, G, B và ma trận pixel 4×4.*
 
@@ -75,7 +75,7 @@ Shape khi đó là `(1, 3, 2, 3)`: một ảnh, ba channel, hai hàng, ba cột.
 
 Đây không phải thao tác “duỗi phẳng rồi ép lại” tùy ý. Một phép reshape có thể giữ nguyên số phần tử mà ghép sai giá trị vào channel. Ví dụ, số `255` ở `hwc[0,0,0]` phải đến đúng `chw[0,0,0]`; số `20` ở `hwc[1,0,1]` phải đến `chw[1,1,0]`. Chỉ nhìn tổng cộng 18 số hoặc nhìn shape đích là chưa đủ. Ta cần kiểm tra ánh xạ tọa độ, một vài giá trị biết trước, hoặc phép đổi ngược.
 
-Artifact của chương thực hiện đúng bài toán nhỏ đó bằng Python thuần: tạo danh sách HWC tổng hợp, chuyển sang CHW, thêm batch NCHW, rồi kiểm tra shape, range và khả năng đổi ngược. Run ghi `PASS` trên Python 3.15.2, CPU, không dùng NumPy hay PyTorch. Quan sát này chỉ xác nhận bookkeeping của danh sách đồ chơi; nó không kiểm tra giải mã ảnh, chuẩn hóa, CNN hay dữ liệu dự án.
+Một đoạn mã nhỏ thực hiện đúng bài toán đó bằng Python thuần: tạo danh sách HWC tổng hợp, chuyển sang CHW, thêm batch NCHW, rồi kiểm tra shape, range và khả năng đổi ngược. Lần chạy thành công trên Python 3.15.2, CPU, không dùng NumPy hay PyTorch. Quan sát này chỉ xác nhận bookkeeping của danh sách đồ chơi; nó không kiểm tra giải mã ảnh, chuẩn hóa, CNN hay dữ liệu dự án.
 
 Quy tắc tổng quát vẫn dễ tính. Ảnh RGB cao 5, rộng 7 có thể có HWC `(5,7,3)` hoặc CHW `(3,5,7)`. Hai ảnh như vậy tạo NHWC `(2,5,7,3)` hoặc NCHW `(2,3,5,7)`. Nếu một toán tử chờ NCHW nhưng nhận NHWC, nó có thể đọc `H` như số channel, đọc `W` như chiều cao, rồi từ chối shape hoặc tính trên ý nghĩa trục sai, tùy toán tử.
 
