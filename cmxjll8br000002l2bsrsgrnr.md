@@ -10,7 +10,7 @@ slug: ch-ng-24-c-a-s-u-ti-n-c-a-swin
 
 *Phân vùng lưới đặc trưng thành các cửa sổ M×M không chồng lấn trong W-MSA và giới hạn giao tiếp qua biên.*
 
-Chín giờ rưỡi sáng thứ Ba, bảng trắng di động vẫn còn vệt mờ cột `14×14 × 768` của ViT-Base chiều qua. Tôi kẻ vạch dọc chia đôi bảng: bên trái là bốn tầng đơn tỉ lệ `1/16` của ViT-Base; bên phải là bốn bậc thang thu nhỏ của Swin-T từ `56×56 × 96` xuống `28×28 × 192`, `14×14 × 384`, `7×7 × 768`, kèm lưới ô `7×7` trên bậc đầu.
+Chín giờ rưỡi sáng thứ Ba, bảng trắng di động vẫn còn vệt mờ cột `14×14 × 768` của ViT-Base chiều qua. Tôi kẻ vạch dọc chia đôi bảng: bên trái là một cột phẳng duy nhất tỉ lệ `1/16` của ViT-Base, giữ nguyên qua mọi tầng; bên phải là bốn bậc thang thu nhỏ của Swin-T từ `56×56 × 96` xuống `28×28 × 192`, `14×14 × 384`, `7×7 × 768`, kèm lưới ô `7×7` trên bậc đầu.
 
 Minh cầm cà phê đứng sát lại, mắt sáng lên: “Patch `4×4` mịn gấp bốn lần ViT-B/16, có đủ bốn nấc `1/4, 1/8, 1/16, 1/32` hệt ResNet để gắn đầu phát hiện hay phân đoạn! Trên lưới `56×56`, cắt `64` cửa sổ `7×7` chạy riêng giảm ngay `64` lần bộ nhớ ma trận attention. Chỉ chia cửa sổ đều là vừa có đa tỉ lệ kiểu CNN vừa có Transformer nhẹ rồi còn gì.”
 
