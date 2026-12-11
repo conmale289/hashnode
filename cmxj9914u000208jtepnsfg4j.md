@@ -143,7 +143,7 @@ Minh cúi sát terminal, suýt chỉ vào số `4.779` rồi dừng lại lúc t
 Về các biến thể vị trí, ViT dùng bảng learned 1-D theo thứ tự raster: gọn khi cộng vào chuỗi nhưng nén khoảng cách 2-D thành chỉ số 1-D, khiến cuối hàng trên kề đầu hàng dưới. Transformer gốc giới thiệu sinusoidal encoding xác định theo sin/cos:
 
 $$
-\operatorname{PE}(\text{pos}, 2i) = \sin\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right), \qquad \operatorname{PE}(\text{pos}, 2i+1) = \cos\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right).
+\operatorname{PE}(\text{pos}, 2i) = \sin\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right), \qquad \operatorname{PE}(\text{pos}, 2i+1) = \cos\left(\frac{\text{pos}}{10000^{2i / d_{\text{model}}}}\right).
 $$
 
 Các tần số đa thang giúp không cần học bảng; khả năng ngoại suy chuỗi dài hơn là động cơ của tác giả chứ không phải bảo đảm phổ quát, và công thức không tự biến chỉ số 1-D thành tọa độ 2-D. Ngoài ra còn có mã hóa tuyệt đối 2-D và vị trí tương đối (đưa khoảng cách cặp token vào điểm attention).
