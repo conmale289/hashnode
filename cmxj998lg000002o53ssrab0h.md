@@ -118,7 +118,7 @@ Minh hạ bút. “Ở `384, P=16`, MACs mới tăng `3,16×` mà `A` đã vọt
 
 “Đúng một nửa — và nửa còn lại là chỗ rất dễ sập bẫy,” Huy đáp.
 
-Trước hết là **cạm bẫy `need_weights=True` của `torch.nn.MultiheadAttention`**. Tài liệu PyTorch 2.15 nêu rõ lớp này chỉ mở đường gọi `scaled_dot_product_attention()` (SDPA) tối ưu khi đặt tường minh **`need_weights=False`**; mặc định `need_weights=True` buộc cấp phát và trả về `attn_output_weights` cỡ `(N_batch, L, S)` hoặc `(N_batch, num_heads, L, S)` khi `average_attn_weights=False` (PyTorch dùng `N` cho batch, `L, S` cho độ dài chuỗi). Các builder `vit_b_16` đến `vit_h_14` trong Torchvision 0.29 cũng phụ thuộc phiên bản và backend, không tự bảo đảm bộ nhớ hay tốc độ trên máy đích.
+Trước hết là **cạm bẫy `need_weights=True` của `torch.nn.MultiheadAttention`**. Tài liệu PyTorch nêu rõ lớp này chỉ mở đường gọi `scaled_dot_product_attention()` (SDPA) tối ưu khi đặt tường minh **`need_weights=False`**; mặc định `need_weights=True` buộc cấp phát và trả về `attn_output_weights` cỡ `(N_batch, L, S)` hoặc `(N_batch, num_heads, L, S)` khi `average_attn_weights=False` (PyTorch dùng `N` cho batch, `L, S` cho độ dài chuỗi). Các builder `vit_b_16` đến `vit_h_14` trong Torchvision cũng phụ thuộc phiên bản và backend, không tự bảo đảm bộ nhớ hay tốc độ trên máy đích.
 
 Tôi ghi nhanh đoạn mã tự chứa chốt công thức kế toán cùng công tắc `need_weights=False` *(chỉ minh họa sư phạm, không phải benchmark phần cứng)*:
 
