@@ -152,7 +152,7 @@ Linh đọc trước quy tắc diễn giải. Nếu lỗi gãy gần RF, mất k
 
 “Thì project question đổi,” tôi nói. “Ta không được mượn một toy sweep để tạo ra long-range need.” F-19 vẫn chưa có full input, khoảng cách đo được, nhãn tham chiếu và protocol đủ khóa. Không có accuracy, latency, occlusion result hay architecture comparison nào được đo trong chương này.
 
-Linh nhắc terminal. Hai lần chạy lab cho stdout giống byte-for-byte; cmp kết thúc với exit 0, stderr rỗng và môi trường ghi Python 3.15.2. Những quan sát đó nói artifact tái lập; chúng không biến assertions hand-set thành số đo model.
+Linh nhắc terminal. Hai lần chạy lab cho stdout giống byte-for-byte; cmp kết thúc với exit 0, stderr rỗng và môi trường ghi Python. Những quan sát đó nói artifact tái lập; chúng không biến assertions hand-set thành số đo model.
 
 Tôi dán nhãn ngay cạnh terminal: “hand-set synthetic construction; no training; not project data; does not measure F-19 or choose an architecture.” Nhãn dài đến mức Minh phải dịch bàn phím sang bên, nhưng nó ngăn một lỗi biên tập rất dễ xảy ra: vài con số sạch sẽ trông giống kết quả benchmark nếu bị tách khỏi hoàn cảnh tạo ra chúng.
 
