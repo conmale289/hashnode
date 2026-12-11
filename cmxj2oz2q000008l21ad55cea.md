@@ -27,7 +27,7 @@ Linh không cho chúng tôi bắt đầu bằng model. Cô viết lên bảng:
 Chúng tôi lập hypothesis ledger:
 
 | Mã | Giả thuyết | Observable | Test/control | Falsifier | Trạng thái |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | H-data | Capture/transform tạo khác biệt | tensor contract lệch theo source | source-linked input, transform cố định | tensor khớp dưới control | chưa chạy |
 | H-label | Reference label/taxonomy không ổn định | disagreement theo policy/version | adjudication record | label policy nhất quán | chưa rõ |
 | H-split | Group/time dependence | overlap hoặc shift có cấu trúc | split manifest | không overlap dưới định nghĩa đã khóa | chưa chạy |
@@ -60,4 +60,4 @@ An đến trước giờ chốt. “Biên bản này cho tôi quyết định đ
 
 “Chưa,” tôi nói. “Nó cho ta biết điều kiện để một baseline sau đó có thể được so sánh.”
 
-Minh nhận việc chuẩn bị artifact cho baseline ở chương sau. Linh giữ quyền duyệt falsifier và schema evidence. Huy vẫn chưa có model-boundary trace; chúng tôi không cho anh biết một kết quả chưa tồn tại. An nhận một mốc có điều kiện thay vì phần trăm được bịa.
+Minh nhận việc chuẩn bị artifact cho baseline. Linh giữ quyền duyệt falsifier và schema evidence. Huy vẫn chưa có model-boundary trace; chúng tôi không cho anh biết một kết quả chưa tồn tại. An nhận một mốc có điều kiện thay vì phần trăm được bịa.
