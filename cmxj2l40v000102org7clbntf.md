@@ -67,7 +67,7 @@ $$
 
 Nếu hai người cùng gán 5 trong 6 mục, `p_o = 5/6`. Đó là một mô tả hữu ích nhưng chưa cho biết đồng thuận có vượt mức ngẫu nhiên hay không. Các hệ số hiệu chỉnh cơ hội như Cohen’s kappa hay alpha có giả định riêng; lựa chọn hệ số phụ thuộc đơn vị annotation, số lớp, cách chọn mẫu và thiết kế reviewer. Một survey về inter-coder agreement nhấn mạnh rằng agreement coefficient không tự chứng minh validity: nhãn có thể đồng thuận cao vì mọi người cùng hiểu sai guideline, hoặc cùng gặp một view thiếu thông tin.
 
-Một phép tính toy đã chạy trong artifact của chương minh họa phần số học. Với sáu nhãn tổng hợp, ma trận nhầm lẫn có `TP=2`, `FN=1`, `FP=1`, `TN=2`; recall là `2/3`; hai mảng reviewer tổng hợp đồng ý `5/6`. Đây là kết quả thực của lần chạy cục bộ trên các mảng giả định được hard-code, nhưng không phải kết quả annotation dự án, benchmark hay đầu ra model. Sáu phần tử chỉ đủ để kiểm tra phép cộng và cách xếp ô.
+Một phép tính toy minh họa phần số học. Với sáu nhãn tổng hợp, ma trận nhầm lẫn có `TP=2`, `FN=1`, `FP=1`, `TN=2`; recall là `2/3`; hai mảng reviewer tổng hợp đồng ý `5/6`. Đây là kết quả thực của lần chạy cục bộ trên các mảng giả định được hard-code, nhưng không phải kết quả annotation dự án, benchmark hay đầu ra model. Sáu phần tử chỉ đủ để kiểm tra phép cộng và cách xếp ô.
 
 Để review có ý nghĩa, nên ghi trước:
 
