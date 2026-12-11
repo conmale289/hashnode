@@ -70,7 +70,7 @@ class MinimalPreLNViTBlock(nn.Module):
 
 Cả Transformer gốc (Vaswani et al., 2017, Hình 3–5) lẫn ViT (Mục 4.5, Hình 7/11, Phụ lục D.7) đều cho thấy các head cùng tầng có thể phân hóa mạnh: ở các tầng thấp của ViT, có head có `attention distance` rất nhỏ (gom cục bộ như tích chập sớm) đứng cạnh head gom toàn ảnh, trước khi mở rộng dần ở tầng sâu. Trung bình hóa mọi head sẽ xóa nhòa cấu trúc này.
 
-Bên ngoài câu chuyện, chúng tôi chạy một script Python thuần xác định (Python `3.15.2`, không randomness, đầu vào trực giao Walsh-Hadamard, trọng số đặt tay chưa huấn luyện). Trong **Check A** (`B=1, N=5 [CLS, p1..p4], D=8, h=2, d_h=4, d_ff=32, L=2`, Pre-LN `eps=1e-5`, GELU `erf`), toàn bộ 17 tensor trung gian ở hai tầng và đầu ra `y = LN(z_2[0])` (`[1, 8]`) khớp 100% shape. Sai số tổng hàng đạt `0,0` (L1) và `1,11e-16` (L2); đẳng thức phân rã cộng theo head đạt **`5,55e-17`** ở cả hai tầng. Tổng cột L1 lệch mạnh khỏi `1`: Head 0 `[0,4668; 2,4656; 1,1340; 0,4668; 0,4668]`, Head 1 `[0,4866; 0,4866; 0,4866; 0,9281; 2,6121]` (**`max_col_sum_dev = 1,6121`**, $\max|A-A^\top| = 0,8349$). Ở hàng `CLS` tầng 1, **Head 0** dồn **`0,9015`** vào `p1` (bốn token còn lại `0,0246`), **Head 1** dồn **`0,9179`** vào `p4` (còn lại `0,0205`), nhưng **`A_avg`** (`average_attn_weights=True`) ép phẳng xuống **`0,4610`** và **`0,4712`**, che sạch chuyên môn hóa từng head.
+Bên ngoài câu chuyện, chúng tôi chạy một script Python thuần xác định (Python `3.15.2`, không randomness, đầu vào trực giao Walsh-Hadamard, trọng số đặt tay chưa huấn luyện). Trong **Check A** (`B=1, N=5 [CLS, p1..p4], D=8, h=2, d_h=4, d_ff=32, L=2`, Pre-LN `eps=1e-5`, GELU `erf`), toàn bộ 17 tensor trung gian ở hai tầng và đầu ra `y = LN(z_2[0])` (`[1, 8]`) khớp 100% shape. Sai số tổng hàng đạt `0,0` (L1) và `1,11e-16` (L2); đẳng thức phân rã cộng theo head đạt **`5,55e-17`** ở cả hai tầng. Tổng cột L1 lệch mạnh khỏi `1`: Head 0 `[0,4668; 2,4656; 1,1340; 0,4668; 0,4668]`, Head 1 `[0,4866; 0,4866; 0,4866; 0,9281; 2,6121]` (**`max_col_sum_dev = 1,6121`**, $\max|A-A^\top| = 0{,}8349$). Ở hàng `CLS` tầng 1, **Head 0** dồn **`0,9015`** vào `p1` (bốn token còn lại `0,0246`), **Head 1** dồn **`0,9179`** vào `p4` (còn lại `0,0205`), nhưng **`A_avg`** (`average_attn_weights=True`) ép phẳng xuống **`0,4610`** và **`0,4712`**, che sạch chuyên môn hóa từng head.
 
 Minh gật gù: “Trung bình thế này hỏng thật. Vậy em soi riêng từng head. Nếu trong một head có ô chiếm bảy, tám mươi phần trăm trọng số `α`, thì ô ấy chắc chắn kéo `O_CLS` mạnh nhất rồi chứ?”
 
@@ -82,9 +82,9 @@ Minh gật gù: “Trung bình thế này hỏng thật. Vậy em soi riêng t�
 
 Đó là phát hiện cốt lõi của Kobayashi et al. (EMNLP 2020, *"Attention is Not Only a Weight"*): vì đầu ra attention là tổng vector $\sum_j \alpha_{ij}\,f(x_j)$ (với $f(u_j) = V_j W^O$), đóng góp thực của token $j$ mang biên độ $\alpha_{ij}\|f(u_j)\|_2$. Phân tích trên BERT cho thấy các token đặc biệt như `[CLS]` hay dấu câu thường có $\alpha_{ij}$ rất cao nhưng chuẩn $\|f(x_j)\|$ cực nhỏ — hoạt động như “van xả” (*no-op sink*) để thỏa tổng hàng softmax bằng `1` hơn là mang nội dung quyết định. Ngoài chuẩn vector, phép cộng còn chịu hiệu ứng **triệt tiêu theo hướng (signed cancellation)**: hai vector đóng góp lớn nhưng ngược dấu vẫn có thể tự triệt tiêu nhau khi cộng vào $O_i$.
 
-Trong **Check B** (`B=1, N=5, D=4, h=1, W^O = 0,5·H_4`, trọng số đặt tay chưa huấn luyện), đẳng thức $O_{\text{CLS}} = \sum_j \alpha_{\text{CLS},j}(V_j W^O)$ khớp $\|O_{\text{CLS}}\|_2 = 0,8627$ ở sai số **`5,55e-17`**, nhưng thứ hạng bị **đảo ngược hoàn toàn**:
+Trong **Check B** (`B=1, N=5, D=4, h=1, W^O = 0,5·H_4`, trọng số đặt tay chưa huấn luyện), đẳng thức $O_{\text{CLS}} = \sum_j \alpha_{\text{CLS},j}(V_j W^O)$ khớp $\|O_{\text{CLS}}\|_2 = 0{,}8627$ ở sai số **`5,55e-17`**, nhưng thứ hạng bị **đảo mạnh**:
 
-|Token `j`|Logit $S_{\text{CLS},j}$|Raw $\alpha_{\text{CLS},j}$|Hạng raw|$\|V_j W^O\|_2$|$\|\alpha_{\text{CLS},j}(V_j W^O)\|_2$|Hạng thực|
+|Token `j`|Logit $S_{\text{CLS},j}$|Raw $\alpha_{\text{CLS},j}$|Hạng raw|$\Vert V_j W^O\Vert_2$|$\Vert \alpha_{\text{CLS},j}(V_j W^O)\Vert_2$|Hạng thực|
 |---|---:|---:|---:|---:|---:|---:|
 |`p2`|`+3,0000`|**`0,7344`**|**#1**|`0,0800`|`0,0588`|**#2**|
 |`p4`|`+1,8000`|`0,2212`|**#2**|**`4,0000`**|**`0,8848`**|**#1** (`15,06×` `p2`)|
@@ -92,7 +92,7 @@ Trong **Check B** (`B=1, N=5, D=4, h=1, W^O = 0,5·H_4`, trọng số đặt tay
 |`p3`|`-1,8000`|`0,0060`|#4|`4,0000`|`0,0242`|#3|
 |`p1`|`-3,0000`|`0,0018`|#5|`0,0800`|`0,0001`|#5|
 
-`p2` dẫn đầu tuyệt đối về raw $\alpha = \mathbf{0,7344}$, nhưng vì $\|V_{p2} W^O\|_2 = 0,0800$ nên đóng góp hiệu dụng chỉ `0,0588` và gần trực giao với $O_{\text{CLS}}$ (**$\cos = \mathbf{0,0679}$**). Ngược lại, `p4` chỉ đứng nhì ở raw $\alpha = \mathbf{0,2212}$, nhưng nhờ $\|V_{p4} W^O\|_2 = \mathbf{4,0000}$, đóng góp thực vọt lên **`0,8848`** (**gấp `15,06×` lần `p2`**) và kéo hướng $O_{\text{CLS}}$ gần như trùng khít (**$\cos = \mathbf{0,9975}$**), đảo sạch thứ hạng từ `p2 > p4 > CLS > p3 > p1` thành `p4 > p2 > p3 > CLS > p1`.
+`p2` dẫn đầu tuyệt đối về raw $\alpha = \mathbf{0{,}7344}$, nhưng vì $\|V_{p2} W^O\|_2 = 0{,}0800$ nên đóng góp hiệu dụng chỉ `0,0588` và gần trực giao với $O_{\text{CLS}}$ (**$\cos = \mathbf{0{,}0679}$**). Ngược lại, `p4` chỉ đứng nhì ở raw $\alpha = \mathbf{0{,}2212}$, nhưng nhờ $\|V_{p4} W^O\|_2 = \mathbf{4{,}0000}$, đóng góp thực vọt lên **`0,8848`** (**gấp `15,06×` lần `p2`**) và kéo hướng $O_{\text{CLS}}$ gần như trùng khít (**$\cos = \mathbf{0{,}9975}$**), đảo mạnh thứ hạng từ `p2 > p4 > CLS > p3 > p1` thành `p4 > p2 > p3 > CLS > p1`.
 
 Minh nhìn hai cột hạng đảo ngược rồi bật cười khẽ. “Thảo nào… `p2` sáng `73%` hóa ra chỉ là van xả của softmax, còn `p4` `22%` lại kéo đứt đầu ra. Y hệt hồi trước mình nhìn màu đỏ trên bản đồ nhiệt CNN rồi tự tin khoanh lỗi.” Cậu nheo mắt hỏi ngược: “Thế trọng số attention toàn là nhiễu vô nghĩa à? Mình soi làm gì?”
 
@@ -104,7 +104,7 @@ Ba giờ chiều, tôi vẽ thêm tầng thứ hai lên bảng. Trong khối Pre
 
 Vì thế, khi vẽ bản đồ từ `CLS` về ảnh gốc (Hình 6 và Hình 14), tác giả ViT không dùng raw `A` đơn lẻ mà áp dụng **Attention Rollout** của Abnar & Zuidema (ACL 2020) — *lưu ý chi tiết tra cứu gốc: chú thích Hình 6 trong bài ViT trỏ sang Phụ lục D.7 (vốn nói về Attention Distance), còn mô tả Attention Rollout thực tế nằm ở Phụ lục D.8*. Để tính cả đường tắt identity $I$ song song với trung bình head $A_{\text{avg}}^{(l)}$, Rollout trộn `0,5 / 0,5` rồi nhân đệ quy qua các tầng (cùng đề xuất **Attention Flow** kiểu *max-flow*, cả hai đạt tương quan tốt hơn raw attention khi so với ablation và input-gradient):
 
-$$\tilde{A}^{(l)} = 0,5\,A_{\text{avg}}^{(l)} + 0,5\,I, \qquad R^{(0)} = I, \qquad R^{(l)} = \tilde{A}^{(l)}\,R^{(l-1)}$$
+$$\tilde{A}^{(l)} = 0{,}5\,A_{\text{avg}}^{(l)} + 0{,}5\,I, \qquad R^{(0)} = I, \qquad R^{(l)} = \tilde{A}^{(l)}\,R^{(l-1)}$$
 
 Nhưng đặt cạnh khối Pre-LN ViT, Rollout vẫn mang bốn giới hạn cứng: cố định tỉ lệ `0,5 / 0,5` bất chấp tỉ số chuẩn thực $\|\operatorname{MSA}(\operatorname{LN}(z))\|/\|z\|$; lấy trung bình mọi head; mù trước `V`, `W^O`, triệt tiêu dấu, `LayerNorm` và `MLP (GELU)`; đồng thời không phụ thuộc lớp dự đoán (*class-agnostic*) và dễ bị làm phẳng khi sâu.
 
@@ -112,7 +112,7 @@ Nhưng đặt cạnh khối Pre-LN ViT, Rollout vẫn mang bốn giới hạn c�
 
 **Check C** kiểm chứng trên Pre-LN ViT 2 lớp (`N=5, D=8, h=2, d_ff=32, L=2`, sai số tổng hàng Rollout `2,22e-16` / `1,11e-16`), đối chiếu raw L1, raw L2 và Rollout với phép can thiệp xóa từng patch đầu vào ($z_0[j] \leftarrow \mathbf{0}$) đo $\Delta_j = \|y_{\text{orig}} - y_{\text{erased}}(j)\|_2$ ở **chế độ chính** (`wo_scale=1,0, mlp_amp_scale=0,65`) và **chế độ identity-residual chi phối** (`wo_scale=0,02, mlp_amp_scale=0,0`):
 
-|Patch|Chính L1 `A_avg`|Chính L2 `A_avg`|Chính Rollout `R`|Chính Xóa $\|\Delta y\|_2$|Res-Dom L1|Res-Dom L2|Res-Dom Rollout|Res-Dom Xóa $\|\Delta y\|_2$|
+|Patch|Chính L1 `A_avg`|Chính L2 `A_avg`|Chính Rollout `R`|Chính Xóa $\Vert \Delta y\Vert_2$|Res-Dom L1|Res-Dom L2|Res-Dom Rollout|Res-Dom Xóa $\Vert \Delta y\Vert_2$|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |`p1`|`0,0314` (#3)|**`0,5480`** (#1)|`0,1656` (#3)|`0,3997` (#3)|`0,0314` (#3)|**`0,9608`** (#1)|**`0,2584`** (#1)|`0,4336` (#1)|
 |`p2`|**`0,7636`** (#1)|`0,1030` (#4)|**`0,2620`** (#1)|`0,5712` (#2)|**`0,7636`** (#1)|`0,0008` (#4)|`0,2016` (#3)|`0,1502` (#2)|
