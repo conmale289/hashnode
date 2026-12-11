@@ -6,7 +6,7 @@ slug: ch-ng-8-kernel-nh-n-th-y-g
 
 ---
 
-![Sơ đồ tính tích chập 2D giữa ma trận đầu vào 5×5 và kernel lọc biên dọc 3×3 tạo feature map 3×3](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/2b891f66-665b-4067-8f31-aab7fe89a33a.png)
+![Sơ đồ tính tích chập 2D giữa ma trận đầu vào 5×5 và kernel lọc biên dọc 3×3 tạo feature map 3×3](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/2b891f66-665b-4067-8f31-aab7fe89a33a.png align="center")
 
 *Ví dụ số học phép tích chập 2D trượt kernel 3×3 trên đầu vào 5×5 tạo feature map 3×3.*
 
@@ -115,4 +115,4 @@ source bytes/hash -> transform/version -> tensor shape/dtype/range
 
 “Vậy ta đã biết vì sao máy bỏ sót chưa?”
 
-Tôi đóng bảng bằng một câu hỏi mới. Kernel không tự sinh ra kiến thức từ tên gọi “convolution”. Nó nhận một input, tạo feature map theo các trọng số hiện có, rồi chờ loss nói cho nó biết sai ở đâu. Chương sau sẽ lần theo forward, loss và gradient: bằng cách nào một con số lỗi quay ngược qua phép tính này để điều chỉnh kernel? Đó là bước tiếp theo, không phải kết luận đã có hôm nay.
+Tôi đóng bảng bằng một câu hỏi mới. Kernel không tự sinh ra kiến thức từ tên gọi “convolution”. Nó nhận một input, tạo feature map theo các trọng số hiện có, rồi chờ loss nói cho nó biết sai ở đâu. Để sau sẽ lần theo forward, loss và gradient: bằng cách nào một con số lỗi quay ngược qua phép tính này để điều chỉnh kernel? Đó là bước tiếp theo, không phải kết luận đã có hôm nay.
