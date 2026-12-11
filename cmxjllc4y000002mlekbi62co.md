@@ -32,7 +32,7 @@ $$\hat{z}^{l+1} = \operatorname{SW-MSA}\bigl(\operatorname{LN}(z^{l})\bigr) + z^
 
 Vì luân phiên từng cặp, mọi độ sâu stage trong họ Swin v1 đều chẵn — `{2, 2, 6, 2}` ở Swin-T và `{2, 2, 18, 2}` ở Swin-S/B/L. Với `1 ≤ s ≤ M - 1`, mọi đường biên cũ rơi lọt vào ruột cửa sổ dịch mới; chọn `s = ⌊M/2⌋` đặt biên cũ vào giữa (hoặc lệch ít nhất khi `M = 7` lẻ: `M - s = 4` ô bên trái/trên và `s = 3` ô bên phải/dưới).
 
-Tuy nhiên, cắt trực tiếp lưới dịch (*naive shifted partition*) đẩy số cửa sổ từ $\lceil h/M \rceil \times \lceil w/M \rceil$ lên $(\lceil h/M \rceil + 1) \times (\lceil w/M \rceil + 1)$ với tối đa **6 kích thước khác nhau** khi `M` lẻ (3 khi `M` chẵn): lõi `M×M`, bốn dải biên `M×s, M×(M-s), s×M, (M-s)×M` và bốn góc. Đệm `0` mọi mảnh nhỏ lên `M×M` gây lãng phí nặng khi lưới thu nhỏ. **Check A** kiểm toán độ phình trên 7 cấu hình lưới tổng hợp:
+Tuy nhiên, cắt trực tiếp lưới dịch (*naive shifted partition*) đẩy số cửa sổ từ $\lceil h/M \rceil \times \lceil w/M \rceil$ lên $(\lceil h/M \rceil + 1) \times (\lceil w/M \rceil + 1)$ với tối đa **6 kích thước khác nhau (tính theo số token mỗi cửa sổ)** khi `M` lẻ (3 khi `M` chẵn): lõi `M×M`, bốn dải biên `M×s, M×(M-s), s×M, (M-s)×M` và bốn góc. Đệm `0` mọi mảnh nhỏ lên `M×M` gây lãng phí nặng khi lưới thu nhỏ. **Check A** kiểm toán độ phình trên 7 cấu hình lưới tổng hợp:
 
 |Cấu hình `(H×W)`|`(M,s)`|Cửa sổ đều|Dịch ngây thơ|Phình (`+%`)|Token thực vs đệm|Rác padding|
 |---|---|---:|---:|---:|---:|---:|
