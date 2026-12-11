@@ -133,7 +133,7 @@ Linh mở bảng **Swin v1 Table 4**, nhấn mạnh đây **chỉ là benchmark 
 |`rel. pos. w/o app.` (`SoftMax(B)V`)|`79,3` / `94,7`|`48,2` / `41,9`|`44,1`|
 |**`rel. pos.` (Swin Eq. 4)**|**`81,3` / `95,6`**|**`50,5` / `43,7`**|**`46,1`**|
 
-“Chỉ `23.322` tham số (`0,0824%`) mà `rel. pos.` vượt `no pos.` **`+1,2% / +1,3 / +1,1 / +2,3`** và vượt `abs. pos.` **`+0,8% / +1,5 / +1,3 / +2,9`**,” Linh chỉ ra. “Nghịch lý: `abs. pos.` nhích `+0,4%` phân loại nhưng **làm hại** COCO (`-0,2`) và ADE20K (`-0,6`), còn `abs.+rel. pos.` tụt `-2,1` ADE20K (`46,1 → 44,0`) — nên Swin loại hẳn tọa độ tuyệt đối. Bỏ sạch `QK^T/√d` (`rel. pos. w/o app.`) vẫn đạt `44,1` mIoU cao hơn `abs. pos.` (`43,2`), khác với phép thử ViT-B/16 5-shot ở chương trước (một thí nghiệm và thước đo khác, không so trực tiếp với mIoU: `0,61382` khi bỏ vị trí vs `0,64206 / 0,64001 / 0,64032` giữa 1D, 2D và tương đối).”
+“Chỉ `23.322` tham số (`0,0824%`) mà `rel. pos.` vượt `no pos.` **`+1,2% / +1,3 / +1,1 / +2,3`** và vượt `abs. pos.` **`+0,8% / +1,5 / +1,3 / +2,9`**,” Linh chỉ ra. “Nghịch lý: `abs. pos.` nhích `+0,4%` phân loại nhưng **làm hại** COCO (`-0,2`) và ADE20K (`-0,6`), còn `abs.+rel. pos.` tụt `-2,1` ADE20K (`46,1 → 44,0`) — nên Swin loại hẳn tọa độ tuyệt đối. Bỏ sạch `QK^T/√d` (`rel. pos. w/o app.`) vẫn đạt `44,1` mIoU cao hơn `abs. pos.` (`43,2`), khác với phép thử ViT-B/16 5-shot ở Chương 21 (một thí nghiệm và thước đo khác, không so trực tiếp với mIoU: `0,61382` khi bỏ vị trí vs `0,64206 / 0,64001 / 0,64032` giữa 1D, 2D và tương đối).”
 
 ## Cố định `M` hay đổi `M`, méo bi-cubic và quyết định
 
