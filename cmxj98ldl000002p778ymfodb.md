@@ -68,7 +68,7 @@ $$
 
 Độ giảm là `1/8 = 0.125`. Khi trọng số B chạy qua `{0, 1/4, 1/2, 3/4, 1}`, accuracy tương ứng là `{19/20, 71/80, 33/40, 61/80, 7/10}`. Đây là phép tính mixture: cùng một hàm dự đoán, khác estimand. Nó không cho biết condition nào của dự án đã đổi.
 
-Các giá trị Check A là mô phỏng số học được script in dưới dạng phân số và decimal; stdout đã quan sát được, nhưng không có ô nào là accuracy của model dự án. Hai lần chạy lặp lại chỉ xác nhận output của script trùng byte-for-byte; Python dùng cho artifact là 3.15.2 và lần chạy chính exit 0.
+Các giá trị Check A là mô phỏng số học được script in dưới dạng phân số và decimal; stdout đã quan sát được, nhưng không có ô nào là accuracy của model dự án. Hai lần chạy lặp lại chỉ xác nhận output của script trùng byte-for-byte; Python dùng cho artifact và lần chạy chính exit 0.
 
 Nếu biết density source và target, ta có thể thử importance weighting với
 
