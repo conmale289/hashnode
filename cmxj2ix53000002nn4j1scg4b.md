@@ -135,4 +135,4 @@ Minh nhận việc truy nguồn gần camera hơn và tìm khóa nối giữa fr
 
 Khi Huy rời cuộc gọi, anh nhắn thêm một dòng: “Lần sau, cho tôi một request có trace hoặc ghi rõ là không có. Tôi cần biết tensor nào thật sự tới model.”
 
-phần đang xét chưa xác nhận decoder, channel order, crop, resize, normalization, checkpoint, camera setting, mismatch hay nguyên nhân. Nó chỉ làm được một việc cần thiết hơn một phỏng đoán: biến một candidate mơ hồ thành một hồ sơ có giới hạn, rồi chỉ ra mắt xích đầu tiên mà chúng tôi chưa thể chứng minh.
+Chương này chưa xác nhận decoder, channel order, crop, resize, normalization, checkpoint, camera setting, mismatch hay nguyên nhân. Nó chỉ làm được một việc cần thiết hơn một phỏng đoán: biến một candidate mơ hồ thành một hồ sơ có giới hạn, rồi chỉ ra mắt xích đầu tiên mà chúng tôi chưa thể chứng minh.
