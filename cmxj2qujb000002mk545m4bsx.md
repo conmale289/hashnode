@@ -65,7 +65,7 @@ Nếu `groups=1`, mỗi output channel có thể kết nối với toàn bộ in
 
 “Vậy kernel đã biết cạnh hay vết chưa?” Minh hỏi.
 
-“Chưa,” tôi đáp. Cross-correlation là forward operator. Kernel chỉ là tham số được điều chỉnh trong huấn luyện bằng loss và gradient; phần đang xét chưa có checkpoint, loss hay gradient của dự án. Câu hỏi kernel học thế nào để chín phần đang xét trả lời.
+“Chưa,” tôi đáp. Cross-correlation là forward operator. Kernel chỉ là tham số được điều chỉnh trong huấn luyện bằng loss và gradient; chương này chưa có checkpoint, loss hay gradient của dự án. Câu hỏi kernel học thế nào để chín chương sau trả lời.
 
 ## Ba núm điều khiển hình học
 
@@ -115,4 +115,4 @@ source bytes/hash -> transform/version -> tensor shape/dtype/range
 
 “Vậy ta đã biết vì sao máy bỏ sót chưa?”
 
-Tôi đóng bảng bằng một câu hỏi mới. Kernel không tự sinh ra kiến thức từ tên gọi “convolution”. Nó nhận một input, tạo feature map theo các trọng số hiện có, rồi chờ loss nói cho nó biết sai ở đâu. phần đang xét sẽ lần theo forward, loss và gradient: bằng cách nào một con số lỗi quay ngược qua phép tính này để điều chỉnh kernel? Đó là bước tiếp theo, không phải kết luận đã có hôm nay.
+Tôi đóng bảng bằng một câu hỏi mới. Kernel không tự sinh ra kiến thức từ tên gọi “convolution”. Nó nhận một input, tạo feature map theo các trọng số hiện có, rồi chờ loss nói cho nó biết sai ở đâu. Chương sau sẽ lần theo forward, loss và gradient: bằng cách nào một con số lỗi quay ngược qua phép tính này để điều chỉnh kernel? Đó là bước tiếp theo, không phải kết luận đã có hôm nay.
