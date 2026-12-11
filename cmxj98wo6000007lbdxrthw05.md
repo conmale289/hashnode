@@ -42,7 +42,7 @@ Tôi viết shape thành một đường đi, vì đây là nơi trực giác �
 
 $K_i^\top$ đổi $(n, d_k)$ thành $(d_k, n)$, nên tích điểm có $(n, n)$: mỗi hàng là một query, mỗi cột là một key. Nhân $A_i$ với $V_i$ trả về một vector value cho từng query. Khi $h \cdot d_v = d_{\text{model}}$, $W^O$ đưa chuỗi về chiều ban đầu. Đây là suy dẫn từ quy tắc nhân ma trận và công thức multi-head, không phải lời cam kết rằng head đã học một nhãn ngữ nghĩa cố định.
 
-Trong implementation, batch thêm một trục; view có an toàn hay không còn phụ thuộc thứ tự trục và layout. PyTorch 2.15 chia embed_dim thành embed_dim//num_heads, nên cấu hình chuẩn yêu cầu chia hết; batch_first chỉ đổi layout, còn average_attn_weights quyết định trả weight trung bình hay từng head. Đó là giới hạn API cụ thể, không phải định luật cho mọi thư viện.
+Trong implementation, batch thêm một trục; view có an toàn hay không còn phụ thuộc thứ tự trục và layout. PyTorch chia embed_dim thành embed_dim//num_heads, nên cấu hình chuẩn yêu cầu chia hết; batch_first chỉ đổi layout, còn average_attn_weights quyết định trả weight trung bình hay từng head. Đó là giới hạn API cụ thể, không phải định luật cho mọi thư viện.
 
 Huy bắt tôi đọc lại thuật toán như một chương trình, vì trong code, một phép transpose đặt sai chỗ có thể làm một sơ đồ đúng biến thành một tensor khác:
 
@@ -93,11 +93,11 @@ Lần này Minh không tranh luận. Cậu xóa câu “mỗi head là một qua
 
 Huy lấy ma trận số nguyên 3×4, view thành (2,3,2), rồi reshape về (3,4). Round-trip khớp exact; cấu hình $d_{\text{model}}$=4,h=3 bị reject vì không chia hết.
 
-Tôi tách parameter arithmetic khỏi runtime. Khi $d_k$=$d_v$=$d_{\text{model}}$/h, bốn projection Q, K, V và $W^O$ có tổng $4d_{\text{model}}^2$ weights; nếu mỗi projection có bias thì thêm $4d_{\text{model}}$. FFN hai linear có $2\,d_{\text{model}}\,d_{\text{ff}}$ weights và $d_{\text{ff}}+d_{\text{model}}$ bias. Đây là phép đếm dưới giả định equal-head, không phải benchmark framework.
+Tôi tách parameter arithmetic khỏi runtime. Khi $d_k$=$d_v$=$d_{\text{model}}$/h, bốn projection Q, K, V và $W^O$ có tổng $4d_{\text{model}}^2$ weights; nếu mỗi projection có bias thì thêm $4d_{\text{model}}$. FFN hai linear có $2\ d_{\text{model}}\ d_{\text{ff}}$ weights và $d_{\text{ff}}+d_{\text{model}}$ bias. Đây là phép đếm dưới giả định equal-head, không phải benchmark framework.
 
 Với $d_{\text{model}}$=512,h=8,$d_{\text{ff}}$=2048, stdout ghi MHA 1,048,576 weights và 2,048 bias; FFN 2,097,152 weights và 2,560 bias; cộng lại 3,145,728 không bias hoặc 3,150,336 có bias. Các số chưa gồm gain/bias của LayerNorm. Toy $d_{\text{model}}$=4,h=2,$d_{\text{ff}}$=8 cho MHA 64/80, FFN 64/76, block 128/156 không bias/có bias.
 
-MHA weights vẫn là 1,048,576 ở h=1,2,4,8,16 dưới giả định đó. Nhưng mỗi $A_i$ vẫn là $(n, n)$, softmax vẫn phải chạy, kernel và memory traffic vẫn phụ thuộc layout, dtype, batch, backend và phần cứng. Dense attention có complexity $O(n^2 d)$, FFN position-wise có $O(n\,d\,d_{\text{ff}})$; Big-O không phải mili-giây và cũng không phải peak memory.
+MHA weights vẫn là 1,048,576 ở h=1,2,4,8,16 dưới giả định đó. Nhưng mỗi $A_i$ vẫn là $(n, n)$, softmax vẫn phải chạy, kernel và memory traffic vẫn phụ thuộc layout, dtype, batch, backend và phần cứng. Dense attention có complexity $O(n^2 d)$, FFN position-wise có $O(n\ d\ d_{\text{ff}})$; Big-O không phải mili-giây và cũng không phải peak memory.
 
 Để không nhầm số, tôi tách một block thành ba lớp chi phí. Lớp thứ nhất là tham số được lưu: bốn ma trận vuông khi các projection ghép thành một linear lớn. Lớp thứ hai là activation tạm thời: Q, K, V, score và A, trong đó score/A có thể chứa n×n cho mỗi head hoặc được kernel xử lý theo tile. Lớp thứ ba là thời gian di chuyển và thực thi trên backend. Hai model có cùng số weights vẫn có thể dùng kernel khác, materialize score khác, hoặc giữ tensor sống lâu hơn. Đây là lý do Huy không chấp nhận cột “cost” đơn độc trong architecture card.
 
@@ -156,7 +156,7 @@ Check D xác nhận x+0=x, block pre-norm toy giữ (3,4)→(3,4), và MLP có t
 
 Huy thêm một cảnh báo cạnh các con số: một ablation head-count trong nguồn thuộc context English–German, dataset, recipe và metric cụ thể; không được trích nó thành số head tối ưu cho dây chuyền của chúng tôi.
 
-Lab chính và lần chạy lặp khớp byte-for-byte; exit status và cmp đều 0, môi trường ghi Python 3.15.2. Điều này xác nhận artifact local tái lập được, không xác nhận model đã học hay dự án đã đo. Các token, selector, $W^O$, batch normalization và MLP weights đều hand-set; không training, không project data.
+Lab chính và lần chạy lặp khớp byte-for-byte; exit status và cmp đều 0, môi trường ghi Python. Điều này xác nhận artifact local tái lập được, không xác nhận model đã học hay dự án đã đo. Các token, selector, $W^O$, batch normalization và MLP weights đều hand-set; không training, không project data.
 
 ## Check C và D đổi kế hoạch đọc bằng chứng
 
