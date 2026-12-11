@@ -16,7 +16,7 @@ Tôi đã định viết vào đầu bảng: *có thể leakage*. Linh đặt b�
 
 “Leakage của cái gì, Sơn? Ảnh mới, vật thể mới, hay lô mới?”
 
-Câu hỏi khiến tôi xóa hai chữ vừa viết. Chúng tôi đã dành ba chương để không gọi một ca là false negative khi thiếu reference label, prediction và decision rule. Bây giờ cũng không thể gọi một phép chia là sai trước khi biết nó đang cố đo điều gì.
+Câu hỏi khiến tôi xóa hai chữ vừa viết. Chúng tôi đã dành ba phần để không gọi một ca là false negative khi thiếu reference label, prediction và decision rule. Bây giờ cũng không thể gọi một phép chia là sai trước khi biết nó đang cố đo điều gì.
 
 ## Ảnh không phải lúc nào cũng là đơn vị độc lập
 
@@ -40,9 +40,7 @@ Predictor trong probe không phải CNN hay Swin. Nó chỉ làm việc sau: n�
 
 Một cách mô tả bằng ký hiệu là:
 
-$$
-\hat{m}_{image}=\frac{1}{|T|}\sum_{i\in T} \mathbf{1}[\hat y_i=y_i],
-$$
+$$\hat{m}{image}=\frac{1}{|T|}\sum{i\in T} \mathbf{1}[\hat y_i=y_i],$$
 
 trong đó test image có thể thuộc group đã xuất hiện trong train; còn group-aware đặt điều kiện `group(T) ∩ group(train) = ∅`. Công thức trung bình không đổi, nhưng tập mục tiêu và quan hệ giữa các mục tiêu đổi. Vì vậy không thể nhìn hai accuracy rồi kết luận một con số “thật” hơn nếu chưa nói deployment cần ảnh mới hay group mới.
 
