@@ -10,7 +10,7 @@ slug: ch-ng-5-con-s-t-t-ngh-a-l-g
 
 Sáng thứ Tư, Minh gửi vào nhóm một dòng ngắn: “Validation vẫn tốt, chắc chưa cần đổi model.”
 
-Tôi đọc nó hai lần. Sau chương trước, chúng tôi đã biết chữ *validation* có thể trỏ tới những quần thể khác nhau nếu phép chia không khóa theo vật thể, lô hay phiên. Nhưng tôi vẫn gần như bấm biểu tượng đồng ý. Một con số tốt thường khiến cuộc họp ngắn đi.
+Tôi đọc nó hai lần. Sau buổi trước, chúng tôi đã biết chữ *validation* có thể trỏ tới những quần thể khác nhau nếu phép chia không khóa theo vật thể, lô hay phiên. Nhưng tôi vẫn gần như bấm biểu tượng đồng ý. Một con số tốt thường khiến cuộc họp ngắn đi.
 
 Linh không để cuộc họp ngắn như vậy.
 
@@ -27,7 +27,7 @@ Chúng tôi không thiếu công thức. Chúng tôi thiếu điều kiện đ�
 Giả sử một đơn vị đánh giá đã được khóa: có thể là một ảnh, một vật thể hoặc một vùng lỗi. Ta cũng đã có reference label, chọn positive class và quy tắc biến score thành quyết định. Khi đó mỗi đơn vị rơi vào một trong bốn ô:
 
 | Reference / quyết định | Âm | Dương |
-|---|---:|---:|
+| --- | --: | --: |
 | Âm | TN | FP |
 | Dương | FN | TP |
 
@@ -35,15 +35,9 @@ Theo quy ước API được lưu trong hồ sơ, hàng là nhãn thật/referen
 
 Từ bốn số đó, các tỷ lệ quen thuộc trả lời những câu khác nhau:
 
-$$
-\text{accuracy}=\frac{TP+TN}{TP+TN+FP+FN}
-$$
+$$\text{accuracy}=\frac{TP+TN}{TP+TN+FP+FN}$$
 
-$$
-\text{precision}=\frac{TP}{TP+FP},\qquad
-\text{recall}=\frac{TP}{TP+FN},\qquad
-\text{specificity}=\frac{TN}{TN+FP}.
-$$
+$$\text{precision}=\frac{TP}{TP+FP},\qquad \text{recall}=\frac{TP}{TP+FN},\qquad \text{specificity}=\frac{TN}{TN+FP}.$$
 
 Recall là tỷ lệ bắt được các đơn vị dương theo reference; specificity là tỷ lệ loại đúng các đơn vị âm; precision hỏi trong các cảnh báo dương có bao nhiêu đúng theo reference. Tài liệu scikit-learn 1.6.1 định nghĩa recall bằng `TP/(TP+FN)` và cho phép chỉ rõ `pos_label` cùng kiểu averaging.
 
@@ -53,9 +47,7 @@ Không tỷ lệ nào tự biết positive class là gì. Không tỷ lệ nào 
 
 Model thường xuất một score `s(x)`, không phải một quyết định cuối cùng. Quy tắc đơn giản nhất là:
 
-$$
-\hat y=\mathbf{1}[s(x)\ge t],
-$$
+$$\hat y=\mathbf{1}[s(x)\ge t],$$
 
 trong đó `t` là threshold. Giữ nguyên score nhưng đổi `t` có thể chuyển một số đơn vị từ âm sang dương. Khi đó TP, FN, FP và TN đổi theo; precision, recall và specificity cũng đổi.
 
@@ -66,7 +58,7 @@ Nếu bỏ sót một lỗi nghiêm trọng hơn nhiều so với gọi nhầm m
 Để nhìn thấy cơ chế mà không đụng dữ liệu dự án, tôi đọc một đoạn mã mô phỏng. Script Python standard library chạy trên tám nhãn và score được hard-code; đó là dữ liệu mô phỏng. Đoạn mã đã chạy thành công trên máy cục bộ, nhưng kết quả chỉ nói về dữ liệu mô phỏng đó.
 
 | Threshold | TP | FN | FP | TN | Precision | Recall | Specificity |
-|---:|---:|---:|---:|---:|---:|---:|---:|
+| --: | --: | --: | --: | --: | --: | --: | --: |
 | 0.50 | 3 | 1 | 2 | 2 | 0.6000 | 0.7500 | 0.5000 |
 | 0.70 | 2 | 2 | 1 | 3 | 0.6667 | 0.5000 | 0.7500 |
 
@@ -110,12 +102,10 @@ An tham gia cuộc họp vào buổi chiều. Cô không hỏi công thức. Cô
 
 Linh viết một hàm chi phí tổng quát:
 
-$$
-\text{Cost}=c_{FN}FN+c_{FP}FP+c_{TN}TN+c_{TP}TP.
-$$
+$$\text{Cost}=c_{FN}FN+c_{FP}FP+c_{TN}TN+c_{TP}TP.$$
 
 An chốt thời hạn, không chốt phần trăm: trước khi chọn threshold, nhóm phải khóa task output, positive unit, reference-label protocol, population, split, threshold-selection set và cost owner. Minh nhận việc truy prediction/run và class counts. Linh chuẩn bị schema báo cáo. Tôi giữ quyết định: chưa đổi CNN sang Swin.
 
 Trên màn hình, chữ “tốt” vẫn còn trong dòng chat. Bên cạnh nó bây giờ là sáu ô trống: đơn vị, positive class, reference label, threshold, population và protocol. Chúng tôi chưa có metric dự án, chưa có false negative đã xác minh và chưa có lý do dùng một kiến trúc mới để che một phép đo chưa định nghĩa.
 
-Chương sau sẽ không bắt đầu bằng một benchmark. Nó sẽ bắt đầu bằng câu hỏi khó chịu hơn: nếu người khác chạy lại phép đo, họ có nhận được cùng một điều không?
+Phần sau sẽ không bắt đầu bằng một benchmark. Nó sẽ bắt đầu bằng câu hỏi khó chịu hơn: nếu người khác chạy lại phép đo, họ có nhận được cùng một điều không?
