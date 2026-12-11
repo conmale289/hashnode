@@ -68,7 +68,7 @@ Một ví dụ tensor tổng hợp làm hợp đồng này cụ thể hơn. Gi�
 - các phép decode, crop, resize, cast, scale và normalize theo đúng thứ tự;
 - checkpoint, runtime, device/precision và provenance của run.
 
-PyTorch `Conv2d` mô tả input batched theo `(N,C,H,W)`. Torchvision 0.29 mô tả ảnh tensor theo `(C,H,W)` và batch theo `(N,C,H,W)`. Đây là quy ước của các API được dẫn. Axis order cũng khác với memory format và strides: cùng cách gọi trục không đủ để khẳng định cách dữ liệu nằm trong bộ nhớ.
+PyTorch `Conv2d` mô tả input batched theo `(N,C,H,W)`. Torchvision mô tả ảnh tensor theo `(C,H,W)` và batch theo `(N,C,H,W)`. Đây là quy ước của các API được dẫn. Axis order cũng khác với memory format và strides: cùng cách gọi trục không đủ để khẳng định cách dữ liệu nằm trong bộ nhớ.
 
 Tôi hỏi Huy: “Trong service trace hiện có các trường nào?”
 
@@ -78,7 +78,7 @@ Huy cập nhật ngay hai hàng cuối của bảng ban đầu: ở `transform �
 
 ### Dtype, range và normalization
 
-Một ảnh integer và một ảnh float có thể cùng shape nhưng mang miền giá trị khác. Torchvision 0.29 mô tả quy ước ảnh integer thường ở `[0, MAX_DTYPE]`, còn float image tensor ở `[0,1]`; đó là quy ước của bộ transform, không phải luật cho raw, HDR hay tensor tùy ý.
+Một ảnh integer và một ảnh float có thể cùng shape nhưng mang miền giá trị khác. Torchvision mô tả quy ước ảnh integer thường ở `[0, MAX_DTYPE]`, còn float image tensor ở `[0,1]`; đó là quy ước của bộ transform, không phải luật cho raw, HDR hay tensor tùy ý.
 
 Nếu scale bằng `x/255`, ví dụ RGB tổng hợp `[255,128,0]` thành xấp xỉ `[1,0.502,0]`. Nếu chỉ để minh họa ta chọn `μ=[0.5,0.5,0.5]`, `σ=[0.25,0.25,0.25]`, phép chuẩn hóa
 
@@ -90,7 +90,7 @@ cho `[2, 0.008, -2]`. Đây là tính tay trên dữ liệu tổng hợp, không
 
 Minh nhìn vào candidate. “Dòng `resize_short=224` không nói gì về scale hay normalize.”
 
-“Đúng. Và ‘224’ cũng chưa đủ nói resize thế nào,” tôi nói. Trong Torchvision 0.29, một số nguyên nhắm cạnh ngắn và giữ tỉ lệ, còn cặp `(h,w)` đặt cả hai chiều; interpolation, antialias và backend cũng ảnh hưởng kết quả. `CenterCrop` có quy tắc crop giữa và có thể padding zero nếu input nhỏ hơn. Vì vậy, “resize 224” không tái dựng được transform chain.
+“Đúng. Và ‘224’ cũng chưa đủ nói resize thế nào,” tôi nói. Trong Torchvision, một số nguyên nhắm cạnh ngắn và giữ tỉ lệ, còn cặp `(h,w)` đặt cả hai chiều; interpolation, antialias và backend cũng ảnh hưởng kết quả. `CenterCrop` có quy tắc crop giữa và có thể padding zero nếu input nhỏ hơn. Vì vậy, “resize 224” không tái dựng được transform chain.
 
 Để thấy vì sao cùng một kích thước đích vẫn có thể cho giá trị khác, lấy một trục nguồn tổng hợp có hai mẫu `[0,10]` tại tọa độ 0 và 1. Nội suy tuyến tính tại `t=0.25` cho `0.75×0+0.25×10=2.5`; lấy mẫu gần nhất có thể chọn mẫu 0. Tại `t=0.75`, nội suy tuyến tính cho `7.5`, còn lấy mẫu gần nhất có thể chọn 10. Đây là số tính tay, không phải output thư viện. API còn có quy tắc ánh xạ tọa độ, biên, làm tròn và antialias riêng; vì thế `resize_short=224` chưa xác định giá trị mà model sẽ nhận.
 
