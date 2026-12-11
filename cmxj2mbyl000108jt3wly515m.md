@@ -32,7 +32,7 @@ Train dùng để fit tham số. Validation thường được dùng để chọ
 
 ## Một probe nhỏ, không phải benchmark
 
-Tôi muốn một ví dụ có thể kiểm tra bằng tay, nhưng không muốn dùng dữ liệu dự án. Vì vậy tôi đọc artifact harness cục bộ mà nhóm đã chạy: Python standard library, CPU, 48 record hard-code, 12 group, mỗi group bốn ảnh. Mỗi ảnh mang một fingerprint nhóm và nhãn của group. Đây là input mô phỏng; lần chạy là observed harness evidence, không phải quan sát dự án.
+Tôi muốn một ví dụ có thể kiểm tra bằng tay, nhưng không muốn dùng dữ liệu dự án. Vì vậy tôi đọc một đoạn mã mô phỏng mà nhóm đã chạy: Python standard library, CPU, 48 record hard-code, 12 group, mỗi group bốn ảnh. Mỗi ảnh mang một fingerprint nhóm và nhãn của group. Đây là input mô phỏng; kết quả chạy không phải là quan sát dự án.
 
 Predictor trong probe không phải CNN hay Swin. Nó chỉ làm việc sau: nếu fingerprint của group đã thấy trong train, trả lại nhãn đã nhớ; nếu chưa thấy, dùng nhãn đa số của train. Với random image split, 7 group giao giữa train và test; cả 12 fingerprint test đều đã xuất hiện trong train. Lookup đạt 12/12. Với group-aware split, G10–G12 được giữ nguyên ở test, không có group overlap; predictor chỉ đúng 4/12 khi rơi về nhãn đa số. Các số này là kết quả quan sát của harness trên dữ liệu mô phỏng, không phải accuracy hay leakage rate của dự án.
 
@@ -67,6 +67,6 @@ Buổi chiều, An hỏi chúng tôi có đổi CNN sang Swin trong sprint này 
 - Giữ nguyên preprocessing, checkpoint policy, threshold và evaluation unit khi so các split.
 - Chỉ gọi một ca là false negative khi có reference label, prediction/run và decision rule.
 
-Chưa có bằng chứng dự án bị leakage. Chưa có lý do dùng validation hiện tại để chọn Swin. Quyết định D001—chưa đổi kiến trúc—vẫn giữ nguyên; việc cần làm tiếp theo là truy manifest và khóa task output, positive unit cùng metric.
+Chưa có bằng chứng dự án bị leakage. Chưa có lý do dùng validation hiện tại để chọn Swin. Quyết định chưa đổi kiến trúc vẫn giữ nguyên; việc cần làm tiếp theo là truy manifest và khóa task output, positive unit cùng metric.
 
-Rời phòng họp, tôi nhìn lại ô `source_group` còn trống. Một phép chia không nói dối chỉ vì nó cho con số cao; nó nói dối khi chúng ta quên hỏi con số đang đại diện cho ai. phần đang xét sẽ phải trả lời một câu hẹp hơn nhưng khó tránh hơn: “tốt” nghĩa là tốt trên đơn vị nào, với cái giá nào khi bỏ sót?
+Rời phòng họp, tôi nhìn lại ô `source_group` còn trống. Một phép chia không nói dối chỉ vì nó cho con số cao; nó nói dối khi chúng ta quên hỏi con số đang đại diện cho ai. Chương sau sẽ phải trả lời một câu hẹp hơn nhưng khó tránh hơn: “tốt” nghĩa là tốt trên đơn vị nào, với cái giá nào khi bỏ sót?
