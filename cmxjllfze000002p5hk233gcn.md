@@ -14,9 +14,9 @@ Chín giờ rưỡi sáng thứ Năm, bảng trắng đã xóa sơ đồ dịch 
 
 “Hôm qua mình khâu xong vách giữa các cửa sổ. Giờ nhìn ruột một cửa sổ `M×M`: tráo chỗ ô `1` và `2` mà không có tín hiệu vị trí thì $Q K^\top / \sqrt{d_h}$ làm gì?”
 
-Với $X \in \mathbb{R}^{N \times C}$ ($N = M^2$) và ma trận hoán vị $P \in \{0, 1\}^{N \times N}$ ($X' = P X$), các phép chiếu $Q'=PQ, K'=PK, V'=PV$ đi theo từng token:
+Với $X \in \mathbb{R}^{N \times C}$ ($N = M^2$) và ma trận hoán vị $P \in \lbrace 0, 1\rbrace ^{N \times N}$ ($X' = P X$), các phép chiếu $Q'=PQ, K'=PK, V'=PV$ đi theo từng token:
 
-$$\operatorname{SoftMax}\!\left(\frac{Q' K'^\top}{\sqrt{d_h}}\right) V' = \operatorname{SoftMax}\!\left(P \frac{Q K^\top}{\sqrt{d_h}} P^\top\right) P V = P \, \operatorname{SoftMax}\!\left(\frac{Q K^\top}{\sqrt{d_h}}\right) V$$
+$$\operatorname{SoftMax}\left(\frac{Q' K'^\top}{\sqrt{d_h}}\right) V' = \operatorname{SoftMax}\left(P \frac{Q K^\top}{\sqrt{d_h}} P^\top\right) P V = P \  \operatorname{SoftMax}\left(\frac{Q K^\top}{\sqrt{d_h}}\right) V$$
 
 “Nó **đồng biến theo hoán vị**,” tôi nói. “Attention thuần nội dung coi cửa sổ như **túi patch không thứ tự** (*bag of patches*) — hai điểm sát cạnh hay chéo góc nhận cùng điểm chú ý nếu đặc trưng giống nhau.”
 
@@ -34,13 +34,13 @@ Minh gật gù: “Thua cả hai. Vậy Swin nén `2.401` cặp về `169` ô th
 
 Tôi viết **Eq. (4)** của Swin v1 — cộng **bias vị trí tương đối** trực tiếp vào logit trước `SoftMax` cho từng head ($Q, K, V \in \mathbb{R}^{M^2 \times d}$, $d = d_h = 32$):
 
-$$\operatorname{Attention}(Q, K, V) = \operatorname{SoftMax}\!\left(\frac{Q K^\top}{\sqrt{d}} + B\right) V$$
+$$\operatorname{Attention}(Q, K, V) = \operatorname{SoftMax}\left(\frac{Q K^\top}{\sqrt{d}} + B\right) V$$
 
-Vì độ lệch có dấu $(\Delta y, \Delta x) = (r_i - r_j,\; c_i - c_j)$ dọc mỗi trục thuộc $[-(M-1),\; M-1]$, Swin tham số hóa bảng tra $\hat{B} \in \mathbb{R}^{(2M-1)\times(2M-1)}$ và lấy $B_{i,j} = \hat{B}[\Delta y + M - 1,\; \Delta x + M - 1]$. Cách này vừa **phá bất biến hoán vị có hướng** ($P B P^\top \neq B$, không ép $\hat{B}[\Delta y, \Delta x] = \hat{B}[-\Delta y, -\Delta x]$), vừa **bảo toàn bất biến tịnh tiến 2D cục bộ** (dịch cả query lẫn key đi $(t_y, t_x)$ giữ nguyên hiệu tọa độ, và một $\hat{B}$ phát sóng cho mọi cửa sổ).
+Vì độ lệch có dấu $(\Delta y, \Delta x) = (r_i - r_j,\  c_i - c_j)$ dọc mỗi trục thuộc $[-(M-1),\  M-1]$, Swin tham số hóa bảng tra $\hat{B} \in \mathbb{R}^{(2M-1)\times(2M-1)}$ và lấy $B_{i,j} = \hat{B}[\Delta y + M - 1,\  \Delta x + M - 1]$. Cách này vừa **phá bất biến hoán vị có hướng** ($P B P^\top \neq B$, không ép $\hat{B}[\Delta y, \Delta x] = \hat{B}[-\Delta y, -\Delta x]$), vừa **bảo toàn bất biến tịnh tiến 2D cục bộ** (dịch cả query lẫn key đi $(t_y, t_x)$ giữ nguyên hiệu tọa độ, và một $\hat{B}$ phát sóng cho mọi cửa sổ).
 
 Để tra 1D tức thời, Microsoft và Torchvision trải phẳng bằng công thức đóng:
 
-$$\operatorname{idx}(i, j) = (\Delta y + M - 1)(2M - 1) + (\Delta x + M - 1) \in \bigl\{0, \dots, (2M-1)^2 - 1\bigr\}$$
+$$\operatorname{idx}(i, j) = (\Delta y + M - 1)(2M - 1) + (\Delta x + M - 1) \in \bigl\lbrace 0, \dots, (2M-1)^2 - 1 \bigr\rbrace$$
 
 Ánh xạ này mang **ba bất biến**: đường chéo chính trỏ ô tâm $\frac{(2M-1)^2 - 1}{2}$ (`4, 24, 84, 264` cho `M = 2, 4, 7, 12`); cặp phản xạ thỏa $\operatorname{idx}(i, j) + \operatorname{idx}(j, i) = (2M-1)^2 - 1$ (`8, 48, 168, 528`), tách rạch hướng $i \to j$ và $j \to i$; và ma trận có cấu trúc khối Toeplitz (BTTB). Trên cửa sổ `M = 2` (`0=(0,0), 1=(0,1), 2=(1,0), 3=(1,1)`, tâm `4`):
 
@@ -105,7 +105,7 @@ Huy chỉ kiểm toán Swin-T (`12` block, `{2,2,6,2}`, heads `{3,6,12,24}`, `13
 
 Linh khoanh cột cuối **Check A**: “Khoan khen vội. Số cặp $(i, j)$ dùng chung ô $(\Delta y, \Delta x)$ bằng đúng $(M - |\Delta y|)(M - |\Delta x|)$ — khớp `0` sai lệch trên cả bốn cỡ `M`. Trong lan truyền ngược:”
 
-$$\frac{\partial \mathcal{L}}{\partial \hat{B}[\Delta y, \Delta x]} = \sum_{(i, j):\; r_i - r_j = \Delta y,\; c_i - c_j = \Delta x} \frac{\partial \mathcal{L}}{\partial \operatorname{logit}_{i, j}}$$
+$$\frac{\partial \mathcal{L}}{\partial \hat{B}[\Delta y, \Delta x]} = \sum_{(i, j):\  r_i - r_j = \Delta y,\  c_i - c_j = \Delta x} \frac{\partial \mathcal{L}}{\partial \operatorname{logit}_{i, j}}$$
 
 “Ở `M = 7`, tâm `(0,0)` gom gradient từ **`49` cặp/cửa sổ**, kề 1 bước **`42` cặp**, còn mỗi góc cực đại `(±6, ±6)` chỉ nhận từ **`1` cặp duy nhất** (`0,041649%`, tỉ lệ **`49: 1`**; lên `M = 12` là **`144: 1`**, `0,004823%`). Bốn góc rìa ‘đói gradient’ và phương sai lớn hơn tâm rất nhiều — lát bàn kéo giãn bảng, chính chúng sẽ cắn ngược.”
 
@@ -115,7 +115,7 @@ Mười một giờ mười lăm, Minh hỏi hai câu: “Bảng `B̂` riêng th
 
 Linh mở **Check B**. Khóa `Q, K` trùng khít trên `M = 2` (`content_logits_diff = 0,0`) và chỉ đổi bias (`±2,0` ngang/dọc), **Head 0** dồn **`0,773515194`** vào lân cận ngang (`0,014542642` dọc; tự chú ý `0,106131892`, chéo `0,105810272`), còn **Head 1** dồn **`0,777765631`** vào lân cận dọc (`0,013968512` ngang; `head0_vs_head1 max_abs = 0,772566286`, `L1 = 6,147179184`); ngược lại, dùng chung một bias làm hai head sụp về y hệt nhau (`0,0` / `0,0`).
 
-Với SW-MSA, Huy giải thích: trong mọi tiểu vùng liên thông (`attn_mask == 0`), dịch vòng đẩy cả query lẫn key cùng một vector nên hiệu $(r_{\text{sh}}(i) - r_{\text{sh}}(j),\; c_{\text{sh}}(i) - c_{\text{sh}}(j))$ triệt tiêu độ dịch và khớp `100%` độ lệch gốc; cặp xuyên biên bị `attn_mask` khóa trước `SoftMax`. **Check B** xác nhận **`100,0%`** cặp hợp lệ trên `4×4 (M=2,s=1)`, `8×8 (M=4,s=2)` và `14×14 (M=7,s=3)` (`36/36`, `576/576`, `5.476/5.476`; `0` sai lệch) giữ nguyên độ lệch gốc, còn `100,0%` cặp xuyên biên (`28`, `448`, `4.128`) bị che. Theo thứ tự `(logits + B + attn_mask)` trước `SoftMax` trên `4×4` (`|B| ≤ 2,0`, `56` cặp che), `-inf` giữ rò rỉ **`0,0`**, `0` NaN, `row_sum_err = 1,110223e-16`; `-100,0` cho `3,731141e-43` và sai khác đầu ra `0,0`.
+Với SW-MSA, Huy giải thích: trong mọi tiểu vùng liên thông (`attn_mask == 0`), dịch vòng đẩy cả query lẫn key cùng một vector nên hiệu $(r_{\text{sh}}(i) - r_{\text{sh}}(j),\  c_{\text{sh}}(i) - c_{\text{sh}}(j))$ triệt tiêu độ dịch và khớp `100%` độ lệch gốc; cặp xuyên biên bị `attn_mask` khóa trước `SoftMax`. **Check B** xác nhận **`100,0%`** cặp hợp lệ trên `4×4 (M=2,s=1)`, `8×8 (M=4,s=2)` và `14×14 (M=7,s=3)` (`36/36`, `576/576`, `5.476/5.476`; `0` sai lệch) giữ nguyên độ lệch gốc, còn `100,0%` cặp xuyên biên (`28`, `448`, `4.128`) bị che. Theo thứ tự `(logits + B + attn_mask)` trước `SoftMax` trên `4×4` (`|B| ≤ 2,0`, `56` cặp che), `-inf` giữ rò rỉ **`0,0`**, `0` NaN, `row_sum_err = 1,110223e-16`; `-100,0` cho `3,731141e-43` và sai khác đầu ra `0,0`.
 
 “Nhưng năm dòng chỉ số là ổ bẫy im lặng,” Huy hạ giọng. “Linh chạy **Check C** tiêm ba lỗi — cả ba đều `runtime_crash = false`!”
 
@@ -143,7 +143,7 @@ Huy tách đôi bằng **Check D**:
 - **Tăng độ phân giải, *giữ cố định* `M = 7`:** Từ Stage 1 `56×56` (`64` cửa sổ trên `224²`) lên `512²` đệm `133×133` (`361` cửa sổ, gấp `5,640625×`), bảng `[169, 3]` và buffer `[49, 49]` **giữ nguyên `100%`** (`resize_required = false`, **`0/169 = 0,0%`** chưa thấy) — nạp thẳng checkpoint, chỉ đánh đổi tỉ lệ diện tích mỗi cửa sổ phủ hẹp lại.
 - **Chủ động *đổi* `M` (`7 → 12` cho `384²`, `8 → 12..24`):** Nổ **lệch shape kép (`size mismatch`)** trên `relative_position_bias_table` (`169 → 529`) lẫn `relative_position_index` (`49×49 → 144×144`), buộc xóa buffer trước `strict=False` và nội suy bi-cubic 2D `F.interpolate(..., mode='bicubic', align_corners=False)`.
 
-Linh nối **Check D** về cảnh báo `49: 1`: đổi `M = 7 → 12` tạo **`360/529 (68,0529%)`** ô chưa từng thấy lúc pretrain; đổi `M = 8 → 12, 16, 20, 24` vọt lên **`57,4669%`** (`304/529`), **`76,5869%`** (`736/961`), **`85,2071%`** (`1.296/1.521`) và **`89,8144%`** (`1.984/2.209`). Bi-cubic Keys thuần Python ($a = -0,75$, đồng nhất `0,0`, phân hoạch đơn vị `≤ 1,11e-15`, khả tách `≤ 4,44e-16`) phóng bảng tổng hợp `13×13` ($\hat{B} = 2,0\, e^{-0,5(\Delta y^2+\Delta x^2)} + 0,4\,\mathbb{I}(\Delta y=0,\Delta x=1)$) sang `23×23` kéo giãn tọa độ **`1,769231×`** (`False`) / **`1,833333×`** (`True`):
+Linh nối **Check D** về cảnh báo `49: 1`: đổi `M = 7 → 12` tạo **`360/529 (68,0529%)`** ô chưa từng thấy lúc pretrain; đổi `M = 8 → 12, 16, 20, 24` vọt lên **`57,4669%`** (`304/529`), **`76,5869%`** (`736/961`), **`85,2071%`** (`1.296/1.521`) và **`89,8144%`** (`1.984/2.209`). Bi-cubic Keys thuần Python ($a = -0,75$, đồng nhất `0,0`, phân hoạch đơn vị `≤ 1,11e-15`, khả tách `≤ 4,44e-16`) phóng bảng tổng hợp `13×13` ($\hat{B} = 2,0\  e^{-0,5(\Delta y^2+\Delta x^2)} + 0,4\ \mathbb{I}(\Delta y=0,\Delta x=1)$) sang `23×23` kéo giãn tọa độ **`1,769231×`** (`False`) / **`1,833333×`** (`True`):
 - Lân cận `1` bước (`Δ_new=+1`) lấy mẫu tại **`+0,565217`** / **`+0,545455`**, `+2` tại `+1,130435` / `+1,090909`, còn biên `+11` (`False`) chạm `+6,217391` vượt biên `+6` — kéo bốn góc đói gradient (`1/2.401` cặp) đại diện khoảng cách xa.
 - Đỉnh `(0,0)` giữ `2,0`, nhưng tương phản hướng `0,40` tụt còn **`0,270962439` (`67,7406%`)** / **`0,261006762` (`65,2517%`)**, ringing `-0,012904091` / `-0,010025821` tại `(6,0)`, sai số toàn lưới **`L2 = 4,019772667`**, `max_abs = 1,169565225` tại `(0,+2)` (`False`) và **`L2 = 4,322908529`**, `max_abs = 1,222644325` (`True`); nội suy bảng **Lỗi 2** đẩy `(0,0)` lên **`2,116322605`** và `(0,-1)` lệch `0,14546862`.
 
