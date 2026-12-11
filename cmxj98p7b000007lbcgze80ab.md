@@ -53,11 +53,11 @@ Linh mở terminal. “Tính bằng tay trước. Sau đó dùng graph chỉ s�
 Tôi bắt đầu với một trục. Gọi r là span đầu vào lý thuyết mà một unit có thể nhận ảnh hưởng, j là khoảng cách giữa tâm hai unit liên tiếp quy về input. Với r0 = 1, j0 = 1, recurrence là
 
 $$
-r_l = r_{l-1} + (k_l - 1)\, d_l\, j_{l-1}
+r_l = r_{l-1} + (k_l - 1)\  d_l\  j_{l-1}
 $$
 
 $$
-j_l = j_{l-1}\, s_l.
+j_l = j_{l-1}\  s_l.
 $$
 
 k là kích thước kernel, s stride và d dilation. Đây là suy dẫn theo graph một chiều; nó phải được đọc như span khả dĩ của một unit interior, không phải kích thước feature map.
