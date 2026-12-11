@@ -43,7 +43,7 @@ Với ảnh xám đơn giản, mỗi vị trí có một giá trị. Một cách
 
 Một ảnh RGB cao `H`, rộng `W` có thể được lưu theo **HWC**: hàng, cột, channel. Cùng các giá trị đó cũng có thể được tổ chức theo **CHW**: channel, hàng, cột. Khi thêm một nhóm ảnh, **NHWC** và **NCHW** đặt trục batch ở đầu nhưng đặt channel ở vị trí khác nhau. Tên trục mô tả cách đánh chỉ số, không mô tả ý nghĩa nghiệp vụ của ảnh.
 
-Trong API `torch.nn.Conv2d` của PyTorch 2.15, input có batch được mô tả theo N, C, H, W. Đó là quy ước của API và phiên bản được dẫn, không phải quy luật bắt buộc cho mọi thư viện, tệp ảnh hay camera.
+Trong API `torch.nn.Conv2d` của PyTorch, input có batch được mô tả theo N, C, H, W. Đó là quy ước của API và phiên bản được dẫn, không phải quy luật bắt buộc cho mọi thư viện, tệp ảnh hay camera.
 
 ### Theo dõi một toy image qua các trục
 
@@ -75,7 +75,7 @@ Shape khi đó là `(1, 3, 2, 3)`: một ảnh, ba channel, hai hàng, ba cột.
 
 Đây không phải thao tác “duỗi phẳng rồi ép lại” tùy ý. Một phép reshape có thể giữ nguyên số phần tử mà ghép sai giá trị vào channel. Ví dụ, số `255` ở `hwc[0,0,0]` phải đến đúng `chw[0,0,0]`; số `20` ở `hwc[1,0,1]` phải đến `chw[1,1,0]`. Chỉ nhìn tổng cộng 18 số hoặc nhìn shape đích là chưa đủ. Ta cần kiểm tra ánh xạ tọa độ, một vài giá trị biết trước, hoặc phép đổi ngược.
 
-Một đoạn mã nhỏ thực hiện đúng bài toán đó bằng Python thuần: tạo danh sách HWC tổng hợp, chuyển sang CHW, thêm batch NCHW, rồi kiểm tra shape, range và khả năng đổi ngược. Lần chạy thành công trên Python 3.15.2, CPU, không dùng NumPy hay PyTorch. Quan sát này chỉ xác nhận bookkeeping của danh sách đồ chơi; nó không kiểm tra giải mã ảnh, chuẩn hóa, CNN hay dữ liệu dự án.
+Một đoạn mã nhỏ thực hiện đúng bài toán đó bằng Python thuần: tạo danh sách HWC tổng hợp, chuyển sang CHW, thêm batch NCHW, rồi kiểm tra shape, range và khả năng đổi ngược. Lần chạy thành công trên Python, CPU, không dùng NumPy hay PyTorch. Quan sát này chỉ xác nhận bookkeeping của danh sách đồ chơi; nó không kiểm tra giải mã ảnh, chuẩn hóa, CNN hay dữ liệu dự án.
 
 Quy tắc tổng quát vẫn dễ tính. Ảnh RGB cao 5, rộng 7 có thể có HWC `(5,7,3)` hoặc CHW `(3,5,7)`. Hai ảnh như vậy tạo NHWC `(2,5,7,3)` hoặc NCHW `(2,3,5,7)`. Nếu một toán tử chờ NCHW nhưng nhận NHWC, nó có thể đọc `H` như số channel, đọc `W` như chiều cao, rồi từ chối shape hoặc tính trên ý nghĩa trục sai, tùy toán tử.
 
