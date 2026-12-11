@@ -39,7 +39,7 @@ Minh chỉ vào ba hàng. “Output của attention là gì? Một nhãn cho m�
 “Không ở phép toán này,” tôi nói. “Trước hết là một tổng có trọng số của các value. Trọng số phụ thuộc mức tương thích giữa query và key.” Công thức scaled dot-product là
 
 $$
-\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
 $$
 
 Đây là phương trình nguồn dùng cho scaled dot-product attention; ma trận trọng số sau softmax trộn các hàng của V để tạo output.
@@ -194,13 +194,13 @@ Không. Với self-attention có `n` token, tạo `QKᵀ` cần bậc `O(n²d_k)
 
 “Chưa đo,” tôi đáp. “Cả latency lẫn memory của kiến trúc chưa đo. Ba token ở đây không phải thiết kế model.”
 
-Tôi ghi bên mép bảng hai dòng ngắn: PyTorch 2.15 `MultiheadAttention` mô tả query/key/value shape theo sequence length, embedding và tùy chọn `batch_first`; đó là quy ước API của phiên bản được ghi trong nguồn, không phải ký hiệu phổ quát. Dòng sau nhắc lại rằng ma trận bias tương đối của Swin được hoãn. Không ai mở thêm slide.
+Tôi ghi bên mép bảng hai dòng ngắn: PyTorch `MultiheadAttention` mô tả query/key/value shape theo sequence length, embedding và tùy chọn `batch_first`; đó là quy ước API của phiên bản được ghi trong nguồn, không phải ký hiệu phổ quát. Dòng sau nhắc lại rằng ma trận bias tương đối của Swin được hoãn. Không ai mở thêm slide.
 
 ## Bốn checks, một ranh giới
 
 Huy nhấn Enter. Script in dòng trạng thái, rồi shape, ma trận, row sums và output. Chúng tôi đã có bốn checks cục bộ: worked example, tính chất softmax, hoán vị token và enumeration variance. Check A cho đúng các số QKᵀ, softmax và AV đã tính; Check B cho shift difference `0.0`, temperature và mask; Check C cho permutation difference `0.0` rồi `0.6102898` khi thêm vị trí; Check D cho variance dưới construction ±1. Tất cả là hand-set synthetic construction, không training, không dữ liệu dự án, không đo F-19 và không chọn kiến trúc.
 
-Tệp stdout được so với lần chạy lặp và hai bản khớp byte: stdout cmp exit `0`; stderr cmp exit `0`, hai stderr rỗng. Hai lần chạy đều exit `0`, môi trường ghi Python 3.15.2. Điều đó hỗ trợ khả năng tái lập đầu ra byte-for-byte trong môi trường này, không xác nhận tính đúng đắn khoa học ngoài các assertion và cũng không biến toy thành project evidence.
+Tệp stdout được so với lần chạy lặp và hai bản khớp byte: stdout cmp exit `0`; stderr cmp exit `0`, hai stderr rỗng. Hai lần chạy đều exit `0`, môi trường ghi Python. Điều đó hỗ trợ khả năng tái lập đầu ra byte-for-byte trong môi trường này, không xác nhận tính đúng đắn khoa học ngoài các assertion và cũng không biến toy thành project evidence.
 
 Minh cuộn terminal lên lại ma trận A. “Vậy đây là câu trả lời cho việc attention trộn gì, không phải bằng chứng rằng nó sẽ giải ca kia.”
 
