@@ -10,7 +10,7 @@ slug: ch-ng-5-con-s-t-t-ngh-a-l-g
 
 Sáng thứ Tư, Minh gửi vào nhóm một dòng ngắn: “Validation vẫn tốt, chắc chưa cần đổi model.”
 
-Tôi đọc nó hai lần. Sau , chúng tôi đã biết chữ *validation* có thể trỏ tới những quần thể khác nhau nếu phép chia không khóa theo vật thể, lô hay phiên. Nhưng tôi vẫn gần như bấm biểu tượng đồng ý. Một con số tốt thường khiến cuộc họp ngắn đi.
+Tôi đọc nó hai lần. Sau chương trước, chúng tôi đã biết chữ *validation* có thể trỏ tới những quần thể khác nhau nếu phép chia không khóa theo vật thể, lô hay phiên. Nhưng tôi vẫn gần như bấm biểu tượng đồng ý. Một con số tốt thường khiến cuộc họp ngắn đi.
 
 Linh không để cuộc họp ngắn như vậy.
 
@@ -63,14 +63,14 @@ Linh vẽ một đường ngang trên bảng score. “Threshold không phải t
 
 Nếu bỏ sót một lỗi nghiêm trọng hơn nhiều so với gọi nhầm một sản phẩm đạt, threshold có thể cần thấp hơn. Nhưng đó chưa phải lệnh “ưu tiên recall” chung chung. Ta phải biết positive unit, reference-label policy, workload kiểm tra lại, prevalence và người chịu trách nhiệm cho chi phí.
 
-Để nhìn thấy cơ chế mà không đụng dữ liệu dự án, tôi đọc artifact của một harness cục bộ. Script Python standard library chạy trên tám nhãn và score được hard-code; đó là dữ liệu mô phỏng. Lần chạy thật của harness thành công trên máy cục bộ, nhưng chỉ là observed harness evidence.
+Để nhìn thấy cơ chế mà không đụng dữ liệu dự án, tôi đọc một đoạn mã mô phỏng. Script Python standard library chạy trên tám nhãn và score được hard-code; đó là dữ liệu mô phỏng. Đoạn mã đã chạy thành công trên máy cục bộ, nhưng kết quả chỉ nói về dữ liệu mô phỏng đó.
 
 | Threshold | TP | FN | FP | TN | Precision | Recall | Specificity |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 0.50 | 3 | 1 | 2 | 2 | 0.6000 | 0.7500 | 0.5000 |
 | 0.70 | 2 | 2 | 1 | 3 | 0.6667 | 0.5000 | 0.7500 |
 
-Ở ngưỡng 0.70, precision và specificity tăng trong ví dụ này, còn recall giảm. Không có điều gì trong hai hàng nói rằng 0.70 tốt hơn 0.50 cho dự án; cả hai đều chỉ mô tả tám trường hợp được dựng sẵn. Kết quả quan sát này được đăng ký là E056, còn nhãn và score là E057.
+Ở ngưỡng 0.70, precision và specificity tăng trong ví dụ này, còn recall giảm. Không có điều gì trong hai hàng nói rằng 0.70 tốt hơn 0.50 cho dự án; cả hai đều chỉ mô tả tám trường hợp được dựng sẵn.
 
 Một triển khai tối thiểu có thể là:
 
@@ -114,8 +114,8 @@ $$
 \text{Cost}=c_{FN}FN+c_{FP}FP+c_{TN}TN+c_{TP}TP.
 $$
 
-An chốt thời hạn, không chốt phần trăm: trước khi chọn threshold, nhóm phải khóa task output, positive unit, reference-label protocol, population, split, threshold-selection set và cost owner. Minh nhận việc truy prediction/run và class counts. Linh chuẩn bị schema báo cáo. Tôi giữ D001: chưa đổi CNN sang Swin.
+An chốt thời hạn, không chốt phần trăm: trước khi chọn threshold, nhóm phải khóa task output, positive unit, reference-label protocol, population, split, threshold-selection set và cost owner. Minh nhận việc truy prediction/run và class counts. Linh chuẩn bị schema báo cáo. Tôi giữ quyết định: chưa đổi CNN sang Swin.
 
 Trên màn hình, chữ “tốt” vẫn còn trong dòng chat. Bên cạnh nó bây giờ là sáu ô trống: đơn vị, positive class, reference label, threshold, population và protocol. Chúng tôi chưa có metric dự án, chưa có false negative đã xác minh và chưa có lý do dùng một kiến trúc mới để che một phép đo chưa định nghĩa.
 
-phần đang xét sẽ không bắt đầu bằng một benchmark. Nó sẽ bắt đầu bằng câu hỏi khó chịu hơn: nếu người khác chạy lại phép đo, họ có nhận được cùng một điều không?
+Chương sau sẽ không bắt đầu bằng một benchmark. Nó sẽ bắt đầu bằng câu hỏi khó chịu hơn: nếu người khác chạy lại phép đo, họ có nhận được cùng một điều không?
