@@ -41,11 +41,11 @@ Linh yêu cầu tôi viết rõ “đang ước lượng cái gì” ngay dướ
 Tôi mô tả importance weighting bằng kỳ vọng để Minh thấy tại sao support xuất hiện trong điều kiện. Với loss `ℓ(f(x),y)`, rủi ro target là `E_T[ℓ]`. Nếu chỉ có mẫu source và giả định covariate shift, ta đổi tích phân:
 
 $$
-\mathbb{E}_T[\ell] = \int \ell(f(x), y)\, p_T(x, y)\, dx\,dy
+\mathbb{E}_T[\ell] = \int \ell(f(x), y)\  p_T(x, y)\  dx\ dy
 $$
 
 $$
-= \int \ell(f(x), y)\, \frac{p_T(x)}{p_S(x)}\, p_S(x, y)\, dx\,dy.
+= \int \ell(f(x), y)\  \frac{p_T(x)}{p_S(x)}\  p_S(x, y)\  dx\ dy.
 $$
 
 Tỷ số `β(x)` vì vậy nhân vào loss hoặc gradient của mẫu source. Nhưng nó không tạo ra ảnh ở vùng `p_T(x)>0` và `p_S(x)=0`; tỷ số ở đó không xác định. Nếu một vài ảnh có β rất lớn, tổng trọng số bị một số ít điểm chi phối, variance của ước lượng tăng. Cách sửa mixture chỉ hữu ích trong miền support đã quan sát và chỉ cho conditional được giả định bất biến.
@@ -97,7 +97,7 @@ Linh đăng ký một falsifier cho câu “lighting alone”. Giả thuyết s�
 Một khả năng khác là label/prior shift. Nếu `p_T(x|y)=p_S(x|y)` nhưng prior lớp đổi, target có thể làm tỷ lệ dự đoán thay đổi dù cơ chế ảnh theo lớp được giả định giữ nguyên. BBSE dùng confusion matrix của classifier trên holdout source để nối prior target `p_T` với marginal nhãn dự đoán không nhãn `μ`:
 
 $$
-C\, p_T = \mu.
+C\  p_T = \mu.
 $$
 
 Điều này đòi hỏi support target của mỗi lớp nằm trong source và ma trận kỳ vọng `C` khả nghịch; nếu confusion matrix gần suy biến, phép nghịch đảo nhạy với nhiễu. Khi `p(x|y)` đổi, giả định label shift vỡ và nghiệm không còn là prior có ý nghĩa.
