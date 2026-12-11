@@ -55,7 +55,7 @@ Một công thức Grad-CAM-like thường dùng trung bình gradient theo khôn
 $$
 \begin{aligned}
 \alpha_k^c &= \frac{1}{Z} \sum_i \sum_j \frac{\partial y^c}{\partial A_{i,j}^k}, \\
-L^c &= \operatorname{ReLU}\!\left(\sum_k \alpha_k^c A^k\right).
+L^c &= \operatorname{ReLU}\left(\sum_k \alpha_k^c A^k\right).
 \end{aligned}
 $$
 
