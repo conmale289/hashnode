@@ -20,7 +20,7 @@ Tôi đã định trả lời rằng kiến trúc sẽ quyết định phần l�
 
 Transfer learning không phải một nút bật. Đó là quan hệ giữa một nguồn đã học và một nhiệm vụ đích: ta tái sử dụng một biểu diễn hay trạng thái tham số, rồi quyết định phần nào được giữ, phần nào được tối ưu lại. Một checkpoint là bytes cụ thể; tên thư viện hoặc alias chỉ là cách gọi. Muốn tái lập, cần ghi thư viện và phiên bản, kiến trúc, định danh weights, checksum, nguồn huấn luyện, giấy phép, cấu hình và preprocessing đi kèm.
 
-Tài liệu Torchvision 0.29 phân biệt weights=None với các weight enum có tên; alias DEFAULT có thể phụ thuộc phiên bản. Với Swin_T_Weights.IMAGENET1K_V1, tài liệu gắn transform tương ứng, bao gồm resize, center crop, rescale và normalize theo metadata của weights đó. Đây là mô tả một lựa chọn trong phiên bản tài liệu ấy—không chứng minh máy Chronicle có file, được phép tải hay sử dụng, cũng không biến phép tiền xử lý đó thành hợp đồng đầu vào của camera.
+Tài liệu Torchvision phân biệt weights=None với các weight enum có tên; alias DEFAULT có thể phụ thuộc phiên bản. Với Swin_T_Weights.IMAGENET1K_V1, tài liệu gắn transform tương ứng, bao gồm resize, center crop, rescale và normalize theo metadata của weights đó. Đây là mô tả một lựa chọn trong phiên bản tài liệu ấy—không chứng minh máy Chronicle có file, được phép tải hay sử dụng, cũng không biến phép tiền xử lý đó thành hợp đồng đầu vào của camera.
 
 Huy mở một bảng manifest mẫu. Source, version, hash, license, cache path, transform, channel order, dải pixel, kích thước đầu vào, cách load offline.
 
