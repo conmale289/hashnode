@@ -58,7 +58,7 @@ Minh nhìn lại notebook. “Nếu Swin dùng recipe của checkpoint còn CNN 
 
 “Thì em đang đổi cả checkpoint và preprocessing,” Huy nói. “Không sai nếu đó là câu hỏi em đăng ký. Sai là gọi phần chênh lệch ấy là kiến trúc.”
 
-Tài liệu torchvision 0.29 mô tả một recipe cụ thể cho `Swin_T_Weights.IMAGENET1K_V1`: resize cạnh ngắn tới 232 bằng bicubic, center crop 224, rescale về `[0,1]` và normalize theo thống kê ImageNet. Đó là thuộc tính của weight enum và phiên bản đã nêu, không phải quy định phổ quát cho ảnh của nhóm. Nếu giữ recipe để tôn trọng checkpoint, phải giữ nó ở một protocol riêng hoặc áp dụng policy đã đăng ký cho cả nhánh phù hợp. Không được đổi crop sau khi xem test.
+Tài liệu torchvision mô tả một recipe cụ thể cho `Swin_T_Weights.IMAGENET1K_V1`: resize cạnh ngắn tới 232 bằng bicubic, center crop 224, rescale về `[0,1]` và normalize theo thống kê ImageNet. Đó là thuộc tính của weight enum và phiên bản đã nêu, không phải quy định phổ quát cho ảnh của nhóm. Nếu giữ recipe để tôn trọng checkpoint, phải giữ nó ở một protocol riêng hoặc áp dụng policy đã đăng ký cho cả nhánh phù hợp. Không được đổi crop sau khi xem test.
 
 Tôi viết thêm: **input tensor giống nhau — policy được khai báo — transform không âm thầm đổi**.
 
