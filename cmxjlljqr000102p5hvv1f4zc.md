@@ -124,7 +124,7 @@ Do đó số tham số tuyến tính tăng `1:4:16` qua ba lần chuyển. Layer
 Số MAC của phép chiếu ở đầu ra là
 
 $$
-\frac{H_1W_1}{4^k}\,8(2^{k-1}C_0)^2
+\frac{H_1W_1}{4^k}\ 8(2^{k-1}C_0)^2
 =2H_1W_1C_0^2.
 $$
 
