@@ -57,7 +57,7 @@ Huy vạch hai cột tách **tham số học được** với **buffer tĩnh**:
 - **`nn.Parameter` (`relative_position_bias_table`):** `[(2M-1)², nH]`, khởi tạo `trunc_normal_(std=0.02)`, học theo gradient, **riêng từng head**, dùng chung mọi cửa sổ.
 - **`register_buffer` (`relative_position_index`):** `int64` `[M², M²]`, tính một lần trong `__init__`, không học, dùng chung mọi head/cửa sổ và vẫn lưu mặc định trong `state_dict`.
 
-Đoạn mã PyTorch dưới đây minh họa luồng dựng chỉ số, tra bảng và cộng bias *(chỉ minh họa sư phạm đối chiếu Microsoft/Torchvision `0.29`, không được chạy kiểm chứng, không phải benchmark phần cứng)*:
+Đoạn mã PyTorch dưới đây minh họa luồng dựng chỉ số, tra bảng và cộng bias *(chỉ minh họa sư phạm đối chiếu Microsoft/Torchvision, không được chạy kiểm chứng, không phải benchmark phần cứng)*:
 
 ```python
 import torch, torch.nn as nn
@@ -165,4 +165,4 @@ An gật đầu: “Duyệt. Buổi sau giải phẫu khớp nối giữa các t
 
 An rời phòng. Hộp `M×M` đã đủ vách nối biên lẫn thước đo vị trí tương đối — nhưng để bước sang kim tự tháp đa tỉ lệ, sáng mai chúng tôi phải mở khớp nối giữa hai tầng.
 
-> **Ghi chú kiểm chứng:** **Check A–D** là thí nghiệm tổng hợp thuần Python xác định (`Python 3.15.2`), dùng đầu vào và bảng trọng số đặt tay chưa huấn luyện, không ngẫu nhiên, không phải dữ liệu dự án hay benchmark phần cứng, không đo F-19 hay chọn mô hình, và chưa triển khai gộp patch hay hàm vị trí liên tục của thế hệ sau.
+> **Ghi chú kiểm chứng:** **Check A–D** là thí nghiệm tổng hợp thuần Python xác định (Python), dùng đầu vào và bảng trọng số đặt tay chưa huấn luyện, không ngẫu nhiên, không phải dữ liệu dự án hay benchmark phần cứng, không đo F-19 hay chọn mô hình, và chưa triển khai gộp patch hay hàm vị trí liên tục của thế hệ sau.
