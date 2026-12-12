@@ -68,8 +68,7 @@ An lật lại trang báo cáo. “Nếu nhóm cho phép chạy tiếp, cái gì
 
 Trước kết quả dùng để chọn lựa, protocol cần khóa câu hỏi/estimand, đơn vị độc lập, nhãn, nguồn dữ liệu, manifest/split, vai trò từng tập, metric chính, guardrail, nhóm có căn cứ, phương pháp bất định, threshold và người phê chuẩn, quy tắc dừng/falsify, xử lý thiếu dữ liệu, checkpoint, preprocessing và seed. Đổi tiêu chí sau khi xem kết quả phải được phiên bản hóa và gọi là exploratory. Tiền định giảm lựa chọn hậu nghiệm nhưng không chữa leakage, sampling bias, lỗi nhãn, multiplicity, cỡ mẫu thấp hay estimand sai.
 
-Linh khoanh “đơn vị độc lập”. “Nhiều crop từ cùng vật thể không nhất thiết độc lập; tính như vậy có thể làm độ bất định nhỏ giả tạo.” Group schema chỉ dùng được nếu metadata tồn tại và nối được, không thể dựng nhóm ánh sáng/camera từ trí nhớ. Với nhóm ít mẫu, kết luận có thể là “chưa phân định”.
-Cũng phải tách quality gate khỏi deployability gate. Qua tiêu chí chất lượng không đủ để vận hành: workload, thiết bị, batch, precision, latency percentile, throughput, peak memory, giám sát, rollback và bảo trì cần yêu cầu riêng. Huy nhắc không suy latency từ FLOPs; benchmark phải gắn target device và đường đi dữ liệu. Ở đây target, workload và các ngưỡng đều chưa chốt.
+Linh khoanh “đơn vị độc lập”. “Nhiều crop từ cùng vật thể không nhất thiết độc lập; tính như vậy có thể làm độ bất định nhỏ giả tạo.” Group schema chỉ dùng được nếu metadata tồn tại và nối được, không thể dựng nhóm ánh sáng/camera từ trí nhớ. Với nhóm ít mẫu, kết luận có thể là “chưa phân định”. Cũng phải tách quality gate khỏi deployability gate. Qua tiêu chí chất lượng không đủ để vận hành: workload, thiết bị, batch, precision, latency percentile, throughput, peak memory, giám sát, rollback và bảo trì cần yêu cầu riêng. Huy nhắc không suy latency từ FLOPs; benchmark phải gắn target device và đường đi dữ liệu. Ở đây target, workload và các ngưỡng đều chưa chốt.
 
 ## Từ chấp nhận đến canary—và quyền dừng
 
@@ -90,7 +89,7 @@ Minh chỉ vào hàng “sửa pipeline”. “Nếu audit provenance cho thấy
 Tôi thu gọn bảng trên màn hình. Đây là **bản ghi đề xuất trong cảnh hư cấu**, chưa được An hay một tổ chức thật phê chuẩn; không tạo deadline, ngưỡng, kết quả hoặc rollout.
 
 | Mục | Trạng thái / hành động đề xuất | Chủ sở hữu đề xuất | Điều kiện xem lại |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Chất lượng dữ liệu/đánh giá | Đề xuất xác minh task, unit, taxonomy, manifest, split, checkpoint và preprocessing; chưa chạy, chưa biết truy xuất thành công hay không | Minh (pipeline), Linh (protocol) | Sau khi có hồ sơ và quy tắc đánh giá được khóa |
 | Quyết định rủi ro | Hỏi nhóm sử dụng về hậu quả miss/trì hoãn, quyền định threshold và constraints; không tự gán xác suất, utility hay ngưỡng | An điều phối người có thẩm quyền; người vận hành cần được hỏi | Khi ưu tiên và authority được ghi rõ; chưa có mốc lịch được xác lập |
 | So sánh candidate | Chỉ đề xuất paired comparison/ablation sau khi task, split, metric, seeds, compute estimand và điều kiện được đăng ký; chưa chạy | Linh và Minh | Khi protocol đạt đồng thuận; kết quả có uncertainty đủ để phân biệt hoặc được ghi inconclusive |
