@@ -52,7 +52,7 @@ Minh gãi đầu nhận thua: “Bỏ phương án đệm biên. Vậy làm sao 
 
 Mười giờ sáng, tôi vẽ sơ đồ ba mảng **`A, B, C`** (Hình 4 Swin v1) lên bảng. Thay vì mở rộng lưới rồi đệm `0`, Swin **cuộn vòng bản đồ đặc trưng sang góc trên-trái đi `(-s, -s)`** bằng `torch.roll(x, shifts=(-s, -s), dims=(1, 2))`. Ô `(r_sh, c_sh)` sau dịch nhận token từ tọa độ gốc:
 
-$$(r_{\text{orig}},\; c_{\text{orig}}) = \bigl((r_{\text{sh}} + s) \bmod H,\;\; (c_{\text{sh}} + s) \bmod W\bigr)$$
+$$(r_{\text{orig}},\  c_{\text{orig}}) = \bigl((r_{\text{sh}} + s) \bmod H,\ \  (c_{\text{sh}} + s) \bmod W\bigr)$$
 
 Góc trên-trái **`A`** (`r < s, c < s`) cuộn xuống góc dưới-phải; dải trái **`B`** (`r ≥ s, c < s`) cuộn sang cạnh phải; dải trên **`C`** (`r < s, c ≥ s`) cuộn xuống cạnh dưới. Chạy `window_partition` 6 chiều lên lưới đã cuộn thu ngay **đúng `n_win = n_H·n_W` cửa sổ đều `M×M`** cỡ `(B·n_win, M², C)`.
 
@@ -84,7 +84,7 @@ Soi trên lưới `4×4 (M = 2, s = 1)`: `img_mask` có hàng `0–1 = [0,0,1,2]
 
 Tổng `4×4` có **`36/64` (`56,25%`)** cặp hợp lệ và **`28/64` (`43,75%`)** bị che (y hệt `8×8`: `576/1.024 = 56,25%`). Khi `M = 7, s = 3` lẻ, các mảnh biên **bất đối xứng** (`M - s = 4` vs `s = 3`): trên Stage 3 `14×14`, 9 vùng chứa `49, 28, 21, 28, 16, 12, 21, 12, 9` token — dải biên ghép `28/21` (`1.225` hợp lệ / `1.176` che = `48,98%`), góc ghép `16/12/12/9` (`625` / `1.776` = `73,97%`), tổng **`5.476/9.604` (`57,02%`)** hợp lệ và `42,98%` bị che; lên Stage 2 `28×28` đạt `77,01%` (`29.584/38.416`) và Stage 1 `56×56` đạt `88,13%` (`135.424/153.664`).
 
-Đoạn mã PyTorch sau tóm tắt cơ chế trên *(chỉ minh họa sư phạm đối chiếu Microsoft và Torchvision `0.29`, không được chạy kiểm chứng và không phải benchmark phần cứng)*:
+Đoạn mã PyTorch sau tóm tắt cơ chế trên *(chỉ minh họa sư phạm đối chiếu Microsoft và Torchvision, không được chạy kiểm chứng và không phải benchmark phần cứng)*:
 
 ```python
 import torch
@@ -109,7 +109,7 @@ def sw_msa_step(x: torch.Tensor, M: int, s: int, qkv_attn_fn, attn_mask=None):
     return torch.roll(out, shifts=(s, s), dims=(1, 2)) if s > 0 else out
 ```
 
-Huy chỉ ra khác biệt thực tế giữa hai thư viện: Microsoft tính tĩnh `attn_mask` trong `__init__` vào `register_buffer` (cho kích thước cố định), còn Torchvision `0.29` đệm động phải–dưới `(pad_H, pad_W)`, dựng mask động, chạy reverse roll rồi cắt `x[:, :H, :W, :].contiguous()`.
+Huy chỉ ra khác biệt thực tế giữa hai thư viện: Microsoft tính tĩnh `attn_mask` trong `__init__` vào `register_buffer` (cho kích thước cố định), còn Torchvision đệm động phải–dưới `(pad_H, pad_W)`, dựng mask động, chạy reverse roll rồi cắt `x[:, :H, :W, :].contiguous()`.
 
 Phần hai của **Check A** đối chứng trực tiếp trên `(1, 4, 4, 4), M = 2, s = 1, h = 2, d_h = 2`: **Nhánh 1** chạy tường minh `9` cửa sổ con biến thiên kích thước (`1×1, 1×2, 2×1, 2×2`), **Nhánh 2** chạy `4` cửa sổ lô `2×2` (`roll(-1,-1)` + `attn_mask` + `roll(+1,+1)`). Sai số tổng hàng softmax là `1,11e-16`, còn sai khác cực đại giữa hai nhánh — cả tiểu lớp SW-MSA lẫn trọn khối Pre-LN + GELU MLP, dưới cả `-inf` và `-100,0` — bằng đúng **`0,0`**.
 
@@ -143,13 +143,13 @@ Linh nhìn dòng `-100.0` trong mã tham chiếu rồi hỏi: “Microsoft và T
 
 Khi `Δ = 95..100`, `-100,0` rò từ `0,67%` lên `50%`, còn `-inf` giữ **`0,0`** mà không bao giờ sinh `NaN` vì đường chéo chính luôn thỏa `attn_mask[w, i, i] == 0,0` — mọi hàng đều còn ít nhất `1` khóa mở (tối thiểu `1, 4, 9, 9, 9` khóa từ `4×4` tới `56×56`).
 
-Cuối cùng, **Check D** chốt khóa biên **Stage 4 (`7×7, M = 7`)**: lưới chỉ còn `1` cửa sổ toàn cục; cố để `s = 3` qua `img_mask` 9 vùng sẽ cắt nát nó thành 4 mảnh giả `{4:16, 5:12, 7:12, 8:9}` và **chặt oan `1.776/2.401` (`73,97%`)** cặp hợp lệ (chỉ giữ `625/2.401 = 26,03%`). Microsoft chặn bằng `min(H, W) <= M ⇒ shift_size = 0` giữ trọn `100%`; Torchvision `0.29` còn sao chép `shift_size.copy()` rồi khóa **độc lập từng trục** (`window_size[i] >= pad_dim`), nên trên lưới chữ nhật `7×14`, Torchvision đặt `[0, 3]` giữ `3.626/4.802` cặp hợp lệ so với `[0, 0]` của Microsoft — nhưng Huy nhắc thêm rằng trên ảnh không chia hết, mặt nạ 9 vùng của Torchvision không tách riêng các ô đệm `0` phải–dưới khỏi các ô thật kề cạnh trong cùng tiểu vùng biên trước lúc cắt ngược.
+Cuối cùng, **Check D** chốt khóa biên **Stage 4 (`7×7, M = 7`)**: lưới chỉ còn `1` cửa sổ toàn cục; cố để `s = 3` qua `img_mask` 9 vùng sẽ cắt nát nó thành 4 mảnh giả `{4:16, 5:12, 7:12, 8:9}` và **chặt oan `1.776/2.401` (`73,97%`)** cặp hợp lệ (chỉ giữ `625/2.401 = 26,03%`). Microsoft chặn bằng `min(H, W) <= M ⇒ shift_size = 0` giữ trọn `100%`; Torchvision còn sao chép `shift_size.copy()` rồi khóa **độc lập từng trục** (`window_size[i] >= pad_dim`), nên trên lưới chữ nhật `7×14`, Torchvision đặt `[0, 3]` giữ `3.626/4.802` cặp hợp lệ so với `[0, 0]` của Microsoft — nhưng Huy nhắc thêm rằng trên ảnh không chia hết, mặt nạ 9 vùng của Torchvision không tách riêng các ô đệm `0` phải–dưới khỏi các ô thật kề cạnh trong cùng tiểu vùng biên trước lúc cắt ngược.
 
 Huy gập sổ, hiếm khi gật đầu dứt khoát thế: “Tới đây ba cái khóa hôm qua mới thực sự qua bài — biết cả phép toán lẫn đủ bẫy im lặng để viết kiểm thử chặn trước.”
 
 ## Ranh giới kiểm chứng, câu hỏi trong cửa sổ và bước tiếp theo
 
-Mười hai giờ bốn lăm, tôi cùng Linh ghi ranh giới **Check A–D**: kịch bản thuần Python xác định trên `Python 3.15.2`, lưới tổng hợp và trọng số đặt tay chưa huấn luyện, không randomness, không phải dữ liệu dự án hay benchmark phần cứng, cố ý chưa cài bias vị trí tương đối hay gộp patch.
+Mười hai giờ bốn lăm, tôi cùng Linh ghi ranh giới **Check A–D**: kịch bản thuần Python xác định trên Python, lưới tổng hợp và trọng số đặt tay chưa huấn luyện, không randomness, không phải dữ liệu dự án hay benchmark phần cứng, cố ý chưa cài bias vị trí tương đối hay gộp patch.
 
 Linh khóa trạng thái dự án: số liệu V100 chỉ là ngữ cảnh học thuật; nguyên nhân gốc vẫn chưa xác định, lựa chọn mô hình để ngỏ, so sánh kiến trúc và kiểm định đóng góp chưa chạy, F-19 thiếu ảnh gốc, nhãn chuẩn, nhật ký dự đoán cùng hình học camera, còn đo hộp suy luận xưởng vẫn chưa thực thi.
 
