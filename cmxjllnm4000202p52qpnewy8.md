@@ -92,7 +92,7 @@ Tôi nhân công thức với depth và lập bảng trên bảng trắng:
 
 Stage 3 có tổng lớn nhất trong bảng vì sáu block vẫn đủ lớn sau khi `N` giảm. Nhưng “nhiều block nhất”, “nhiều MAC nhất” và “nhiều tham số nhất” là ba câu hỏi khác nhau. Mỗi Patch Merging, theo cùng quy ước và kích thước chẵn, có phần chiếu `8C²` tham số và `8C²·(N/4)` MAC; ba phép chiếu trong card này mỗi phép có 57,802,752 MAC. Cùng cộng stem, classifier và các phần nhỏ, phép tính đại số cho tổng khoảng `4.4906G`.
 
-Con số `4.49 GFLOPS` cũng xuất hiện trong metadata Torchvision 0.29 cho weight Swin-T, cùng số tham số chính xác `28,288,354`. Bài báo làm tròn cấu hình này thành khoảng `29M` và `4.5G` trong điều kiện tham chiếu của họ. Tôi viết “reference” bên cạnh cả hai.
+Con số `4.49 GFLOPS` cũng xuất hiện trong metadata Torchvision cho weight Swin-T, cùng số tham số chính xác `28,288,354`. Bài báo làm tròn cấu hình này thành khoảng `29M` và `4.5G` trong điều kiện tham chiếu của họ. Tôi viết “reference” bên cạnh cả hai.
 
 ### Parameter ledger: gần đúng theo stage, total theo implementation
 
@@ -107,7 +107,7 @@ Lần này Linh không cho tôi viết một con số tổng rồi gọi đó l�
 
 Cộng các hàng block cho khoảng `25,959,258` tham số; ba Patch Merging cho khoảng `1,553,664` theo công thức projection `8C²` cộng affine LayerNorm `8C`. Stem, norm cuối và classifier còn phụ thuộc số kênh ảnh, cách khai báo bias, số lớp và implementation; chẳng hạn một classifier ImageNet `768→1000` có thêm `769,000` tham số. Đây là ledger để chỉ ra thành phần và quy ước, không phải phép đo hoặc một bản tái tạo được đảm bảo khớp mọi builder.
 
-Torchvision 0.29 công bố **28,288,354** tham số cho weight enum Swin-T được đặt tên trong metadata của nó. Con số này chỉ được gắn với implementation/weight enum đó; nó không phải tổng mà chương tự đo trên dự án. Cộng các hàng block, ba Patch Merging và classifier ở trên với stem (4,704 tham số convolution và 192 tham số LayerNorm) và norm cuối (1,536 tham số) cho đúng 28,288,354; các hàng block đã gồm bias, LayerNorm và bảng relative-position bias.
+Torchvision công bố **28,288,354** tham số cho weight enum Swin-T được đặt tên trong metadata của nó. Con số này chỉ được gắn với implementation/weight enum đó; nó không phải tổng mà chương tự đo trên dự án. Cộng các hàng block, ba Patch Merging và classifier ở trên với stem (4,704 tham số convolution và 192 tham số LayerNorm) và norm cuối (1,536 tham số) cho đúng 28,288,354; các hàng block đã gồm bias, LayerNorm và bảng relative-position bias.
 
 “Vậy hộp của chúng ta chạy được trong bao lâu?” Huy hỏi.
 
