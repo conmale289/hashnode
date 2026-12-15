@@ -1,5 +1,8 @@
 ---
 title: "Chương 8: Những biến số tưởng chừng có liên quan"
+seoDescription: "Câu hỏi trên bảng
+Linh giữ nguyên ba vòng tròn trên bảng từ cuối buổi họp trước. Hai vòng đầu là X và Y; vòng thứ ba, Z, nằm phía trên chúng. Cô chưa nối mũi tên nào.
+— Nếu mai này một đặc trưng"
 datePublished: 2026-12-15T04:48:04.161Z
 cuid: cmxo80oju000202kw7he269mx
 slug: predictive-healthcare-ch008
