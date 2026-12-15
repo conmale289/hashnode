@@ -43,7 +43,7 @@ Phát sớm mua thời gian bằng dữ liệu chưa đầy; chờ muộn mua t�
 
 Để tự tính, tôi ghi quy tắc của bài tập. Kiểm tra dữ liệu trước. Sau đó khử trùng lặp theo mã sự kiện ổn định. Cuối cùng mới xét watermark. Với thời điểm xử lý τ, watermark minh họa là:
 
-$$W(τ) = τ - 10\text{ phút}$$
+$$W(τ) = τ - 10\\text{ phút}$$
 
 Sự kiện hợp lệ được xem là muộn theo quy tắc nếu thời điểm sự kiện nhỏ hơn `W(τ)` khi nó đến lần đầu. Trong bài tập, sự kiện muộn vẫn được áp dụng nhưng mang cờ. Mười phút là số đặt cho phép tính này, không phải cấu hình triển khai.
 
