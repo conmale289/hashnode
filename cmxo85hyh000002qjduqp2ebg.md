@@ -17,15 +17,15 @@ Tôi hỏi anh hai điều. Hai mươi hàng ấy là những ai? Và bốn lỗ
 
 Linh mở bảng số đếm. Tám mươi hàng giả lập trong bài tập được chia thành bốn phần tách biệt: Train, Internal, Temporal và External, mỗi phần có hai mươi hàng. Trong mỗi phần, mười mã đầu thuộc nhóm A, mười mã sau thuộc nhóm B. Các nhóm và nhãn đều do chúng tôi dựng để học cách đọc kết quả. Chúng không đại diện cho nhóm dân số hay người bệnh thật.
 
-Nhãn đích là $Y\in\{0,1\}$. Tín hiệu đầu vào là $F\in\{0,1\}$. Quy tắc đã được cố định trước khi đếm là $Score=F$, và dự đoán dương khi $Score=1$. Nói gọn, dự đoán bằng chính tín hiệu $F$. Không có mô hình nào được huấn luyện trên Train và quy tắc này không học tham số từ Train. Nhãn $Y$ cũng không phải kết quả tổn thương thận cấp.
+Nhãn đích là \\(Y\\in\\{0,1\\}\\). Tín hiệu đầu vào là \\(F\\in\\{0,1\\}\\). Quy tắc đã được cố định trước khi đếm là \\(\\kern0pt Score=F\\), và dự đoán dương khi \\(\\kern0pt Score=1\\). Nói gọn, dự đoán bằng chính tín hiệu \\(\\kern0pt F\\). Không có mô hình nào được huấn luyện trên Train và quy tắc này không học tham số từ Train. Nhãn \\(\\kern0pt Y\\) cũng không phải kết quả tổn thương thận cấp.
 
-Trong phần Internal, nhóm A có năm dự đoán dương đúng và năm dự đoán âm đúng. Cả mười hàng đều đúng. Nhóm B có ba dự đoán dương đúng, hai biến cố bị bỏ sót, hai báo động giả và ba dự đoán âm đúng. Nhóm B đúng sáu trên mười. Gộp hai nhóm, ta được mười sáu trên hai mươi, tức $0{,}80$. Bốn lỗi của B vẫn nằm trong con số tổng ấy.
+Trong phần Internal, nhóm A có năm dự đoán dương đúng và năm dự đoán âm đúng. Cả mười hàng đều đúng. Nhóm B có ba dự đoán dương đúng, hai biến cố bị bỏ sót, hai báo động giả và ba dự đoán âm đúng. Nhóm B đúng sáu trên mười. Gộp hai nhóm, ta được mười sáu trên hai mươi, tức \\(\\kern0pt 0{,}80\\). Bốn lỗi của B vẫn nằm trong con số tổng ấy.
 
 “Vậy 0,80 không hề nói mọi nhóm đều đạt 0,80,” Linh nhắc. “Nó là kết quả của mười trên mười ở A và sáu trên mười ở B.”
 
-Với B, mẫu số cũng quyết định độ nhạy của con số. Nhóm có năm biến cố và năm trường hợp không biến cố. Chỉ cần một hàng đổi từ đúng sang sai, accuracy đổi $1/10=0{,}10$, từ $0{,}60$ thành $0{,}50$ hoặc $0{,}70$. Nếu một biến cố đổi từ bỏ sót sang phát hiện, sensitivity đổi $1/5=0{,}20$. Một trường hợp không biến cố đổi từ báo động giả sang âm đúng cũng làm specificity đổi $1/5=0{,}20$. Phần trăm nhóm con vì thế cần đi cùng số hàng và số biến cố.
+Với B, mẫu số cũng quyết định độ nhạy của con số. Nhóm có năm biến cố và năm trường hợp không biến cố. Chỉ cần một hàng đổi từ đúng sang sai, accuracy đổi \\(\\kern0pt 1/10=0{,}10\\), từ \\(\\kern0pt 0{,}60\\) thành \\(\\kern0pt 0{,}50\\) hoặc \\(\\kern0pt 0{,}70\\). Nếu một biến cố đổi từ bỏ sót sang phát hiện, sensitivity đổi \\(\\kern0pt 1/5=0{,}20\\). Một trường hợp không biến cố đổi từ báo động giả sang âm đúng cũng làm specificity đổi \\(\\kern0pt 1/5=0{,}20\\). Phần trăm nhóm con vì thế cần đi cùng số hàng và số biến cố.
 
-Ở Temporal, phần dữ liệu thuộc một kỳ sau trong cùng bối cảnh giả lập, tổng cộng đúng mười hai trên hai mươi, hay $0{,}60$. A đúng tám trên mười, B đúng bốn trên mười. So với Internal, cả hai nhóm đều giảm hai hàng trên mười. Ở External, bối cảnh giả lập đã đổi. Tổng đúng còn mười trên hai mươi, hay $0{,}50$. A đúng sáu trên mười, giảm thêm hai hàng so với Temporal. B vẫn đúng bốn trên mười.
+Ở Temporal, phần dữ liệu thuộc một kỳ sau trong cùng bối cảnh giả lập, tổng cộng đúng mười hai trên hai mươi, hay \\(\\kern0pt 0{,}60\\). A đúng tám trên mười, B đúng bốn trên mười. So với Internal, cả hai nhóm đều giảm hai hàng trên mười. Ở External, bối cảnh giả lập đã đổi. Tổng đúng còn mười trên hai mươi, hay \\(\\kern0pt 0{,}50\\). A đúng sáu trên mười, giảm thêm hai hàng so với Temporal. B vẫn đúng bốn trên mười.
 
 Ba phép so sánh cho ba tín hiệu khác nhau. Internal cho thấy khoảng cách A–B đã có ngay trong cùng kỳ. Temporal cho thấy cả hai nhóm cùng giảm ở kỳ sau. External cho thấy mức giảm khác nhau giữa hai nhóm khi bối cảnh đổi.
 
@@ -46,13 +46,13 @@ Linh viết lại toàn bộ số đếm. TP là dương tính thật, FN là â
 | External | B | 2 | 3 | 3 | 2 | 4/10 | 0,40 | 2/5 | 2/5 |
 | External | ALL | 5 | 5 | 5 | 5 | 10/20 | 0,50 | 5/10 | 5/10 |
 
-Trong mỗi hàng A hoặc B có năm $Y=1$ và năm $Y=0$. Mỗi hàng ALL có mười nhãn dương và mười nhãn âm. Các số đếm còn có tính đối xứng: TP bằng TN, FN bằng FP. Bởi vậy sensitivity, specificity và accuracy bằng nhau trong cả mười hai hàng. Đây là hệ quả của cách dựng bảng cân bằng, không phải quy luật chung và cũng không phải tỷ lệ biến cố của một quần thể.
+Trong mỗi hàng A hoặc B có năm \\(\\kern0pt Y=1\\) và năm \\(\\kern0pt Y=0\\). Mỗi hàng ALL có mười nhãn dương và mười nhãn âm. Các số đếm còn có tính đối xứng: TP bằng TN, FN bằng FP. Bởi vậy sensitivity, specificity và accuracy bằng nhau trong cả mười hai hàng. Đây là hệ quả của cách dựng bảng cân bằng, không phải quy luật chung và cũng không phải tỷ lệ biến cố của một quần thể.
 
 Minh nhìn lại lời vừa nói rồi tự sửa. “Tổng nội bộ 0,80 che mất B. Tôi không thể dùng riêng nó để nói đã sẵn sàng.”
 
 Một nguy cơ khác là cùng một người xuất hiện ở cả hai phía của phép chia, hoặc dữ liệu đánh giá đã góp phần vào huấn luyện, tinh chỉnh siêu tham số hay chọn mô hình. Khi đó, kết quả có thể phản ánh việc mô hình đã gặp người ấy hoặc đã được lựa chọn theo chính phần đánh giá. Bài tập này loại khả năng đó bằng thiết kế: các mã hàng tách biệt và quy tắc không được học từ dữ liệu đánh giá. Điều này không kiểm tra được nguy cơ ấy trong một nghiên cứu thật.
 
-Điểm $F$ trong bài tập chỉ có hai giá trị, 0 và 1. Nó không cho ta xác suất để đánh giá calibration (hiệu chuẩn). Tuy vậy, điểm nhị phân vẫn cho phép tính diện tích dưới đường cong ROC (ROC AUC) khi xử lý đúng các cặp hòa. Trong nhóm Internal gộp, 8 trong 10 ca dương được chấm 1 và 2 ca dương được chấm 0. Trong 10 ca âm, 2 được chấm 1 và 8 được chấm 0. Như vậy, trong 100 cặp dương–âm, 64 cặp được xếp đúng và 32 cặp hòa. Mỗi cặp hòa đóng góp nửa điểm, nên AUC là $(64+0{,}5\times32)/100=0{,}80$. Đây chỉ là thứ hạng rất thô của điểm hai mức. Bài tập không phát xác suất và không đánh giá hiệu chuẩn.
+Điểm \\(\\kern0pt F\\) trong bài tập chỉ có hai giá trị, 0 và 1. Nó không cho ta xác suất để đánh giá calibration (hiệu chuẩn). Tuy vậy, điểm nhị phân vẫn cho phép tính diện tích dưới đường cong ROC (ROC AUC) khi xử lý đúng các cặp hòa. Trong nhóm Internal gộp, 8 trong 10 ca dương được chấm 1 và 2 ca dương được chấm 0. Trong 10 ca âm, 2 được chấm 1 và 8 được chấm 0. Như vậy, trong 100 cặp dương–âm, 64 cặp được xếp đúng và 32 cặp hòa. Mỗi cặp hòa đóng góp nửa điểm, nên AUC là \\((64+0{,}5\\times32)/100=0{,}80\\). Đây chỉ là thứ hạng rất thô của điểm hai mức. Bài tập không phát xác suất và không đánh giá hiệu chuẩn.
 
 ## Sáu bậc đánh giá, sáu câu hỏi khác nhau
 
@@ -93,7 +93,7 @@ Hai khái niệm tiếp theo là cách cuốn sách phân biệt câu hỏi thi�
 
 Tương tự, hiệu chuẩn tốt không thể tạo thay đổi chăm sóc nếu không ai nhìn thấy hoặc hành động theo đầu ra. Và hiệu năng hồi cứu tốt chưa phải bằng chứng về lợi ích lâm sàng. TRIPOD+AI là hướng dẫn báo cáo, không phải quy trình phát triển mô hình hay công cụ phê duyệt chất lượng. Hoàn thành các mục báo cáo không tự bảo đảm nghiên cứu tốt. Một mô hình cũng không giữ danh hiệu “đã kiểm định” bất kể phiên bản, thời gian và bối cảnh.
 
-Vậy Internal $0{,}80$ bảo vệ được lời khẳng định nào? Chỉ lời này: trong hai mươi hàng Internal giả lập thuộc cùng kỳ, lớp dự đoán $F$ khớp nhãn $Y$ ở mười sáu hàng. Bảng theo nhóm cho biết cả bốn lỗi đều nằm ở nhóm B. Kết quả ấy không nói được gì về kỳ sau, bối cảnh khác, quyết định của người dùng hay sức khỏe người bệnh.
+Vậy Internal \\(\\kern0pt 0{,}80\\) bảo vệ được lời khẳng định nào? Chỉ lời này: trong hai mươi hàng Internal giả lập thuộc cùng kỳ, lớp dự đoán \\(\\kern0pt F\\) khớp nhãn \\(\\kern0pt Y\\) ở mười sáu hàng. Bảng theo nhóm cho biết cả bốn lỗi đều nằm ở nhóm B. Kết quả ấy không nói được gì về kỳ sau, bối cảnh khác, quyết định của người dùng hay sức khỏe người bệnh.
 
 ## Nhóm con cần có tử số, mẫu số và bất định
 
@@ -103,7 +103,7 @@ Trong khung thiết kế của cuốn sách, báo cáo nhóm con cần nêu các
 
 Hướng dẫn làm rõ các điểm này ở nhiều mục: mục 14 yêu cầu mô tả cách tiếp cận công bằng và lý do; phần thuật ngữ giải thích công bằng là tránh phân biệt đối xử dựa trên tuổi, chủng tộc/dân tộc, giới tính hay tình trạng kinh tế-xã hội. Mục 23a yêu cầu báo cáo ước lượng hiệu năng kèm khoảng tin cậy cho các nhóm con then chốt. Mục 20b yêu cầu mô tả cỡ mẫu, số biến cố và khác biệt giữa các nhóm dân số trong từng nguồn hoặc bối cảnh. Mục 25 yêu cầu diễn giải vấn đề công bằng theo mục tiêu nghiên cứu và nghiên cứu trước. Nếu dữ liệu đánh giá không đại diện quần thể đích, ước lượng hiệu năng ở nhóm con có thể lệch; có đại diện tốt vẫn chưa đủ để bảo đảm công bằng.
 
-Trong mười hàng của B có năm biến cố. Một hàng làm accuracy thay đổi $0{,}10$; một biến cố làm sensitivity thay đổi $0{,}20$. Vì vậy, báo cáo một tỷ lệ nhóm mà thiếu số hàng và số biến cố sẽ che mất độ nhạy của nó với từng quan sát. Với nghiên cứu thật, cần kèm khoảng tin cậy cho ước lượng. Bài tập này không tính khoảng tin cậy và cũng không đề xuất ngưỡng cỡ mẫu tối thiểu từ mười hàng giả lập.
+Trong mười hàng của B có năm biến cố. Một hàng làm accuracy thay đổi \\(\\kern0pt 0{,}10\\); một biến cố làm sensitivity thay đổi \\(\\kern0pt 0{,}20\\). Vì vậy, báo cáo một tỷ lệ nhóm mà thiếu số hàng và số biến cố sẽ che mất độ nhạy của nó với từng quan sát. Với nghiên cứu thật, cần kèm khoảng tin cậy cho ước lượng. Bài tập này không tính khoảng tin cậy và cũng không đề xuất ngưỡng cỡ mẫu tối thiểu từ mười hàng giả lập.
 
 Những nhãn A và B ở đây không đại diện cho thuộc tính xã hội hay lâm sàng nào. Bảng chỉ cho thấy vì sao cần xem nhóm con bên cạnh kết quả tổng. Nó không đánh giá tính công bằng của một hệ thống thật, và chúng tôi không gán một công thức đo công bằng cụ thể nào cho TRIPOD+AI.
 
@@ -111,7 +111,7 @@ Những nhãn A và B ở đây không đại diện cho thuộc tính xã hội
 
 Minh hỏi: “Nếu công cụ giải thích cho biết mô hình dựa vào đặc trưng nào thì sao? Ta có thể dùng nó để kiểm tra kết luận không?”
 
-Hãy hình dung hai đặc trưng giả lập $u$ và $v$, không mang ý nghĩa lâm sàng. Ở cả hai bối cảnh trong ví dụ, dữ liệu quan sát chỉ nằm trong $u\in[0,2]$ và $v\in[0,2]$. Một hàng nằm tại $(1,1)$. Một phép thăm dò lại có thể tạo điểm $(3,1)$, ngoài miền quan sát theo $u$, hoặc $(1,-1)$, ngoài miền theo $v$.
+Hãy hình dung hai đặc trưng giả lập \\(\\kern0pt u\\) và \\(\\kern0pt v\\), không mang ý nghĩa lâm sàng. Ở cả hai bối cảnh trong ví dụ, dữ liệu quan sát chỉ nằm trong \\(u\\in\[0,2\]\\) và \\(v\\in\[0,2\]\\). Một hàng nằm tại \\(\\kern0pt (1,1)\\). Một phép thăm dò lại có thể tạo điểm \\(\\kern0pt (3,1)\\), ngoài miền quan sát theo \\(\\kern0pt u\\), hoặc \\(\\kern0pt (1,-1)\\), ngoài miền theo \\(\\kern0pt v\\).
 
 Hai điểm ấy giúp thấy một giới hạn đơn giản. Nếu lời giải thích được tính trên các đầu vào ngoài miền quan sát, nó mô tả cách quy tắc phản ứng với các điểm đó. Nó không tự cho biết quy tắc vận hành trên dữ liệu thật. Việc tạo các điểm thăm dò có thể hữu ích để đặt câu hỏi, nhưng không biến lời giải thích thành bằng chứng nhân quả, bằng chứng công bằng trên dữ liệu thật hay bằng chứng an toàn lâm sàng.
 
