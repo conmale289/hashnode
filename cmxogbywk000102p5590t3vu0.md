@@ -19,8 +19,7 @@ Huy xoay laptop về phía chúng tôi. Prototype có paragraph, confidence và 
 
 Lan đóng cửa sổ demo. “Bản này chỉ được đọc để review. Nó không phải fact store, càng không phải order.” Hương giữ medication semantics; Lan giữ intended clinical meaning và write boundary. (Nguồn 262; 263) Một medication mention hoặc candidate concept không tự trở thành medication fact hay order, cũng như một summary trôi chảy không tự có quyền ghi. Tôi nhìn nút ký như nhìn một công tắc điện: nhỏ, nhưng phía sau nó là một quyền chuyển trạng thái.
 
-
-![Hai biểu đồ riêng. Trái: ROUGE-1 F1 của bảy loại bản tóm tắt, mọi bản có lỗi sự thật vẫn đạt từ 0,84 đến 0,99, vượt hoặc gần ngưỡng 0,80. Phải: kiểm chứng từng claim giữ lại 100% bản có lỗi, 0% bản giống hệt và 100% bản diễn đạt lại đúng nghĩa (giữ nhầm vì luật trích xuất chưa nhận cách diễn đạt).](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/707d5a5c-b4ea-451e-83b6-bffce01f96e1.png)
+![Hai biểu đồ riêng. Trái: ROUGE-1 F1 của bảy loại bản tóm tắt, mọi bản có lỗi sự thật vẫn đạt từ 0,84 đến 0,99, vượt hoặc gần ngưỡng 0,80. Phải: kiểm chứng từng claim giữ lại 100% bản có lỗi, 0% bản giống hệt và 100% bản diễn đạt lại đúng nghĩa (giữ nhầm vì luật trích xuất chưa nhận cách diễn đạt).](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/707d5a5c-b4ea-451e-83b6-bffce01f96e1.png align="center")
 
 *Hình 25. Điểm chồng lấp từ (ROUGE-1) và kiểm chứng từng claim là hai thang đo khác nhau, nên vẽ ở hai biểu đồ: các bản đảo phủ định, đổi người có bệnh hoặc gấp đôi liều vẫn có ROUGE-1 ≥ 0.97 nhưng bị cổng claim giữ lại; cái giá là bản diễn đạt lại đúng nghĩa cũng bị giữ nhầm. Dữ liệu tổng hợp, ROUGE tự cài đặt.*
 
@@ -28,9 +27,7 @@ Lan đóng cửa sổ demo. “Bản này chỉ được đọc để review. N�
 
 Một summary là một chuỗi ký tự. Đối tượng cần kiểm tra là những mệnh đề vật chất nằm trong chuỗi đó. Tôi tách câu thành claim tối thiểu:
 
-$$
-c = (s, p, o, q, S, status)
-$$
+$$c = (s, p, o, q, S, status)$$
 
 Trong đó $s$ là subject, $p$ là predicate, $o$ là object, $q$ là các qualifier như experiencer, temporality, polarity, uncertainty và condition, $S$ là tập source span, còn `status` là trạng thái kiểm chứng. (Nguồn 265) Đây là proposed architecture của ASCLEPIUS, rút ra từ yêu cầu kiểm tra claim-level và provenance; nó chưa phải chuẩn lâm sàng đã được xác nhận.
 
@@ -50,16 +47,14 @@ Minh nhìn dòng JSON, rồi tự sửa trạng thái demo từ `ready` thành `
 
 Tôi từng thích ROUGE vì nó cho một con số nhanh. ROUGE-1 đếm unigram trùng giữa candidate và reference. Nếu $O$ là số token trùng, $m$ là số token trong candidate và $n$ là số token trong reference, thì:
 
-$$
-P = \frac{O}{m}, \qquad R = \frac{O}{n}, \qquad F_1 = \frac{2PR}{P+R}
-$$
+$$P = \frac{O}{m}, \qquad R = \frac{O}{n}, \qquad F_1 = \frac{2PR}{P+R}$$
 
 ROUGE hữu ích cho overlap và regression bề mặt. Nó không biết “mẹ” và “tôi” là hai experiencer, không biết “từng” và “đang” tách quá khứ khỏi hiện tại, cũng không biết “nếu” là điều kiện. (Nguồn 262; 263) Nghiên cứu về abstractive summarization cho thấy câu trôi chảy, có ROUGE tốt vẫn có thể không faithful; kết quả bị giới hạn bởi dữ liệu, hệ thống và người đánh giá của nghiên cứu, không phải bằng chứng an toàn lâm sàng.
 
 Entailment hỏi passage có buộc claim phải đúng theo nghĩa đã định nghĩa không. Contradiction hỏi passage có bác bỏ claim không. Neutral hoặc insufficient nói rằng passage chưa đủ để chọn. (Nguồn 265) NLI ở claim hoặc sentence granularity giúp phân loại các quan hệ này, nhưng model và aggregation vẫn ảnh hưởng kết quả; entailment không phải lời chứng nhận source là sự thật.
 
 | Claim | Passage | Quan hệ cần giữ |
-|---|---|---|
+| --- | --- | --- |
 | Mẹ tôi từng dùng A10. | Mẹ tôi từng dùng A10. | entailment |
 | Tôi đang dùng A10. | Mẹ tôi từng dùng A10; tôi chưa bắt đầu. | contradiction |
 | Tôi dùng A10 10 mg mỗi ngày. | Passage không nêu liều, tần suất hay việc bắt đầu. | insufficient hoặc contradiction |
@@ -120,9 +115,7 @@ else:
 
 Linh muốn đo ba việc khác nhau: claim được source hỗ trợ bao nhiêu, claim đã allow bao nhiêu có grounding đúng, và gateway giữ lại bao nhiêu. Với $N$ claim và $N_s$ claim được adjudicate là supported:
 
-$$
-Support\ Rate = \frac{N_s}{N}, \qquad Grounding\ Precision = \frac{N_{grounded\ and\ entailed}}{N_{allowed}}
-$$
+$$Support\ Rate = \frac{N_s}{N}, \qquad Grounding\ Precision = \frac{N_{grounded\ and\ entailed}}{N_{allowed}}$$
 
 Contradiction Rate và Omission Rate cũng cần denominator, đơn vị claim hay document, protocol adjudication và cách tính unresolved. (Nguồn 262; 263; 265) Không được trộn Support Rate của fixture với Grounding Precision của model khác rồi gọi là clinical performance.
 
@@ -151,26 +144,20 @@ Tôi bàn giao cho phần 26 một việc duy nhất: xây knowledge graph có t
 Trường hợp đảo hoán của fixture cho thấy vì sao độ chồng lấp từ vựng không thay thế được suy luận. Nguồn viết “Mẹ tôi từng dùng A10 trong quá khứ; tôi chưa bắt đầu, nếu bác sĩ đồng ý.” Câu ứng viên đổi thành “Tôi đã bắt đầu, nếu bác sĩ đồng ý.” Hai câu gần như trùng từ nên `ROUGE-1` đạt `0.9655`, cao hơn ngưỡng minh hoạ `0.8` dùng trong fixture, nhưng ứng viên vẫn bị giữ vì đổi polarity (`chưa bắt đầu` → `đã bắt đầu`) và làm mất điều kiện. Đây là phép minh hoạ cơ học: chỉ số giao thoa từ vựng đo độ giống bề mặt, còn gateway phải hỏi từng claim có được đoạn nguồn suy ra hay không.
 
 | Claim rút ra | Trạng thái xử trí | Lý do giữ lại |
-|---|---|---|
+| --- | --- | --- |
 | “Mẹ từng dùng A10 trong quá khứ” | Cho bác sĩ rà soát | Đúng experiencer, thời gian và đoạn nguồn |
 | “Tôi đã bắt đầu A10” | Giữ (hold) | Đảo polarity so với nguồn |
 | Bỏ điều kiện “nếu bác sĩ đồng ý” | Giữ (hold) | Mất qualifier, `NLI_NOT_ENTAILED` |
 
-## Phòng thí nghiệm nhỏ: ROUGE không thấy lỗi sự thật
-
-`labs/l12_summary_verification` chèn có chủ đích bảy loại lỗi vào các bản tóm tắt tổng hợp (40 bản mỗi loại): đảo phủ định, đổi người có bệnh, nhân đôi liều, thêm điều không có nguồn, bỏ một claim, bản diễn đạt lại đúng nghĩa và bản giống hệt. ROUGE-1 (tự cài đặt, trên âm tiết tiếng Việt) của các bản có lỗi sự thật vẫn nằm trong khoảng 0,84–0,99, tức nếu đặt ngưỡng 0,80 thì gần như mọi bản đều qua. Cổng kiểm chứng từng claim giữ lại 100% các bản có lỗi và 0% các bản giống hệt.
-
-Cái giá cũng cần nói rõ: cổng cũng giữ 100% các bản diễn đạt lại đúng nghĩa, vì bộ trích xuất luật không nhận ra cách nói “không ghi nhận”. Cổng an toàn hơn nhưng chưa dùng được; chi phí đó phải được giảm bằng cách mở rộng độ phủ hoặc chuyển các bản diễn đạt lại cho người xem xét, không bằng cách nới ngưỡng.
-
 ## Tài liệu tham khảo
 
-- **[262]** Joshua Maynez et al., On Faithfulness and Factuality in Abstractive Summarization, arXiv:2005.00661v1 (2020), https://arxiv.org/abs/2005.00661; Abstract, §§1–2, §§4–5, Tables 1, 4–5 (retrieved 2026-12-14 using curl -L --max-time 20). Primary empirical study with human annotations of faithfulness/factuality and analysis of intrinsic/extrinsic hallucination and entailment-based evaluation. Evidence is bounded to the XSum-style data, systems, annotators and metrics in the paper; it does not establish clinical safety or universal detector performance. (nguồn).
-- **[263]** Ziwei Ji et al., Survey of Hallucination in Natural Language Generation, arXiv:2202.03629v7 (2024), https://arxiv.org/abs/2202.03629; §§2–5 and §7 (retrieved 2026-12-14 using curl -L --max-time 20). Peer-reviewed ACM Computing Surveys survey, with versioned arXiv text, defining hallucination terminology and organizing causes, metrics, mitigation and summarization literature. Survey synthesis is not a clinical validation study; claims about individual methods require their primary papers. (nguồn).
-- **[264]** Lei Huang et al., A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions, arXiv:2311.05232v2 (2024), https://arxiv.org/abs/2311.05232; Abstract, §§2–5 (retrieved 2026-12-14 using curl -L --max-time 20). Survey of LLM hallucination taxonomy, detection, benchmarks, mitigation and RAG limitations. The downloaded version is v2 dated 2024-11-19; it is orientation and synthesis, not evidence that RAG or citations guarantee factuality. (nguồn).
-- **[265]** Philipp Laban et al., SummaC: Re-visiting NLI-based Models for Inconsistency Detection in Summarization, arXiv:2111.09525 (2022), https://arxiv.org/abs/2111.09525; §§1–2, §§4–5.3 (retrieved 2026-12-14 using curl -L --max-time 20). Primary benchmark/method paper on NLI-based inconsistency detection, claim/sentence granularity and aggregation of entailment/neutral/contradiction relations. Results depend on its datasets, NLI models and aggregation choices; not a clinical deployment validation. (nguồn).
-- **[266]** Brandon T. Willard and Rémi Louf, Efficient Guided Generation for Large Language Models, arXiv:2307.09702 (2023), https://arxiv.org/abs/2307.09702; Abstract, §§2–4 (retrieved 2026-12-14 using curl -L --max-time 20). Primary technical paper on grammar/constraint-guided token generation. It supports syntactic or structural control, not semantic entailment, source provenance, factuality or clinical safety. (nguồn).
-- **[267]** Synthetic frozen source passage and contrast set containing supported, intrinsic_contradiction, extrinsic_unsupported, omission, and schema_valid_but_ungrounded claims; no clinical data. (mô phỏng).
-- **[268]** Observed local run computes claim-level NLI-style entailment, contradiction/neutral outcomes, typed attributes, evidence spans, and gateway decisions. output.json SHA-256 b6c423557976a94778bd663e74441611b62493adbfb2652207f73457f701eeba. (quan sát cục bộ từ thí nghiệm).
-- **[269]** Observed synthetic inversion has ROUGE-1 F1 0.9655, above the 0.8 demonstration threshold, and is held with typed safety reason codes. output.json SHA-256 b6c423557976a94778bd663e74441611b62493adbfb2652207f73457f701eeba. (quan sát cục bộ từ thí nghiệm).
-- **[270]** Observed four-step gateway contract checks span reachability, attribute/polarity consistency, omission, and policy/write gate; only the fully passing supported claim is allowed for clinician review. (quan sát cục bộ từ thí nghiệm).
-- **[271]** Observed exit-0 standard-library run with command, Python/platform, simulated-input declaration, limitations, and SHA-256 hashes. run-metadata.json is the reproducibility record. (quan sát cục bộ từ thí nghiệm).
+- **\[262\]** Joshua Maynez et al., On Faithfulness and Factuality in Abstractive Summarization, arXiv:2005.00661v1 (2020), <https://arxiv.org/abs/2005.00661>; Abstract, §§1–2, §§4–5, Tables 1, 4–5 (retrieved 2026-12-14 using curl -L --max-time 20). Primary empirical study with human annotations of faithfulness/factuality and analysis of intrinsic/extrinsic hallucination and entailment-based evaluation. Evidence is bounded to the XSum-style data, systems, annotators and metrics in the paper; it does not establish clinical safety or universal detector performance. (nguồn).
+- **\[263\]** Ziwei Ji et al., Survey of Hallucination in Natural Language Generation, arXiv:2202.03629v7 (2024), <https://arxiv.org/abs/2202.03629>; §§2–5 and §7 (retrieved 2026-12-14 using curl -L --max-time 20). Peer-reviewed ACM Computing Surveys survey, with versioned arXiv text, defining hallucination terminology and organizing causes, metrics, mitigation and summarization literature. Survey synthesis is not a clinical validation study; claims about individual methods require their primary papers. (nguồn).
+- **\[264\]** Lei Huang et al., A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions, arXiv:2311.05232v2 (2024), <https://arxiv.org/abs/2311.05232>; Abstract, §§2–5 (retrieved 2026-12-14 using curl -L --max-time 20). Survey of LLM hallucination taxonomy, detection, benchmarks, mitigation and RAG limitations. The downloaded version is v2 dated 2024-11-19; it is orientation and synthesis, not evidence that RAG or citations guarantee factuality. (nguồn).
+- **\[265\]** Philipp Laban et al., SummaC: Re-visiting NLI-based Models for Inconsistency Detection in Summarization, arXiv:2111.09525 (2022), <https://arxiv.org/abs/2111.09525>; §§1–2, §§4–5.3 (retrieved 2026-12-14 using curl -L --max-time 20). Primary benchmark/method paper on NLI-based inconsistency detection, claim/sentence granularity and aggregation of entailment/neutral/contradiction relations. Results depend on its datasets, NLI models and aggregation choices; not a clinical deployment validation. (nguồn).
+- **\[266\]** Brandon T. Willard and Rémi Louf, Efficient Guided Generation for Large Language Models, arXiv:2307.09702 (2023), <https://arxiv.org/abs/2307.09702>; Abstract, §§2–4 (retrieved 2026-12-14 using curl -L --max-time 20). Primary technical paper on grammar/constraint-guided token generation. It supports syntactic or structural control, not semantic entailment, source provenance, factuality or clinical safety. (nguồn).
+- **\[267\]** Synthetic frozen source passage and contrast set containing supported, intrinsic_contradiction, extrinsic_unsupported, omission, and schema_valid_but_ungrounded claims; no clinical data. (mô phỏng).
+- **\[268\]** Observed local run computes claim-level NLI-style entailment, contradiction/neutral outcomes, typed attributes, evidence spans, and gateway decisions. output.json SHA-256 b6c423557976a94778bd663e74441611b62493adbfb2652207f73457f701eeba. (quan sát cục bộ từ thí nghiệm).
+- **\[269\]** Observed synthetic inversion has ROUGE-1 F1 0.9655, above the 0.8 demonstration threshold, and is held with typed safety reason codes. output.json SHA-256 b6c423557976a94778bd663e74441611b62493adbfb2652207f73457f701eeba. (quan sát cục bộ từ thí nghiệm).
+- **\[270\]** Observed four-step gateway contract checks span reachability, attribute/polarity consistency, omission, and policy/write gate; only the fully passing supported claim is allowed for clinician review. (quan sát cục bộ từ thí nghiệm).
+- **\[271\]** Observed exit-0 standard-library run with command, Python/platform, simulated-input declaration, limitations, and SHA-256 hashes. run-metadata.json is the reproducibility record. (quan sát cục bộ từ thí nghiệm).
