@@ -10,7 +10,7 @@ tags: data-science, machine-learning, time-series, healthcare, clinical-ai
 
 ## Câu hỏi trên bảng
 
-Linh giữ nguyên ba vòng tròn trên bảng từ cuối buổi họp trước. Hai vòng đầu là $X$ và $Y$; vòng thứ ba, $Z$, nằm phía trên chúng. Cô chưa nối mũi tên nào.
+Linh giữ nguyên ba vòng tròn trên bảng từ cuối buổi họp trước. Hai vòng đầu là \\(\\relax X\\) và \\(\\relax Y\\); vòng thứ ba, \\(\\relax Z\\), nằm phía trên chúng. Cô chưa nối mũi tên nào.
 
 — Nếu mai này một đặc trưng nào đó đi cùng kết quả cần dự báo, ta sẽ gọi nó là tín hiệu hay nguyên nhân? — Lan hỏi.
 
@@ -26,7 +26,7 @@ Minh ngừng xoay bút.
 
 — Một sự gộp rất dễ mắc — Linh nói. — Nhưng nếu ta trả lời nhầm, phần còn lại có thể được tính toán rất đẹp mà vẫn không trả lời câu hỏi cần biết.
 
-Tôi nhìn lại hai nút $X$ và $Y$. Trong ví dụ tổng quát của buổi họp này, $X$ chỉ một biến được ghi nhận và $Y$ là một kết quả cần mô tả hoặc dự báo. Chúng chưa đại diện cho đặc trưng hay kết cục cụ thể nào của PROMETHEUS. $Z$ cũng chỉ là một biến giả định có thể liên quan đến cả hai. Không có tập dữ liệu trong phòng để tính một mối liên hệ, càng không có căn cứ để chọn một cơ chế nhân quả.
+Tôi nhìn lại hai nút \\(\\relax X\\) và \\(\\relax Y\\). Trong ví dụ tổng quát của buổi họp này, \\(\\relax X\\) chỉ một biến được ghi nhận và \\(\\relax Y\\) là một kết quả cần mô tả hoặc dự báo. Chúng chưa đại diện cho đặc trưng hay kết cục cụ thể nào của PROMETHEUS. \\(\\relax Z\\) cũng chỉ là một biến giả định có thể liên quan đến cả hai. Không có tập dữ liệu trong phòng để tính một mối liên hệ, càng không có căn cứ để chọn một cơ chế nhân quả.
 
 Lan kéo ghế sát bàn hơn.
 
@@ -36,34 +36,34 @@ Lan kéo ghế sát bàn hơn.
 
 ## Hiệp phương sai: hai biến cùng lệch về phía nào?
 
-Giả sử ta quan sát $n$ cặp giá trị $(x_i,y_i)$. Trung bình mẫu của chúng là $\bar{x}$ và $\bar{y}$. Hiệp phương sai mẫu được định nghĩa:
+Giả sử ta quan sát \\(\\relax n\\) cặp giá trị \\(\\relax (x\_i,y\_i)\\). Trung bình mẫu của chúng là \\(\\bar{x}\\) và \\(\\bar{y}\\). Hiệp phương sai mẫu được định nghĩa:
 
 $$
-s_{xy}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}).
+s\_{xy}=\\frac{1}{n-1}\\sum\_{i=1}^{n}(x\_i-\\bar{x})(y\_i-\\bar{y}).
 $$
 
 Với một tổng thể xác suất, định nghĩa tương ứng là:
 
 $$
-\operatorname{Cov}(X,Y)
-=\operatorname{E}\left[(X-\mu_X)(Y-\mu_Y)\right],
+\\operatorname{Cov}(X,Y)
+=\\operatorname{E}\\left\[(X-\\mu\_X)(Y-\\mu\_Y)\\right\],
 $$
 
-trong đó $\mu_X=\operatorname{E}[X]$, $\mu_Y=\operatorname{E}[Y]$. Hiệp phương sai lấy tích của hai độ lệch khỏi trung bình rồi lấy trung bình kỳ vọng; trong công thức mẫu, mẫu số $n-1$ là quy ước ước lượng hiệp phương sai tổng thể không chệch khi các cặp được lấy mẫu độc lập, đồng phân phối với phương sai hữu hạn. Nếu dùng toàn bộ hữu hạn đối tượng cần mô tả thay vì ước lượng tổng thể lớn hơn, phép chia cho $n$ cũng có thể phù hợp, nhưng phải nêu rõ đang dùng quy ước nào.
+trong đó \\(\\mu\_X=\\operatorname{E}\[X\]\\), \\(\\mu\_Y=\\operatorname{E}\[Y\]\\). Hiệp phương sai lấy tích của hai độ lệch khỏi trung bình rồi lấy trung bình kỳ vọng; trong công thức mẫu, mẫu số \\(\\relax n-1\\) là quy ước ước lượng hiệp phương sai tổng thể không chệch khi các cặp được lấy mẫu độc lập, đồng phân phối với phương sai hữu hạn. Nếu dùng toàn bộ hữu hạn đối tượng cần mô tả thay vì ước lượng tổng thể lớn hơn, phép chia cho \\(\\relax n\\) cũng có thể phù hợp, nhưng phải nêu rõ đang dùng quy ước nào.
 
-Tích $(x_i-\bar{x})(y_i-\bar{y})$ dương khi hai giá trị cùng ở trên trung bình hoặc cùng ở dưới trung bình. Nó âm khi một giá trị nằm trên trung bình còn giá trị kia nằm dưới. Những tích dương lớn và âm lớn sẽ cộng lại; hiệp phương sai là bản tóm tắt hướng cùng biến thiên ấy.
+Tích \\((x\_i-\\bar{x})(y\_i-\\bar{y})\\) dương khi hai giá trị cùng ở trên trung bình hoặc cùng ở dưới trung bình. Nó âm khi một giá trị nằm trên trung bình còn giá trị kia nằm dưới. Những tích dương lớn và âm lớn sẽ cộng lại; hiệp phương sai là bản tóm tắt hướng cùng biến thiên ấy.
 
-Đơn vị của hiệp phương sai là tích đơn vị của $X$ và $Y$. Nếu $X$ tính bằng mét còn $Y$ tính bằng giây, đơn vị của hiệp phương sai là mét-giây. Nếu đổi thang đo, chẳng hạn chuyển mét sang centimet, hiệp phương sai cũng đổi theo. Bởi thế, độ lớn của nó không thuận tiện để so sánh giữa những cặp biến có đơn vị khác nhau.
+Đơn vị của hiệp phương sai là tích đơn vị của \\(\\relax X\\) và \\(\\relax Y\\). Nếu \\(\\relax X\\) tính bằng mét còn \\(\\relax Y\\) tính bằng giây, đơn vị của hiệp phương sai là mét-giây. Nếu đổi thang đo, chẳng hạn chuyển mét sang centimet, hiệp phương sai cũng đổi theo. Bởi thế, độ lớn của nó không thuận tiện để so sánh giữa những cặp biến có đơn vị khác nhau.
 
 Hiệp phương sai cũng chỉ gói gọn một phần của cấu trúc dữ liệu. Một con số không nói cho ta biết các điểm nằm trên đường thẳng, tạo thành đường cong, hay bị chi phối bởi một vài điểm xa phần còn lại. Hãy luôn xem biểu đồ phân tán hoặc kiểm tra hình dạng dữ liệu trước khi đọc một con số tóm tắt như thể nó là toàn bộ mối quan hệ.
 
-Minh ghi “cùng biến thiên” bên cạnh $s_{xy}$.
+Minh ghi “cùng biến thiên” bên cạnh \\(\\relax s\_{xy}\\).
 
 — Vậy nếu hiệp phương sai dương, hai biến tăng cùng nhau?
 
 — Trung bình thì tích độ lệch có xu hướng dương — tôi đáp. — Nhưng câu đó chưa cho biết bao nhiêu, chưa nói quan hệ tuyến tính tốt đến đâu, và không cho biết biến nào đi trước hay gây ra biến nào.
 
-Linh nối một mũi tên hai chiều giữa $X$ và $Y$, rồi gạch mũi tên ấy đi.
+Linh nối một mũi tên hai chiều giữa \\(\\relax X\\) và \\(\\relax Y\\), rồi gạch mũi tên ấy đi.
 
 — Với một bảng quan sát, sự đối xứng là tính chất của phép tóm tắt. Đừng biến nó thành mũi tên thời gian.
 
@@ -72,21 +72,21 @@ Linh nối một mũi tên hai chiều giữa $X$ và $Y$, rồi gạch mũi tê
 Hệ số tương quan Pearson chuẩn hóa hiệp phương sai bằng độ lệch chuẩn của hai biến:
 
 $$
-r_{XY}=\frac{s_{xy}}{s_xs_y},
+r\_{XY}=\\frac{s\_{xy}}{s\_xs\_y},
 $$
 
-trong đó $s_x$ và $s_y$ là độ lệch chuẩn mẫu. Nếu hai biến có phương sai dương, ta cũng có thể viết công thức tổng thể:
+trong đó \\(\\relax s\_x\\) và \\(\\relax s\_y\\) là độ lệch chuẩn mẫu. Nếu hai biến có phương sai dương, ta cũng có thể viết công thức tổng thể:
 
 $$
-\rho_{XY}
-=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}.
+\\rho\_{XY}
+=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma\_X\\sigma\_Y}.
 $$
 
-Vì tử số và mẫu số cùng đổi theo đơn vị, hệ số Pearson không có đơn vị. Với cách tính thông thường, giá trị của nó nằm trong đoạn $[-1,1]$. Gần $+1$ tương ứng với liên hệ tuyến tính dương mạnh trong mẫu; gần $-1$ tương ứng với liên hệ tuyến tính âm mạnh; gần 0 cho biết không thấy xu hướng tuyến tính rõ theo hệ số này.
+Vì tử số và mẫu số cùng đổi theo đơn vị, hệ số Pearson không có đơn vị. Với cách tính thông thường, giá trị của nó nằm trong đoạn \\(\\relax \[-1,1\]\\). Gần \\(\\relax +1\\) tương ứng với liên hệ tuyến tính dương mạnh trong mẫu; gần \\(\\relax -1\\) tương ứng với liên hệ tuyến tính âm mạnh; gần 0 cho biết không thấy xu hướng tuyến tính rõ theo hệ số này.
 
-Ở đây cần nhấn mạnh chữ *tuyến tính*. Pearson đo mức độ các điểm nằm gần một đường thẳng theo hướng tăng hoặc giảm. Nó không đo mọi dạng phụ thuộc. Chẳng hạn, nếu $X$ phân bố đối xứng quanh 0 và $Y=X^2$, giá trị lớn của $X$ theo cả hai phía đều đi cùng $Y$ lớn. Mẫu hình có thể cong rõ rệt, trong khi các tích lệch dương và âm triệt tiêu khiến tương quan Pearson bằng 0 trong tổng thể đối xứng. Trong ví dụ đối xứng ấy, tương quan tổng thể bằng 0 dù hai biến phụ thuộc nhau. Còn nếu $r=0$ được tính từ một mẫu, ta chỉ biết hiệp phương sai mẫu bằng 0. Điều đó không chứng minh tương quan tổng thể bằng 0 hay hai biến độc lập.
+Ở đây cần nhấn mạnh chữ *tuyến tính*. Pearson đo mức độ các điểm nằm gần một đường thẳng theo hướng tăng hoặc giảm. Nó không đo mọi dạng phụ thuộc. Chẳng hạn, nếu \\(\\relax X\\) phân bố đối xứng quanh 0 và \\(\\relax Y=X^2\\), giá trị lớn của \\(\\relax X\\) theo cả hai phía đều đi cùng \\(\\relax Y\\) lớn. Mẫu hình có thể cong rõ rệt, trong khi các tích lệch dương và âm triệt tiêu khiến tương quan Pearson bằng 0 trong tổng thể đối xứng. Trong ví dụ đối xứng ấy, tương quan tổng thể bằng 0 dù hai biến phụ thuộc nhau. Còn nếu \\(\\relax r=0\\) được tính từ một mẫu, ta chỉ biết hiệp phương sai mẫu bằng 0. Điều đó không chứng minh tương quan tổng thể bằng 0 hay hai biến độc lập.
 
-Các điểm ngoại lệ cũng có thể kéo đường thẳng và làm đổi đáng kể $r$. Vì thế, người phân tích nên nhìn biểu đồ, kiểm tra cách thu thập và xem liệu một số điểm có ảnh hưởng quá lớn hay không. Hệ số có thể đúng theo phép tính mà diễn giải vẫn sai nếu mẫu dữ liệu bị chọn lọc, giá trị bị ghi sai, hoặc các cặp quan sát không đại diện cho câu hỏi.
+Các điểm ngoại lệ cũng có thể kéo đường thẳng và làm đổi đáng kể \\(\\relax r\\). Vì thế, người phân tích nên nhìn biểu đồ, kiểm tra cách thu thập và xem liệu một số điểm có ảnh hưởng quá lớn hay không. Hệ số có thể đúng theo phép tính mà diễn giải vẫn sai nếu mẫu dữ liệu bị chọn lọc, giá trị bị ghi sai, hoặc các cặp quan sát không đại diện cho câu hỏi.
 
 Linh xoay bảng về phía Minh.
 
@@ -98,15 +98,15 @@ Linh xoay bảng về phía Minh.
 
 ## Spearman: liên hệ đơn điệu qua thứ hạng
 
-Có những quan hệ không nằm gần đường thẳng nhưng vẫn tăng hoặc giảm có trật tự. Ta có thể thay giá trị gốc bằng thứ hạng của chúng rồi tính tương quan Pearson trên các thứ hạng. Hệ số đó là tương quan hạng Spearman, thường ký hiệu $\rho_s$. Nếu giá trị bị trùng, hạng thường được gán theo quy ước xử lý đồng hạng; vì vậy công thức rút gọn không có hạng trùng không phải lúc nào cũng áp dụng.
+Có những quan hệ không nằm gần đường thẳng nhưng vẫn tăng hoặc giảm có trật tự. Ta có thể thay giá trị gốc bằng thứ hạng của chúng rồi tính tương quan Pearson trên các thứ hạng. Hệ số đó là tương quan hạng Spearman, thường ký hiệu \\(\\rho\_s\\). Nếu giá trị bị trùng, hạng thường được gán theo quy ước xử lý đồng hạng; vì vậy công thức rút gọn không có hạng trùng không phải lúc nào cũng áp dụng.
 
-Với các thứ hạng $R(X_i)$ và $R(Y_i)$, có thể biểu diễn:
+Với các thứ hạng \\(\\relax R(X\_i)\\) và \\(\\relax R(Y\_i)\\), có thể biểu diễn:
 
 $$
-\rho_s=\operatorname{Corr}(R(X),R(Y)).
+\\rho\_s=\\operatorname{Corr}(R(X),R(Y)).
 $$
 
-Spearman tóm tắt mức độ quan hệ đơn điệu: khi thứ hạng của một biến tăng, thứ hạng của biến kia có xu hướng tăng hoặc giảm theo một chiều. [Tài liệu SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html) mô tả nó là một thước đo phi tham số về tính đơn điệu, với hệ số trong $[-1,1]$. “Phi tham số” ở đây không có nghĩa là không có giả định hay không cần xem dữ liệu; nó nhấn mạnh rằng diễn giải không dựa trên một đường quan hệ tuyến tính giữa các giá trị gốc như cách thường gắn với Pearson.
+Spearman tóm tắt mức độ quan hệ đơn điệu: khi thứ hạng của một biến tăng, thứ hạng của biến kia có xu hướng tăng hoặc giảm theo một chiều. [Tài liệu SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html) mô tả nó là một thước đo phi tham số về tính đơn điệu, với hệ số trong \\(\\relax \[-1,1\]\\). “Phi tham số” ở đây không có nghĩa là không có giả định hay không cần xem dữ liệu; nó nhấn mạnh rằng diễn giải không dựa trên một đường quan hệ tuyến tính giữa các giá trị gốc như cách thường gắn với Pearson.
 
 Minh nhìn lên hai công thức.
 
@@ -120,19 +120,19 @@ Pearson và Spearman đều mô tả liên hệ quan sát. Không hệ số nào
 
 Lan khoanh tròn chữ “dự báo”.
 
-— Hãy giả sử sau này ta thấy $X$ giúp dự báo $Y$. Điều đó có nghĩa là nếu thay đổi $X$, $Y$ cũng đổi?
+— Hãy giả sử sau này ta thấy \\(\\relax X\\) giúp dự báo \\(\\relax Y\\). Điều đó có nghĩa là nếu thay đổi \\(\\relax X\\), \\(\\relax Y\\) cũng đổi?
 
 — Không nhất thiết. Dự báo và giải thích nhân quả có thể cùng dùng dữ liệu, nhưng chúng đặt ra những mục tiêu khác nhau — tôi nói. — Dự báo hỏi liệu thông tin có sẵn có giúp đoán một kết quả mới trong quần thể mục tiêu hay không. Câu hỏi nhân quả hỏi điều gì sẽ xảy ra với kết quả dưới một can thiệp được định nghĩa rõ, nếu các điều kiện nhận diện phù hợp.
 
 Ta có thể viết hai đại lượng khác nhau:
 
 $$
-P(Y=y\mid X=x)
-\qquad\text{và}\qquad
-P(Y=y\mid \operatorname{do}(X=x)).
+P(Y=y\\mid X=x)
+\\qquad\\text{và}\\qquad
+P(Y=y\\mid \\operatorname{do}(X=x)).
 $$
 
-Biểu thức thứ nhất là xác suất có điều kiện quan sát: trong các trường hợp có $X=x$, $Y=y$ xảy ra với tần suất hay xác suất nào, theo phân bố dữ liệu đang xét. Biểu thức thứ hai là đại lượng can thiệp trong một mô hình nhân quả: điều gì sẽ xảy ra nếu ta đặt $X$ vào giá trị $x$ theo một can thiệp được định nghĩa, rồi xem phân bố của $Y$. Ký hiệu $\operatorname{do}(X=x)$ không phải một cách viết trang trí cho điều kiện hóa. Nó biểu đạt một câu hỏi can thiệp khác.
+Biểu thức thứ nhất là xác suất có điều kiện quan sát: trong các trường hợp có \\(\\relax X=x\\), \\(\\relax Y=y\\) xảy ra với tần suất hay xác suất nào, theo phân bố dữ liệu đang xét. Biểu thức thứ hai là đại lượng can thiệp trong một mô hình nhân quả: điều gì sẽ xảy ra nếu ta đặt \\(\\relax X\\) vào giá trị \\(\\relax x\\) theo một can thiệp được định nghĩa, rồi xem phân bố của \\(\\relax Y\\). Ký hiệu \\(\\operatorname{do}(X=x)\\) không phải một cách viết trang trí cho điều kiện hóa. Nó biểu đạt một câu hỏi can thiệp khác.
 
 Hai đại lượng có thể trùng trong một số thiết kế và dưới một số giả định. Nhưng ta không được đồng nhất chúng chỉ vì hệ số tương quan cao, một mô hình dự báo tốt, hay một sơ đồ có mũi tên. Cần xác định can thiệp có ý nghĩa gì, quần thể nào được nhắm đến, kết quả được đo ra sao, thứ tự thời gian là gì, và các giả định nhận diện có đáng tin hay không. Các thiết kế ngẫu nhiên, dữ liệu quan sát cùng mô hình và giả định phù hợp, hay các chiến lược nhận diện khác trả lời những bài toán khác nhau; không có một công thức hiệu chỉnh chung áp dụng cho mọi bối cảnh.
 
@@ -142,32 +142,32 @@ Lan gật đầu.
 
 — Vậy nếu mục tiêu của PROMETHEUS là ước lượng nguy cơ trong tương lai, ta không cần giả vờ rằng mỗi biến dự báo đều là nguyên nhân. Nhưng nếu muốn nói một can thiệp làm giảm nguy cơ, ta cần một câu hỏi khác và bằng chứng khác.
 
-— Đúng. Hiện tại ta còn chưa có biến $X$ cụ thể để ước lượng bất cứ mối liên hệ nào — tôi nói.
+— Đúng. Hiện tại ta còn chưa có biến \\(\\relax X\\) cụ thể để ước lượng bất cứ mối liên hệ nào — tôi nói.
 
 ## DAG: vẽ giả định, không vẽ phát hiện
 
 Tôi viết “DAG” lên đầu bảng. Đồ thị có hướng không chu trình (directed acyclic graph, DAG) là một cách biểu diễn giả định về các quan hệ có hướng giữa biến. “Có hướng” nghĩa là mũi tên thể hiện chiều mà mô hình nhân quả đề xuất; “không chu trình” nghĩa là không có đường mũi tên đi theo một vòng kín quay lại chính nút ban đầu trong cùng đồ thị. Một DAG không phải bản đồ tương quan được thuật toán tự động khám phá, mà là cách làm rõ cấu trúc mà người phân tích đang giả định.
 
-Trong hình dưới, $Z$ là nguyên nhân chung giả định của $X$ và $Y$. Ở cấu trúc thứ hai, $S$ là một collider giả định: hai mũi tên cùng đi vào $S$. Cả hai hình đều là ví dụ khái niệm; chúng không phải đồ thị được học từ PROMETHEUS.
+Trong hình dưới, \\(\\relax Z\\) là nguyên nhân chung giả định của \\(\\relax X\\) và \\(\\relax Y\\). Ở cấu trúc thứ hai, \\(\\relax S\\) là một collider giả định: hai mũi tên cùng đi vào \\(\\relax S\\). Cả hai hình đều là ví dụ khái niệm; chúng không phải đồ thị được học từ PROMETHEUS.
 
 ![Hai sơ đồ: X <- Z -> Y biểu diễn nguyên nhân chung; X -> S <- Y biểu diễn biến va chạm. Cả hai là giả định, và điều kiện hóa theo S mở đường đi qua biến va chạm.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/a9070b56-4594-479f-87a7-2d14ebe934dd.png)
 
 *Hai cấu trúc nhân quả giả định: nguyên nhân chung và điều kiện hóa trên collider. Các mũi tên là giả định minh họa, không phải cấu trúc được học từ PROMETHEUS.*
 
 
-Trong sơ đồ trái, đường $X\leftarrow Z\rightarrow Y$ là một đường nối $X$ và $Y$ qua nguyên nhân chung $Z$. Nếu $Z$ làm thay đổi cả $X$ và $Y$, ta có thể quan sát thấy liên hệ giữa $X$ và $Y$, dù không có mũi tên trực tiếp $X\rightarrow Y$. Nếu câu hỏi là hiệu ứng nhân quả của $X$ lên $Y$, đường này có thể tạo ra liên hệ không do tác động của $X$. Đó là lý do phải xác định các nguyên nhân chung có thể có và cách chúng được đo.
+Trong sơ đồ trái, đường \\(X\\leftarrow Z\\rightarrow Y\\) là một đường nối \\(\\relax X\\) và \\(\\relax Y\\) qua nguyên nhân chung \\(\\relax Z\\). Nếu \\(\\relax Z\\) làm thay đổi cả \\(\\relax X\\) và \\(\\relax Y\\), ta có thể quan sát thấy liên hệ giữa \\(\\relax X\\) và \\(\\relax Y\\), dù không có mũi tên trực tiếp \\(X\\rightarrow Y\\). Nếu câu hỏi là hiệu ứng nhân quả của \\(\\relax X\\) lên \\(\\relax Y\\), đường này có thể tạo ra liên hệ không do tác động của \\(\\relax X\\). Đó là lý do phải xác định các nguyên nhân chung có thể có và cách chúng được đo.
 
-Có thể thêm vào sơ đồ một mũi tên $X\rightarrow Y$, nếu đó là một giả thuyết riêng. Khi ấy, $X$ và $Y$ có thể liên quan qua tác động trực tiếp của $X$, qua nguyên nhân chung $Z$, hoặc qua cả hai. Dữ liệu quan sát một mình không cho ta biết chính xác mũi tên nào nên thêm; các mũi tên đại diện cho kiến thức miền và giả định cần biện hộ.
+Có thể thêm vào sơ đồ một mũi tên \\(X\\rightarrow Y\\), nếu đó là một giả thuyết riêng. Khi ấy, \\(\\relax X\\) và \\(\\relax Y\\) có thể liên quan qua tác động trực tiếp của \\(\\relax X\\), qua nguyên nhân chung \\(\\relax Z\\), hoặc qua cả hai. Dữ liệu quan sát một mình không cho ta biết chính xác mũi tên nào nên thêm; các mũi tên đại diện cho kiến thức miền và giả định cần biện hộ.
 
-Ở sơ đồ phải, hai mũi tên hội tụ tại $S$:
+Ở sơ đồ phải, hai mũi tên hội tụ tại \\(\\relax S\\):
 
 $$
-X\rightarrow S\leftarrow Y.
+X\\rightarrow S\\leftarrow Y.
 $$
 
-Trong đồ thị cơ bản này, đường từ $X$ đến $Y$ qua $S$ bị chặn khi chưa điều kiện hóa trên $S$ hay một hậu duệ phù hợp của nó. Nếu ta chỉ phân tích những trường hợp có $S=1$, hoặc đưa $S$ vào điều kiện, đường có thể mở và tạo ra liên hệ giữa $X$ và $Y$ trong tập được chọn, ngay cả khi chúng không liên hệ trong toàn bộ quần thể theo cấu trúc giả định. Vì thế, chọn mẫu hoặc kiểm soát biến không phải thao tác trung tính trong mọi đồ thị.
+Trong đồ thị cơ bản này, đường từ \\(\\relax X\\) đến \\(\\relax Y\\) qua \\(\\relax S\\) bị chặn khi chưa điều kiện hóa trên \\(\\relax S\\) hay một hậu duệ phù hợp của nó. Nếu ta chỉ phân tích những trường hợp có \\(\\relax S=1\\), hoặc đưa \\(\\relax S\\) vào điều kiện, đường có thể mở và tạo ra liên hệ giữa \\(\\relax X\\) và \\(\\relax Y\\) trong tập được chọn, ngay cả khi chúng không liên hệ trong toàn bộ quần thể theo cấu trúc giả định. Vì thế, chọn mẫu hoặc kiểm soát biến không phải thao tác trung tính trong mọi đồ thị.
 
-Linh cầm bút, vẽ thêm một ô vuông quanh $S=1$.
+Linh cầm bút, vẽ thêm một ô vuông quanh \\(\\relax S=1\\).
 
 — Ta có thể vô tình chỉ nhìn những trường hợp đã được chọn vào phân tích, rồi tưởng sự liên hệ xuất hiện trong ô vuông là tính chất của cả quần thể.
 
@@ -189,17 +189,17 @@ Linh viết “Easy” và “Hard” ở hai dòng bên trái bảng. Tôi hỏ
 | Khó | 63/90 = 70% | 6/10 = 60% |
 | Gộp | 81/110 ≈ 73,6% | 78/100 = 78,0% |
 
-Trong từng nhóm, A có tỷ lệ thành công cao hơn B: 90% so với 80% ở nhóm dễ, và 70% so với 60% ở nhóm khó. Nhưng khi cộng số đếm, A có $18+63=81$ thành công trên $20+90=110$ lượt, xấp xỉ 73,6%. B có $72+6=78$ thành công trên $90+10=100$ lượt, bằng 78%. Tỷ lệ gộp vì vậy cao hơn ở B.
+Trong từng nhóm, A có tỷ lệ thành công cao hơn B: 90% so với 80% ở nhóm dễ, và 70% so với 60% ở nhóm khó. Nhưng khi cộng số đếm, A có \\(\\relax 18+63=81\\) thành công trên \\(\\relax 20+90=110\\) lượt, xấp xỉ 73,6%. B có \\(\\relax 72+6=78\\) thành công trên \\(\\relax 90+10=100\\) lượt, bằng 78%. Tỷ lệ gộp vì vậy cao hơn ở B.
 
-Sự đảo chiều xuất hiện vì tỉ trọng lượt làm bài dễ và khó khác nhau giữa hai phương pháp. A có $20/110$ lượt thuộc nhóm dễ, còn B có $90/100$ lượt thuộc nhóm dễ. Các mẫu số không phân bố giống nhau giữa hai cột. Bảng không nói phương pháp nào sẽ tốt hơn nếu áp dụng trong một tình huống cụ thể, cũng không giải thích vì sao một người được giao bài dễ hay khó.
+Sự đảo chiều xuất hiện vì tỉ trọng lượt làm bài dễ và khó khác nhau giữa hai phương pháp. A có \\(\\relax 20/110\\) lượt thuộc nhóm dễ, còn B có \\(\\relax 90/100\\) lượt thuộc nhóm dễ. Các mẫu số không phân bố giống nhau giữa hai cột. Bảng không nói phương pháp nào sẽ tốt hơn nếu áp dụng trong một tình huống cụ thể, cũng không giải thích vì sao một người được giao bài dễ hay khó.
 
-Ta có thể thấy rõ phép gộp là trung bình có trọng số. Với một nhóm $g$, đặt $p_{Ag}$ là tỷ lệ thành công của A trong nhóm đó và $w_{Ag}$ là phần số lượt của A thuộc nhóm đó. Khi ấy:
+Ta có thể thấy rõ phép gộp là trung bình có trọng số. Với một nhóm \\(\\relax g\\), đặt \\(\\relax p\_{Ag}\\) là tỷ lệ thành công của A trong nhóm đó và \\(\\relax w\_{Ag}\\) là phần số lượt của A thuộc nhóm đó. Khi ấy:
 
 $$
-p_A=\sum_g w_{Ag}p_{Ag},\qquad \sum_g w_{Ag}=1.
+p\_A=\\sum\_g w\_{Ag}p\_{Ag},\\qquad \\sum\_g w\_{Ag}=1.
 $$
 
-Tương tự cho B, nhưng các trọng số $w_{Bg}$ có thể khác $w_{Ag}$. Vì vậy, ngay cả khi $p_{Ag}>p_{Bg}$ trong từng nhóm, không có bảo đảm rằng $p_A>p_B$ sau khi dùng hai bộ trọng số khác nhau. Sự khác biệt giữa so sánh có điều kiện theo nhóm và so sánh biên trên toàn bộ mẫu là vấn đề cấu thành phép tính, không phải phép màu hay lỗi cộng số.
+Tương tự cho B, nhưng các trọng số \\(\\relax w\_{Bg}\\) có thể khác \\(\\relax w\_{Ag}\\). Vì vậy, ngay cả khi \\(\\relax p\_{Ag}>p\_{Bg}\\) trong từng nhóm, không có bảo đảm rằng \\(\\relax p\_A>p\_B\\) sau khi dùng hai bộ trọng số khác nhau. Sự khác biệt giữa so sánh có điều kiện theo nhóm và so sánh biên trên toàn bộ mẫu là vấn đề cấu thành phép tính, không phải phép màu hay lỗi cộng số.
 
 Hiện tượng quan hệ biên và quan hệ trong các tầng khác nhau thường được gọi chung là nghịch lý Simpson, dù cách dùng thuật ngữ thay đổi giữa các tài liệu. Điểm quan trọng cho cuộc điều tra của chúng tôi không phải gắn nhãn cho nhanh. Một bảng gộp và bảng phân tầng có thể phù hợp với nhiều cấu trúc nhân quả khác nhau; một sự đảo chiều không tự nó chứng minh có nhiễu, không chọn ra biến cần hiệu chỉnh, và không xác định hiệu ứng can thiệp. Tùy câu hỏi và cấu trúc, so sánh biên hoặc có điều kiện mới là đại lượng phù hợp.
 
@@ -237,9 +237,9 @@ Lan đặt nắp bút lên bàn.
 
 — Đúng. Trước khi nói về ứng dụng, phải biết con số trả lời câu hỏi gì và nó dựa trên dữ liệu nào.
 
-Tôi ghi lại rằng PC001 chưa có biến $X$ được chọn, chưa có liên hệ $X,Y$ được quan sát và chưa có giả thuyết nhân quả nào được xác nhận. Chúng tôi không có dữ liệu để tính hiệp phương sai, Pearson, Spearman hay một so sánh phân tầng. Phần này không chạy thử nghiệm phần mềm; bảng “Dễ/Khó” chỉ là số liệu được dựng bằng tay.
+Tôi ghi lại rằng PC001 chưa có biến \\(\\relax X\\) được chọn, chưa có liên hệ \\(\\relax X,Y\\) được quan sát và chưa có giả thuyết nhân quả nào được xác nhận. Chúng tôi không có dữ liệu để tính hiệp phương sai, Pearson, Spearman hay một so sánh phân tầng. Phần này không chạy thử nghiệm phần mềm; bảng “Dễ/Khó” chỉ là số liệu được dựng bằng tay.
 
-Minh xóa chữ “giải thích” ở cạnh nút $X$, rồi viết bên dưới hai câu hỏi riêng: “Dự báo điều gì?” và “Can thiệp vào đâu?”
+Minh xóa chữ “giải thích” ở cạnh nút \\(\\relax X\\), rồi viết bên dưới hai câu hỏi riêng: “Dự báo điều gì?” và “Can thiệp vào đâu?”
 
 — Trước khi gắn nhãn cho một biến — cậu nói — ta phải biết ta đang cố trả lời câu nào.
 
