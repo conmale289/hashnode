@@ -32,14 +32,14 @@ Câu nói ấy là lý do tôi thích làm việc với Linh. Cô không cho ph�
 “Trước khi bàn chuyện tự học,” tôi nói, “ta cần một định nghĩa nhỏ để không đổi nghĩa giữa chừng.” Tên perceptron gắn với bài báo của Rosenblatt (1958); đây chỉ là dẫn chiếu thư mục, không phải dẫn lại nội dung bài báo. Ở đây chúng tôi tự định nghĩa mô hình ngưỡng làm điểm xuất phát: nhận vector `x`, tính tổng có trọng số và bias, rồi dùng ngưỡng để trả lời có/không. Riêng khi tách vai trò bias trong phép ngưỡng, tạm gọi tổng chưa có bias là `z=w^\top x`, điểm trước ngưỡng là
 
 $$
-z+b=w^\top x+b.
+z+b=w^\\top x+b.
 $$
 
 “Ta quy ước đầu ra là 1 khi `z+b>0` và 0 khi `z+b\le 0`,” Linh nói, “rồi suy ra ranh giới từ chính định nghĩa ấy.” Cô viết tiếp:
 
 $$
-z+b>0\;\Longleftrightarrow\;w^\top x+b>0,
-\qquad\text{ranh giới: }w^\top x+b=0.
+z+b>0\\;\\Longleftrightarrow\\;w^\\top x+b>0,
+\\qquad\\text{ranh giới: }w^\\top x+b=0.
 $$
 
 `w` là các trọng số, `b` là bias. Từ phương trình ranh giới, đặt `b=0` cho `w^\top x=0`, đi qua gốc; giữ `b` cho phép dịch ranh giới khỏi gốc khi `w` khác vector không. Đầu ra ngưỡng nhảy từ 0 sang 1 thay vì biến đổi trơn.
@@ -47,7 +47,7 @@ $$
 Từ đây tôi gọi cả điểm affine là `z=w^\top x+b`, giữ nó nhưng thay ngưỡng bằng một hàm kích hoạt trơn để dẫn đạo hàm:
 
 $$
-a=\phi(z)=\phi(w^\top x+b).
+a=\\phi(z)=\\phi(w^\\top x+b).
 $$
 
 “Còn câu hỏi của Minh về học thì nằm ở chỗ này,” tôi nói. “Không chỉ cần có trọng số: ta cần đạo hàm để truyền tín hiệu cập nhật. Nếu mọi lớp đều tuyến tính, gom các ma trận lại vẫn chỉ cho một phép biến đổi tuyến tính; nếu có bias thì gom thành một ánh xạ affine. Phi tuyến mới mở ra các ranh giới cong và tương tác phức tạp hơn.”
@@ -61,7 +61,7 @@ Tôi chia bảng thành ba cột.
 Sigmoid là
 
 $$
-\sigma(z)=\frac{1}{1+e^{-z}},
+\\sigma(z)=\\frac{1}{1+e^{-z}},
 $$
 
 đưa một số thực vào khoảng `(0,1)`, theo quy ước logistic để biểu diễn xác suất lớp 1 trong bài toán nhị phân. “Tôi chọn sigmoid ở cả hidden và output,” tôi nói. “Ta sẽ ghép output với BCE và tự dẫn đạo hàm của cặp đó.”
@@ -69,9 +69,9 @@ $$
 Để không biến trực giác thành khẩu hiệu, tôi dẫn đạo hàm ngay trên bảng:
 
 $$
-\sigma'(z)=\frac{e^{-z}}{(1+e^{-z})^2}
- =\frac{1}{1+e^{-z}}\left(1-\frac{1}{1+e^{-z}}\right)
- =\sigma(z)(1-\sigma(z)).
+\\sigma'(z)=\\frac{e^{-z}}{(1+e^{-z})^2}
+ =\\frac{1}{1+e^{-z}}\\left(1-\\frac{1}{1+e^{-z}}\\right)
+ =\\sigma(z)(1-\\sigma(z)).
 $$
 
 Linh kéo dấu bằng cuối cùng sang cột kế. “Ở hai đầu, đạo hàm tiến về 0: `a` tiến về 1 thì `a(1-a)` tiến về 0; `a` tiến về 0 cũng vậy. Ta vừa tính được điều gì sẽ làm tín hiệu cập nhật yếu đi.”
@@ -79,7 +79,7 @@ Linh kéo dấu bằng cuối cùng sang cột kế. “Ở hai đầu, đạo h
 ReLU đơn giản hơn:
 
 $$
-\operatorname{ReLU}(z)=\max(0,z).
+\\operatorname{ReLU}(z)=\\max(0,z).
 $$
 
 “Nó giữ phần dương và chặn phần âm,” Minh nói, lấy bút dò hai nhánh của `max`. “Vậy đạo hàm bằng 1 khi `z>0`, bằng 0 khi `z<0`; còn ngay tại 0 ta phải chọn quy ước.” Linh đặt cạnh đó hai giới hạn sigmoid vừa tính và nhắc tanh đối xứng quanh không. Cô gạch dưới nhánh âm của ReLU: một cập nhật có thể khiến neuron không còn kích hoạt trên các mẫu đang xét, nhưng một input âm riêng lẻ chưa đủ để gọi nó là dead-ReLU.
@@ -91,13 +91,13 @@ Tôi khoanh sigmoid ở cả hai lớp. “Giữ lựa chọn này để soát p
 Tôi viết quy ước batch-first:
 
 $$
-X\in\mathbb{R}^{B\times d},\quad W_1\in\mathbb{R}^{h\times d},\quad b_1\in\mathbb{R}^{h},
+X\\in\\mathbb{R}^{B\\times d},\\quad W\_1\\in\\mathbb{R}^{h\\times d},\\quad b\_1\\in\\mathbb{R}^{h},
 $$
 $$
-Z_1=XW_1^\top+\mathbf 1_Bb_1^\top,\quad A_1=\phi(Z_1),
+Z\_1=XW\_1^\\top+\\mathbf 1\_Bb\_1^\\top,\\quad A\_1=\\phi(Z\_1),
 $$
 $$
-W_2\in\mathbb{R}^{k\times h},\quad b_2\in\mathbb{R}^{k},\quad Z_2=A_1W_2^\top+\mathbf 1_Bb_2^\top.
+W\_2\\in\\mathbb{R}^{k\\times h},\\quad b\_2\\in\\mathbb{R}^{k},\\quad Z\_2=A\_1W\_2^\\top+\\mathbf 1\_Bb\_2^\\top.
 $$
 
 “Mỗi hàng của `X` là một mẫu; mỗi hàng của `W1` là một neuron ẩn,” Linh nói. Với một mẫu, `d=2`, `h=2`, `k=1`: `x` có shape `(2,)`, `W1` là `(2,2)`, `b1` là `(2,)`, `w2` có thể ghi như vector `(2,)`, và đầu ra `z2`, `p` là scalar. Khi chuyển sang batch bốn mẫu, `X` là `(4,2)`, `Z1` và `A1` là `(4,2)`, còn `P` là `(4,1)`. Đây là quy ước thiết kế để kiểm tra phép nhân, không phải layout duy nhất; có thể dùng layout khác nếu nói rõ các phép chuyển đổi.
@@ -130,37 +130,37 @@ eta =  0.500000000
 Tôi viết `z1 = W1 x + b1`.
 
 $$
-\begin{aligned}
-z_{1,1}&=0.1(0.5)+(-0.2)(-0.5)+0.1=0.25,\\
-z_{1,2}&=0.3(0.5)+0.4(-0.5)-0.1=-0.15.
-\end{aligned}
+\\begin{aligned}
+z\_{1,1}&=0.1(0.5)+(-0.2)(-0.5)+0.1=0.25,\\\\
+z\_{1,2}&=0.3(0.5)+0.4(-0.5)-0.1=-0.15.
+\\end{aligned}
 $$
 
 Minh giữ bút ở hai kết quả. “Hai scalar từ hai hàng; tôi đưa từng số qua sigmoid trước khi nhân lớp sau.” Vậy `z1=[0.25,-0.15]^T`, và
 
 $$
-a_1=[\sigma(0.25),\sigma(-0.15)]^T
-   =[0.562176500886,\;0.462570154656]^T.
+a\_1=\[\\sigma(0.25),\\sigma(-0.15)\]^T
+   =\[0.562176500886,\\;0.462570154656\]^T.
 $$
 
 “Giữ nguyên `w2` và `b2`,” tôi nói. “Ta cần đi hết forward trước khi sửa bất kỳ tham số nào.” Đầu ra affine là
 
 $$
-z_2=0.2(0.562176500886)-0.3(0.462570154656)+0.1
+z\_2=0.2(0.562176500886)-0.3(0.462570154656)+0.1
     =0.073664253780.
 $$
 
 Sigmoid lần nữa cho
 
 $$
-p=\sigma(z_2)=0.518407740184.
+p=\\sigma(z\_2)=0.518407740184.
 $$
 
 Với nhãn `y=1`, binary cross-entropy của một mẫu là
 
 $$
-L=-[y\log p+(1-y)\log(1-p)]
-  =-\log(0.518407740184)
+L=-\[y\\log p+(1-y)\\log(1-p)\]
+  =-\\log(0.518407740184)
   =0.656993203146.
 $$
 
@@ -185,27 +185,27 @@ Linh vẽ một mũi tên từ `L` về `p`, rồi từ `p` về `z2`. “Đừn
 Với BCE một mẫu,
 
 $$
-\frac{\partial L}{\partial p}=-\frac{y}{p}+\frac{1-y}{1-p},
-\qquad
-\frac{\partial p}{\partial z_2}=p(1-p).
+\\frac{\\partial L}{\\partial p}=-\\frac{y}{p}+\\frac{1-y}{1-p},
+\\qquad
+\\frac{\\partial p}{\\partial z\_2}=p(1-p).
 $$
 
 Minh nối hai đạo hàm bằng một dấu nhân. “Tôi giữ `y` trong biểu thức trước, thay nhãn sau; như vậy mới biết chỗ nào triệt tiêu.” Cậu triển khai chain rule:
 
 $$
-\begin{aligned}
-\frac{\partial L}{\partial z_2}
-&=\left(-\frac{y}{p}+\frac{1-y}{1-p}\right)p(1-p)\\
-&=-y(1-p)+(1-y)p\\
-&=-y+yp+p-yp\\
+\\begin{aligned}
+\\frac{\\partial L}{\\partial z\_2}
+&=\\left(-\\frac{y}{p}+\\frac{1-y}{1-p}\\right)p(1-p)\\\\
+&=-y(1-p)+(1-y)p\\\\
+&=-y+yp+p-yp\\\\
 &=p-y.
-\end{aligned}
+\\end{aligned}
 $$
 
 Do đó
 
 $$
-\delta_2=\frac{\partial L}{\partial z_2}
+\\delta\_2=\\frac{\\partial L}{\\partial z\_2}
 =0.518407740184-1=-0.481592259816.
 $$
 
@@ -216,9 +216,9 @@ Linh chặn đầu bút đang hướng sang lớp ẩn. “Giữ nguyên điều
 Từ `z2 = w2·a1+b2`, ta có
 
 $$
-\frac{\partial L}{\partial w_2}=\delta_2 a_1^T,
-\qquad
-\frac{\partial L}{\partial b_2}=\delta_2.
+\\frac{\\partial L}{\\partial w\_2}=\\delta\_2 a\_1^T,
+\\qquad
+\\frac{\\partial L}{\\partial b\_2}=\\delta\_2.
 $$
 
 “Vậy hai gradient trọng số lấy thêm hai activation,” tôi nói, “còn bias nhận thẳng scalar `delta2`.” Minh ghi:
@@ -233,16 +233,16 @@ grad_b2 = -0.481592259816
 Mỗi phần tử `a1[i]` nhận gradient từ cạnh `w2[i]`, rồi đi qua đạo hàm sigmoid tại chính nó:
 
 $$
-\delta_1=(w_2\,\delta_2)\odot a_1\odot(1-a_1).
+\\delta\_1=(w\_2\\,\\delta\_2)\\odot a\_1\\odot(1-a\_1).
 $$
 
 Hai hệ số sigmoid là `0.246134082738` và `0.248599006678`. Vì thế,
 
 $$
-\begin{aligned}
-\delta_{1,1}&=0.2(-0.481592259816)(0.246134082738)=-0.023707253825,\\
-\delta_{1,2}&=(-0.3)(-0.481592259816)(0.248599006678)=0.035917007224.
-\end{aligned}
+\\begin{aligned}
+\\delta\_{1,1}&=0.2(-0.481592259816)(0.246134082738)=-0.023707253825,\\\\
+\\delta\_{1,2}&=(-0.3)(-0.481592259816)(0.248599006678)=0.035917007224.
+\\end{aligned}
 $$
 
 Đến dòng `W1`, Minh viết vội:
@@ -274,23 +274,23 @@ Minh gạch dòng sai. Linh chia một góc bảng thành ba cột, không để
 “Vậy mỗi hệ số của hàng phải nhận thêm phần tử `x` tương ứng,” Minh nói. “Còn `b1` mới nhận đúng `delta1`.” Cậu viết lại từ `z1 = W1 x + b1`:
 
 $$
-\frac{\partial L}{\partial W_1}=\delta_1 x^T,
-\qquad
-\frac{\partial L}{\partial b_1}=\delta_1.
+\\frac{\\partial L}{\\partial W\_1}=\\delta\_1 x^T,
+\\qquad
+\\frac{\\partial L}{\\partial b\_1}=\\delta\_1.
 $$
 
 Để làm outer product, Minh viết `delta1` thành cột `(2,1)` và `x^T` thành hàng `(1,2)`, tạo ma trận `(2,2)`:
 
 $$
-\frac{\partial L}{\partial W_1}=
-\begin{bmatrix}
--0.023707253825(0.5)&-0.023707253825(-0.5)\\
+\\frac{\\partial L}{\\partial W\_1}=
+\\begin{bmatrix}
+-0.023707253825(0.5)&-0.023707253825(-0.5)\\\\
 0.035917007224(0.5)&0.035917007224(-0.5)
-\end{bmatrix} =
-\begin{bmatrix}
--0.011853626912&0.011853626912\\
+\\end{bmatrix} =
+\\begin{bmatrix}
+-0.011853626912&0.011853626912\\\\
 0.017958503612&-0.017958503612
-\end{bmatrix}.
+\\end{bmatrix}.
 $$
 
 “Đủ bốn phần tử, hai dấu ngược nhau trong từng hàng vì hai input trái dấu,” Minh nói. Tôi viết bên cạnh:
@@ -319,8 +319,8 @@ Tôi bảo Minh giữ một dòng kiểm tra bằng lời: BCE + sigmoid đã tr
 Mọi tham số dùng cùng quy tắc:
 
 $$
-\theta_{\text{new}}=\theta_{\text{old}}-\eta\nabla_\theta L,
-\qquad \eta=0.5.
+\\theta\_{\\text{new}}=\\theta\_{\\text{old}}-\\eta\\nabla\_\\theta L,
+\\qquad \\eta=0.5.
 $$
 
 Sau một bước trên đúng mẫu này, bảng của Minh ghi:
@@ -352,7 +352,7 @@ Linh kéo tờ giấy có dòng bị gạch về giữa bàn. “Đúng. Shape t
 “Nếu sau này tăng kích thước, ta sẽ phải kiểm tra bao nhiêu thứ?” Minh hỏi. Tôi đưa cậu trở lại chín ô đầu buổi. Với `d=2`, `h=2`, `k=1`, số tham số là
 
 $$
-P=hd+h+kh+k=2\cdot2+2+1\cdot2+1=9.
+P=hd+h+kh+k=2\\cdot2+2+1\\cdot2+1=9.
 $$
 
 Linh chia góc bảng thành “theo dữ liệu” và “theo lần cập nhật”. Một sample có các affine chính với bậc chi phí `O(hd+kh)`, trong đó `d` là số chiều input, `h` là số nút hidden và `k` là số chiều output; ở đây là `O(2·2+1·2)`. Một batch `B` có chi phí affine bậc `O(B(hd+kh))`; với `N` mẫu, một epoch có chi phí theo dữ liệu bậc `O(N(hd+kh))`.
@@ -368,7 +368,7 @@ Minh ghi: “**45 FLOPs chỉ là tổng phụ affine-forward (12) + analytic-ba
 Tôi quay lại ba cột activation. “Hai nhánh vừa có hệ số sigmoid gần nhau. Nếu phải nhân qua nhiều lớp thì sao?” Minh dùng chính đạo hàm đã dẫn, đặt `a=\sigma(z)`:
 
 $$
-a(1-a)=\frac14-\left(a-\frac12\right)^2\le\frac14=0.25.
+a(1-a)=\\frac14-\\left(a-\\frac12\\right)^2\\le\\frac14=0.25.
 $$
 
 “Mỗi thừa số không âm và không vượt `0.25`, nên nhân `m` thừa số cho `\prod_{\ell=1}^{m}a_\ell(1-a_\ell)\le0.25^m`,” cậu nói. “Đó là trực giác vanishing gradient từ phép nhân qua các lớp sigmoid; chưa tính các trọng số và tổng các đường truyền, nên không phải kết luận gradient toàn mạng luôn giảm.”
