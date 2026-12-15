@@ -45,9 +45,9 @@ Minh hỏi liệu những điều vừa học có khiến chúng tôi từ bỏ 
 
 **Mô hình nền cho hồ sơ dọc.** Biểu diễn học từ chuỗi hồ sơ có thể là một điểm xuất phát để chuyển giao sang bài toán khác. Nhưng nhóm phải kiểm tra cách tiền huấn luyện, dữ liệu và khả năng chuyển sang bối cảnh mới, sau đó đánh giá riêng cho hợp đồng của mình. Chúng tôi chưa tải, chạy hay huấn luyện mô hình tiền huấn luyện nào.
 
-**Học liên hợp.** Huy nêu một cách hình dung cơ chế trung bình liên hợp. Dữ liệu được giữ ở các máy khách, mỗi máy học cục bộ rồi gửi cập nhật để máy chủ tổng hợp. Trong ví dụ giả định, máy thứ nhất có 300 mẫu và vectơ trọng số $w_1=[2,0]$, máy thứ hai có 100 mẫu và $w_2=[0,2]$. Trọng số theo số mẫu lần lượt là $300/400=3/4$ và $100/400=1/4$, cộng bằng 1. Khi trung bình các vectơ theo trọng số ấy, kết quả là
+**Học liên hợp.** Huy nêu một cách hình dung cơ chế trung bình liên hợp. Dữ liệu được giữ ở các máy khách, mỗi máy học cục bộ rồi gửi cập nhật để máy chủ tổng hợp. Trong ví dụ giả định, máy thứ nhất có 300 mẫu và vectơ trọng số \\(\\kern0pt w\_1=\[2,0\]\\), máy thứ hai có 100 mẫu và \\(\\kern0pt w\_2=\[0,2\]\\). Trọng số theo số mẫu lần lượt là \\(\\kern0pt 300/400=3/4\\) và \\(\\kern0pt 100/400=1/4\\), cộng bằng 1. Khi trung bình các vectơ theo trọng số ấy, kết quả là
 
-$$\frac{300w_1+100w_2}{400}=[1{,}5; 0{,}5].$$
+$$\\frac{300w\_1+100w\_2}{400}=\[1{,}5; 0{,}5\].$$
 
 Đây chỉ là phép tính minh họa, không phải lần huấn luyện. [McMahan và cộng sự](https://arxiv.org/abs/1602.05629) mô tả gộp cập nhật khi dữ liệu ở lại thiết bị. Giữ dữ liệu thô tại chỗ không tự bảo đảm riêng tư. Nếu áp dụng cho các cơ sở y tế, còn phải chứng minh sự sẵn sàng tham gia của các cơ sở, chi phí trao đổi cập nhật, cách xử lý dữ liệu khác biệt giữa họ, bảo vệ cập nhật, tuân thủ và hiệu năng ở bối cảnh dự kiến.
 
@@ -55,11 +55,11 @@ $$\frac{300w_1+100w_2}{400}=[1{,}5; 0{,}5].$$
 
 **Nhân quả và điều trị.** Lan hỏi nếu một dự báo khiến người chăm sóc thay đổi cách xử trí, kết quả sau đó còn trả lời cùng câu hỏi không. Một dự báo nguy cơ dưới cách chăm sóc đã quan sát không tự cho biết hiệu quả của việc đổi điều trị. [Van Geloven và cộng sự](https://doi.org/10.1007/s10654-020-00636-1) nhấn mạnh cần xác định câu hỏi dự báo liên quan thế nào tới điều trị sau mốc. Muốn ước lượng hiệu quả can thiệp, nhóm còn phải xác định đại lượng cần ước lượng, chiến lược nhận dạng và phương pháp phù hợp. Không được đưa chăm sóc xảy ra sau mốc vào đầu vào như thể đã biết từ trước.
 
-**Học liên tục có kiểm soát.** Mô hình học từ dữ liệu mới có thể mất kiến thức cũ. Các hướng được bàn gồm phạt thay đổi trọng số, mở rộng kiến trúc và phát lại dữ liệu cũ. Để thấy đánh đổi giữa giữ kiến thức và học mới, Minh viết một ví dụ thuần toán. Gọi $\theta$ là tham số vô thứ nguyên và $\lambda$ là hệ số phạt vô thứ nguyên, nhiệm vụ cũ có điểm tối ưu tại $\theta=0$, nhiệm vụ mới tại $\theta=2$. Hàm mất mát giả định là
+**Học liên tục có kiểm soát.** Mô hình học từ dữ liệu mới có thể mất kiến thức cũ. Các hướng được bàn gồm phạt thay đổi trọng số, mở rộng kiến trúc và phát lại dữ liệu cũ. Để thấy đánh đổi giữa giữ kiến thức và học mới, Minh viết một ví dụ thuần toán. Gọi \\(\\theta\\) là tham số vô thứ nguyên và \\(\\lambda\\) là hệ số phạt vô thứ nguyên, nhiệm vụ cũ có điểm tối ưu tại \\(\\theta=0\\), nhiệm vụ mới tại \\(\\theta=2\\). Hàm mất mát giả định là
 
-$$L(\theta)=(\theta-2)^2+\lambda\theta^2.$$
+$$L(\\theta)=(\\theta-2)^2+\\lambda\\theta^2.$$
 
-Với $\lambda=1$, điều kiện $2(\theta-2)+2\lambda\theta=0$ cho $\theta^*=1$. Khi $\lambda=0$, nghiệm là $\theta^*=2$. Trong ví dụ này, hệ số phạt giúp giữ tham số gần nghiệm cũ hơn, đổi lại không đạt tối ưu riêng của nhiệm vụ mới. Nó không chứng minh một thuật toán cụ thể tránh quên. [Tổng quan của Parisi và cộng sự](https://arxiv.org/abs/1802.07569) bàn về học liên tục và hiện tượng quên trên dòng dữ liệu thay đổi. Với ứng dụng lâm sàng, vẫn cần quy định dòng đánh giá, cách đo quên và nguy cơ đối với người bệnh.
+Với \\(\\lambda=1\\), điều kiện \\(2(\\theta-2)+2\\lambda\\theta=0\\) cho \\(\\theta^\*=1\\). Khi \\(\\lambda=0\\), nghiệm là \\(\\theta^\*=2\\). Trong ví dụ này, hệ số phạt giúp giữ tham số gần nghiệm cũ hơn, đổi lại không đạt tối ưu riêng của nhiệm vụ mới. Nó không chứng minh một thuật toán cụ thể tránh quên. [Tổng quan của Parisi và cộng sự](https://arxiv.org/abs/1802.07569) bàn về học liên tục và hiện tượng quên trên dòng dữ liệu thay đổi. Với ứng dụng lâm sàng, vẫn cần quy định dòng đánh giá, cách đo quên và nguy cơ đối với người bệnh.
 
 **Giới hạn của y học chính xác.** Kết quả trung bình của một quần thể có thể không mô tả tốt từng người. Trong ví dụ nhóm nhỏ đã bàn, đổi một hàng làm accuracy đổi một phần mười. Đó là tính chất của mẫu minh họa, không phải hiệu ứng đo được ở bệnh nhân. Muốn xét hiệu quả điều trị khác nhau giữa các nhóm, cần nghiên cứu và phân tích phù hợp. Dữ liệu khác nhau giữa các cơ sở trong học liên hợp hay nhiệm vụ thay đổi trong học liên tục không đồng nghĩa với khác biệt hiệu quả điều trị.
 
