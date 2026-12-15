@@ -91,9 +91,9 @@ Theo đúng thứ tự `A, B, C, A`, ma trận đầu vào là `X ∈ R^(4×4)` 
 Linh giới thiệu cosine để so hướng của hai vectơ:
 
 $$
-\cos(u,v)=\frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert},\quad
-u\cdot v=\sum_k u_kv_k,\quad
-\lVert u\rVert=\sqrt{\sum_k u_k^2},
+\\cos(u,v)=\\frac{u\\cdot v}{\\lVert u\\rVert\\,\\lVert v\\rVert},\\quad
+u\\cdot v=\\sum\_k u\_kv\_k,\\quad
+\\lVert u\\rVert=\\sqrt{\\sum\_k u\_k^2},
 $$
 
 với `‖u‖ > 0` và `‖v‖ > 0`. Nếu một vectơ bằng không thì mẫu số bằng không, cosine không xác định. Đại lượng này chỉ so hướng trong không gian số đang dùng.
