@@ -37,7 +37,7 @@ Một clinical prediction contract mô tả dự báo định phục vụ mục 
 
 Một bản mô tả đầy đủ không chứng minh mô hình hữu ích. Chúng tôi vẫn cần dữ liệu phù hợp, đánh giá lâm sàng và bằng chứng về tác động.
 
-Để đặt bài toán toán học, ký hiệu \\(\\relax i\\) là một bệnh nhân và \\(\\relax t\\) là một thời điểm dự báo. Gọi \\(\\mathcal{F}\_i(t)\\) là toàn bộ thông tin hợp lệ có thể biết được ở thời điểm \\(\\relax t\\), sau khi áp dụng quy tắc availability đã bàn ở các buổi trước. Với biến cố \\(\\relax E\\), và chân trời dự báo \\(\\relax H\\), câu hỏi nhị phân có thể viết:
+Để đặt bài toán toán học, ký hiệu \\(\\kern0pt i\\) là một bệnh nhân và \\(\\kern0pt t\\) là một thời điểm dự báo. Gọi \\(\\mathcal{F}\_i(t)\\) là toàn bộ thông tin hợp lệ có thể biết được ở thời điểm \\(\\kern0pt t\\), sau khi áp dụng quy tắc availability đã bàn ở các buổi trước. Với biến cố \\(\\kern0pt E\\), và chân trời dự báo \\(\\kern0pt H\\), câu hỏi nhị phân có thể viết:
 
 $$
 Y\_i(t;H)=
@@ -54,7 +54,7 @@ $$
 \\Pr\\!\\left(Y\_i(t;H)=1\\mid\\mathcal{F}\_i(t),\\ i,t\\text{ đủ điều kiện}\\right).
 $$
 
-Ký hiệu ấy chưa nói rằng xác suất đã được hiệu chỉnh, chưa nêu ngưỡng hành động, và cũng chưa hàm ý rằng người bệnh cần một can thiệp. Nó chỉ làm rõ đối tượng của một ước lượng tương lai. Các thành phần của contract quyết định cách tạo \\(\\relax Y\\), \\(\\mathcal{F}\\), và tập các mốc đủ điều kiện.
+Ký hiệu ấy chưa nói rằng xác suất đã được hiệu chỉnh, chưa nêu ngưỡng hành động, và cũng chưa hàm ý rằng người bệnh cần một can thiệp. Nó chỉ làm rõ đối tượng của một ước lượng tương lai. Các thành phần của contract quyết định cách tạo \\(\\kern0pt Y\\), \\(\\mathcal{F}\\), và tập các mốc đủ điều kiện.
 
 Tôi viết dưới phương trình một dòng: **dự báo là ước lượng về một mục tiêu đã định nghĩa; hành động là một chính sách riêng**.
 
@@ -72,7 +72,7 @@ Huy xoay cây bút giữa các ngón tay.
 
 — Có thể đặt đó thành yêu cầu. Còn trường nào thể hiện vị trí tại mỗi thời điểm, cập nhật trễ bao lâu, và có bao phủ mọi lần chuyển khu hay không thì phải xem data dictionary cùng luồng sự kiện. Hiện tôi chưa xem hệ thống nguồn nào của PROMETHEUS.
 
-Trong contract, điều kiện đủ tiêu chuẩn không phải là một lời mô tả chung; nó phải có thể áp dụng vào từng landmark bằng thông tin hợp lệ tại mốc đó. Nếu không thể xác định bệnh nhân đang ở ngoài ICU tại \\(\\relax t\\), ta không thể âm thầm xem họ là eligible chỉ vì bảng dữ liệu có một dòng. Các quy tắc tuổi, encounter, vị trí, lịch sử tối thiểu, và mốc sau biến cố phải được ghi rõ khi có căn cứ.
+Trong contract, điều kiện đủ tiêu chuẩn không phải là một lời mô tả chung; nó phải có thể áp dụng vào từng landmark bằng thông tin hợp lệ tại mốc đó. Nếu không thể xác định bệnh nhân đang ở ngoài ICU tại \\(\\kern0pt t\\), ta không thể âm thầm xem họ là eligible chỉ vì bảng dữ liệu có một dòng. Các quy tắc tuổi, encounter, vị trí, lịch sử tối thiểu, và mốc sau biến cố phải được ghi rõ khi có căn cứ.
 
 Tôi chia bảng thành hai nhóm: **đã đề xuất** và **chưa thể kết luận**. Ở nhóm đầu là adult non-ICU ward, mốc hàng giờ, cửa sổ 24 giờ, chân trời 6 giờ, và lần chuyển ICU ngoài kế hoạch đầu tiên. Ở nhóm sau là định nghĩa nguồn cho từng từ: “adult”, “ward”, “unplanned”, “first”, và cả “available”.
 
@@ -86,7 +86,7 @@ $$
 u\_{i,k}=(i,\\ e\_i,\\ t\_{i,k}),
 $$
 
-trong đó \\(\\relax i\\) là mã bệnh nhân, \\(\\relax e\_i\\) là encounter, còn \\(\\relax t\_{i,k}\\) là landmark thứ \\(\\relax k\\) của người đó. Cửa sổ quan sát là \\(\[t-24\\text{ giờ},t\]\\); chân trời outcome là \\((t,t+6\\text{ giờ}\]\\). Điểm cuối cửa sổ quan sát chạm đúng landmark. Chân trời bắt đầu sau landmark, nhờ vậy một sự kiện đúng tại \\(\\relax t\\) không bị tính vào tương lai theo định nghĩa này. Các mốc được giữ như đề xuất của PC001, chưa phải kết quả xác nhận rằng nguồn dữ liệu hỗ trợ lấy mẫu hàng giờ.
+trong đó \\(\\kern0pt i\\) là mã bệnh nhân, \\(\\kern0pt e\_i\\) là encounter, còn \\(\\kern0pt t\_{i,k}\\) là landmark thứ \\(\\kern0pt k\\) của người đó. Cửa sổ quan sát là \\(\[t-24\\text{ giờ},t\]\\); chân trời outcome là \\((t,t+6\\text{ giờ}\]\\). Điểm cuối cửa sổ quan sát chạm đúng landmark. Chân trời bắt đầu sau landmark, nhờ vậy một sự kiện đúng tại \\(\\kern0pt t\\) không bị tính vào tương lai theo định nghĩa này. Các mốc được giữ như đề xuất của PC001, chưa phải kết quả xác nhận rằng nguồn dữ liệu hỗ trợ lấy mẫu hàng giờ.
 
 ### Ví dụ thời gian giả định
 
@@ -198,8 +198,8 @@ Tôi gom các dòng chưa thống nhất vào một khung màu xám:
 | Intended use | Nghiên cứu phương pháp; không dùng cho chăm sóc | Governance, quyền truy cập và phê duyệt cần thiết |
 | Population | Người lớn ở ward ngoài ICU | Định nghĩa tuổi, khu, encounter, lịch sử tối thiểu và exclusions |
 | Prediction unit | Một bệnh nhân tại mỗi landmark giờ | Nguồn có đủ thời gian/vị trí để xác định landmark không |
-| Observation window | \\(\\relax \[t-24h,t\]\\) | Tính khả thi, độ phủ và độ mới của dữ liệu |
-| Horizon | \\(\\relax (t,t+6h\]\\) | Phù hợp với câu hỏi và độ phân giải sự kiện |
+| Observation window | \\(\\kern0pt \[t-24h,t\]\\) | Tính khả thi, độ phủ và độ mới của dữ liệu |
+| Horizon | \\(\\kern0pt (t,t+6h\]\\) | Phù hợp với câu hỏi và độ phân giải sự kiện |
 | Outcome | Lần chuyển ICU ngoài kế hoạch đầu tiên | Định nghĩa planned/unplanned, timestamp, ascertainment, reference standard |
 | Follow-up | Chưa chốt estimand cho censoring/competing events | Discharge, death, other transfer, unknown location, loss to follow-up |
 | Evaluation | Nhóm theo patient; cân nhắc holdout thời gian nếu khả thi | Dataset, cỡ mẫu, phụ thuộc landmark, mục tiêu transport |
