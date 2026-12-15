@@ -21,7 +21,7 @@ Các bộ số dưới đây được đặt ra để học cách tính. PROMETH
 
 Hãy hình dung mọi người cùng chia sẻ một đường hazard nền, tức cường độ xảy ra biến cố theo thời gian. Đặc điểm của mỗi người thay đổi đường đó bằng một hệ số nhân. Với hồ sơ tham chiếu `x=0`, mô hình Cox có dạng
 
-$$h(t|x)=h_0(t)\exp(x'\beta).$$
+$$h(t|x)=h\_0(t)\\exp(x'\\beta).$$
 
 Ở đây `t` là thời gian, `h(t|x)` là hazard tại `t` của hồ sơ `x`, có đơn vị nghịch đảo thời gian. `h₀(t)` là hazard của hồ sơ tham chiếu, `x` là vectơ đặc điểm và `β` là vectơ hệ số. [Cox mô tả](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) dạng hazard gồm một hàm theo biến giải thích nhân với một hàm thời gian tùy ý, cùng cách suy luận bằng likelihood có điều kiện.
 
