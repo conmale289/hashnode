@@ -27,8 +27,7 @@ Tôi mở lại tấm bảng của phần trước. Ở cuối bảng vẫn còn
 
 Không ai gọi đó là incident thật. Đây là rehearsal hư cấu với các clue synthetic. Không có endpoint ASCLEPIUS nào được gọi. Nhưng câu hỏi đủ thật để buộc chúng tôi bỏ một hộp lớn trên slide và thay nó bằng các boundary có thể chịu trách nhiệm.
 
-
-![Sơ đồ sáu giai đoạn ASR, chuẩn hoá, trích xuất, dựng ngữ cảnh, sinh tóm tắt, kiểm chứng, dẫn tới hai kết cục READY cho bác sĩ xem lại hoặc HOLD/ABSTAIN, cùng lớp nhật ký băm và ngân sách. Biểu đồ b: khi đủ lớp bảo vệ 0 ca lỗi đến READY; bỏ attestation 10, bỏ kiểm lại đồng ý 10, bỏ grounding 5, bỏ corroboration 50 trên 150 lần chạy có lỗi. Biểu đồ c: oracle định vị đúng 150/150, bất biến 120/150 và 30 ca không xác định.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/75d5be4c-5e75-4e5b-8407-01245d7a656e.png)
+![Sơ đồ sáu giai đoạn ASR, chuẩn hoá, trích xuất, dựng ngữ cảnh, sinh tóm tắt, kiểm chứng, dẫn tới hai kết cục READY cho bác sĩ xem lại hoặc HOLD/ABSTAIN, cùng lớp nhật ký băm và ngân sách. Biểu đồ b: khi đủ lớp bảo vệ 0 ca lỗi đến READY; bỏ attestation 10, bỏ kiểm lại đồng ý 10, bỏ grounding 5, bỏ corroboration 50 trên 150 lần chạy có lỗi. Biểu đồ c: oracle định vị đúng 150/150, bất biến 120/150 và 30 ca không xác định.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/75d5be4c-5e75-4e5b-8407-01245d7a656e.png align="center")
 
 *Hình 36. Kiến trúc tham chiếu ASCLEPIUS đã chạy trong sandbox, kèm kết quả bỏ từng lớp bảo vệ và định vị giai đoạn lỗi đầu tiên trên 150 lần chạy có lỗi chèn có chủ đích. Mã dựa trên luật, dữ liệu tổng hợp; không phải triển khai sản xuất hay bằng chứng an toàn lâm sàng. Tách biệt với điều tra SUMMARY-17/I001 chưa giải quyết.*
 
@@ -166,7 +165,7 @@ Nam thay ảnh dashboard bằng một bảng trống. “Một SLO tốt bắt �
 Chúng tôi tách các tín hiệu có thể cần đo:
 
 | Tầng | SLI cần định nghĩa | Failure cần giữ riêng |
-|---|---|---|
+| --- | --- | --- |
 | Request | acceptance, timeout, queue time, latency percentile | client error, dependency timeout, overload |
 | Feature | freshness, completeness, availability cutoff | missing, stale, denied, point-in-time failure |
 | Serving | model load, inference time, output validity | cold start, saturation, invalid output |
@@ -260,25 +259,19 @@ Tôi nhìn lại slide cũ. Ba chữ xanh đã bị xóa. Thay vào đó là ba 
 
 Một kiến trúc trưởng thành không chỉ biết cách trả lời khi mọi dependency đều sẵn sàng. Nó còn phải giữ đúng purpose khi feature bị denied, giữ đúng identity khi registry đổi alias, giữ đúng boundary khi model abstain, và giữ nguyên sự không biết khi rollback không thể chứng minh tương thích. Đó là điều C4 giúp chúng tôi nhìn thấy: mỗi mũi tên đều có một người sở hữu, một contract, một giới hạn và một cách dừng. Các giới hạn ấy vẫn đang chờ được kiểm tra.
 
-## Phòng thí nghiệm nhỏ: ASCLEPIUS tham chiếu và một điều tra tổng hợp
-
-Phần này mô tả một cài đặt tham chiếu hẹp đã chạy trong sandbox (`labs/l14_asclepius`), không phải một triển khai sản xuất. Sáu giai đoạn (ASR mô phỏng, chuẩn hoá, trích xuất, dựng ngữ cảnh, sinh tóm tắt, kiểm chứng) chạy trên 10 ca tổng hợp. Mười ca đối chứng không lỗi đều đến mức sẵn sàng cho bác sĩ xem lại với nội dung đúng (0 lần giữ nhầm). Sau đó 15 kịch bản lỗi có tài liệu (13 lỗi đơn và 2 tổ hợp) được chèn vào các giai đoạn khác nhau, mỗi kịch bản 10 ca, tổng cộng 150 lần chạy có lỗi; không ca nào đến mức sẵn sàng khi đủ lớp bảo vệ.
-
-Cuộc điều tra này tên SYN-INV-001 và hoàn toàn tách biệt với SUMMARY-17 và I001: hai trường hợp đó vẫn chưa có nguyên nhân và không được gán nguyên nhân từ đây. Hai bộ truy vết first-divergence cho kết quả khác nhau. Bộ “oracle”, cần một lần chạy sạch để so sánh, định vị đúng giai đoạn lỗi đầu tiên cho cả 150 ca; bộ “bất biến”, không cần lần chạy sạch và là bộ có thể mang sang thực tế, định vị đúng 120 ca và trả “không xác định” cho 30 ca, tất cả là lỗi ASR thầm lặng (sai chữ số liều và mất phủ định). Những ca đó được giữ lại để người xem xét nhưng không định vị được nếu thiếu một tín hiệu độc lập ở mức âm thanh. Bỏ từng lớp bảo vệ cho thấy vai trò của chúng: bỏ attestation hoặc kiểm tra lại đồng ý làm 10 ca lỗi đi qua, bỏ grounding làm 5 ca đi qua, bỏ corroboration làm 50 ca đi qua. Validator chạy lại cùng bộ trích xuất nên không thấy được lỗi chung của cả hai; người xem trong thí nghiệm là mô phỏng và không có đường ghi vào hồ sơ.
-
 ## Tài liệu tham khảo
 
-- **[349]** https://kserve.github.io/website/docs/concepts/architecture KServe control/data plane and inference service architecture; no ASCLEPIUS deployment or performance claim. (nguồn).
-- **[350]** https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html Triton inference requests, model repository, versions and backends; product semantics only. (nguồn).
-- **[351]** https://kubernetes.io/docs/concepts/overview/working-with-objects/; https://kubernetes.io/docs/concepts/architecture/controller/ Kubernetes desired/current state and reconciliation concepts; orchestration semantics only. (nguồn).
-- **[352]** https://mlflow.org/docs/latest/ml/model-registry/; https://mlflow.org/docs/latest/ml/tracking/ MLflow model versions, aliases, metadata, runs and artifacts; no reproducibility or clinical claim. (nguồn).
-- **[353]** https://www.tensorflow.org/tfx/guide/mlmd ML Metadata artifacts, executions, contexts and lineage queries; recorded graph only. (nguồn).
-- **[354]** https://docs.feast.dev/getting-started/concepts Feature store online/offline and historical retrieval concepts; no source-truth or consent claim. (nguồn). *Ghi chú kiểm tra liên kết (2026-12-15): Ba liên kết cũ trả về 404; trang khái niệm hiện hành có mô tả online/offline store và point-in-time.*
-- **[355]** https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning MLOps validation, metadata, registry, deployment and monitoring guidance; no ASCLEPIUS SLO evidence. (nguồn).
-- **[356]** https://github.com/opencontainers/image-spec/blob/main/manifest.md; https://kubernetes.io/docs/concepts/workloads/controllers/deployment/; https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/ OCI digests and Kubernetes workload/probe semantics; no rollback safety claim. (nguồn).
-- **[357]** https://sre.google/sre-book/service-level-objectives/; https://sre.google/sre-book/embracing-risk/ SRE SLI/SLO and error-budget concepts; no ASCLEPIUS measurements or release permission. (nguồn).
-- **[358]** https://opentelemetry.io/docs/specs/otel/trace/; https://opentelemetry.io/docs/specs/otel/metrics/ OpenTelemetry trace and metric data models; no collection or observability result claim. (nguồn).
-- **[359]** https://doi.org/10.6028/NIST.AI.100-1; pp. 1–5, 17–21 and GOVERN/MAP/MEASURE/MANAGE NIST AI RMF lifecycle governance guidance; no approval or deployment evidence. (nguồn).
-- **[360]** Proposed separation of data/control/registry/observability/safety planes and release identity bundle; untested. (suy luận).
-- **[361]** Feature stores and lineage graphs do not by themselves establish source truth, freshness, consent propagation or correctness. (suy luận).
-- **[362]** C36-A through C36-J proposed synthetic checks only; not run. (mô phỏng).
+- **\[349\]** <https://kserve.github.io/website/docs/concepts/architecture> KServe control/data plane and inference service architecture; no ASCLEPIUS deployment or performance claim. (nguồn).
+- **\[350\]** <https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html> Triton inference requests, model repository, versions and backends; product semantics only. (nguồn).
+- **\[351\]** <https://kubernetes.io/docs/concepts/overview/working-with-objects/>; <https://kubernetes.io/docs/concepts/architecture/controller/> Kubernetes desired/current state and reconciliation concepts; orchestration semantics only. (nguồn).
+- **\[352\]** <https://mlflow.org/docs/latest/ml/model-registry/>; <https://mlflow.org/docs/latest/ml/tracking/> MLflow model versions, aliases, metadata, runs and artifacts; no reproducibility or clinical claim. (nguồn).
+- **\[353\]** <https://www.tensorflow.org/tfx/guide/mlmd> ML Metadata artifacts, executions, contexts and lineage queries; recorded graph only. (nguồn).
+- **\[354\]** <https://docs.feast.dev/getting-started/concepts> Feature store online/offline and historical retrieval concepts; no source-truth or consent claim. (nguồn). *Ghi chú kiểm tra liên kết (2026-12-15): Ba liên kết cũ trả về 404; trang khái niệm hiện hành có mô tả online/offline store và point-in-time.*
+- **\[355\]** <https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning> MLOps validation, metadata, registry, deployment and monitoring guidance; no ASCLEPIUS SLO evidence. (nguồn).
+- **\[356\]** <https://github.com/opencontainers/image-spec/blob/main/manifest.md>; <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>; <https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/> OCI digests and Kubernetes workload/probe semantics; no rollback safety claim. (nguồn).
+- **\[357\]** <https://sre.google/sre-book/service-level-objectives/>; <https://sre.google/sre-book/embracing-risk/> SRE SLI/SLO and error-budget concepts; no ASCLEPIUS measurements or release permission. (nguồn).
+- **\[358\]** <https://opentelemetry.io/docs/specs/otel/trace/>; <https://opentelemetry.io/docs/specs/otel/metrics/> OpenTelemetry trace and metric data models; no collection or observability result claim. (nguồn).
+- **\[359\]** <https://doi.org/10.6028/NIST.AI.100-1>; pp. 1–5, 17–21 and GOVERN/MAP/MEASURE/MANAGE NIST AI RMF lifecycle governance guidance; no approval or deployment evidence. (nguồn).
+- **\[360\]** Proposed separation of data/control/registry/observability/safety planes and release identity bundle; untested. (suy luận).
+- **\[361\]** Feature stores and lineage graphs do not by themselves establish source truth, freshness, consent propagation or correctness. (suy luận).
+- **\[362\]** C36-A through C36-J proposed synthetic checks only; not run. (mô phỏng).
