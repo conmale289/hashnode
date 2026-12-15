@@ -32,7 +32,7 @@ Minh cười, hơi ngượng.
 
 Linh viết lên bảng bốn cặp số. Cô đặt nhãn G0 cạnh hai dòng đầu và G1 cạnh hai dòng sau.
 
-| Hàng dựng | \\(\\relax x\_1\\) | \\(\\relax x\_2\\) | Nhãn hiển thị |
+| Hàng dựng | \\(\\kern0pt x\_1\\) | \\(\\kern0pt x\_2\\) | Nhãn hiển thị |
 |---|---:|---:|---|
 | A | 1 | 2 | G0 |
 | B | 2 | 1 | G0 |
@@ -51,7 +51,7 @@ Tôi gật đầu. Trong PROMETHEUS, PC001 vẫn chưa có biến đầu vào đ
 
 ## Từ số đơn đến điểm trong không gian
 
-Một số như \\(\\relax 7\\) là một đại lượng vô hướng. Một danh sách có thứ tự như \\(\\relax (1,2)\\) là một vector hai chiều. Nếu mỗi hàng là một ví dụ và mỗi cột là một tọa độ, bốn hàng của Linh tạo thành ma trận:
+Một số như \\(\\kern0pt 7\\) là một đại lượng vô hướng. Một danh sách có thứ tự như \\(\\kern0pt (1,2)\\) là một vector hai chiều. Nếu mỗi hàng là một ví dụ và mỗi cột là một tọa độ, bốn hàng của Linh tạo thành ma trận:
 
 $$
 X=
@@ -64,7 +64,7 @@ X=
 \\in\\mathbb{R}^{4\\times 2}.
 $$
 
-Ký hiệu \\(\\mathbb{R}^{4\\times2}\\) cho biết ma trận có bốn hàng và hai cột. Mỗi hàng \\(\\mathbf{x}\_i\\in\\mathbb{R}^{2}\\) là một vector, mỗi cột là một tọa độ. Trong bài toán học máy, ta thường tổng quát hóa thành \\(\\relax n\\) ví dụ với \\(\\relax p\\) đặc trưng, nên \\(X\\in\\mathbb{R}^{n\\times p}\\). Nếu dữ liệu còn có trục thời gian, có thể dùng tensor \\(X\\in\\mathbb{R}^{n\\times T\\times p}\\): \\(\\relax n\\) ví dụ, \\(\\relax T\\) thời điểm hoặc khoảng thời gian, \\(\\relax p\\) đặc trưng mỗi thời điểm. Tên gọi “tensor” ở đây nhấn mạnh cấu trúc nhiều trục; nó không tự nói dữ liệu có ý nghĩa gì.
+Ký hiệu \\(\\mathbb{R}^{4\\times2}\\) cho biết ma trận có bốn hàng và hai cột. Mỗi hàng \\(\\mathbf{x}\_i\\in\\mathbb{R}^{2}\\) là một vector, mỗi cột là một tọa độ. Trong bài toán học máy, ta thường tổng quát hóa thành \\(\\kern0pt n\\) ví dụ với \\(\\kern0pt p\\) đặc trưng, nên \\(X\\in\\mathbb{R}^{n\\times p}\\). Nếu dữ liệu còn có trục thời gian, có thể dùng tensor \\(X\\in\\mathbb{R}^{n\\times T\\times p}\\): \\(\\kern0pt n\\) ví dụ, \\(\\kern0pt T\\) thời điểm hoặc khoảng thời gian, \\(\\kern0pt p\\) đặc trưng mỗi thời điểm. Tên gọi “tensor” ở đây nhấn mạnh cấu trúc nhiều trục; nó không tự nói dữ liệu có ý nghĩa gì.
 
 Trong một hệ thống thật, trước khi tạo ma trận cần định nghĩa từng cột: giá trị đó biểu diễn gì, đơn vị nào, được tạo bằng phép tính nào, lúc nào đã sẵn có, và xử lý ra sao nếu không có phép đo. Nếu hai cột đổi chỗ, vector đã mang nghĩa khác. Nếu một giá trị được cập nhật sau thời điểm dự báo mà ta đưa ngược vào lịch sử, biểu diễn ấy không còn khớp với thông tin hệ thống thật sự có lúc đó. Tính đúng của hình học phụ thuộc vào tính đúng của dữ liệu đầu vào, chứ không chỉ vào phép nhân ma trận.
 
@@ -76,7 +76,7 @@ Linh kẻ một mũi tên từ bảng sang trục tọa độ.
 
 ## Khoảng cách là một lựa chọn
 
-Gọi hai vector là \\(\\mathbf{x},\\mathbf{y}\\in\\mathbb{R}^p\\). Khoảng cách Euclid, hay chuẩn \\(\\relax L\_2\\), là độ dài đường thẳng giữa hai điểm:
+Gọi hai vector là \\(\\mathbf{x},\\mathbf{y}\\in\\mathbb{R}^p\\). Khoảng cách Euclid, hay chuẩn \\(\\kern0pt L\_2\\), là độ dài đường thẳng giữa hai điểm:
 
 $$
 d\_2(\\mathbf{x},\\mathbf{y})
@@ -84,7 +84,7 @@ d\_2(\\mathbf{x},\\mathbf{y})
 =\\sqrt{\\sum\_{j=1}^{p}(x\_j-y\_j)^2}.
 $$
 
-Khoảng cách Manhattan, hay chuẩn \\(\\relax L\_1\\), cộng độ lớn chênh lệch trên từng trục:
+Khoảng cách Manhattan, hay chuẩn \\(\\kern0pt L\_1\\), cộng độ lớn chênh lệch trên từng trục:
 
 $$
 d\_1(\\mathbf{x},\\mathbf{y})
@@ -92,7 +92,7 @@ d\_1(\\mathbf{x},\\mathbf{y})
 =\\sum\_{j=1}^{p}|x\_j-y\_j|.
 $$
 
-Chúng dùng cùng tọa độ nhưng tổng hợp khác nhau. \\(\\relax L\_2\\) bình phương từng chênh lệch rồi lấy căn, nên một sai khác lớn có ảnh hưởng mạnh hơn. \\(\\relax L\_1\\) cộng độ lớn tuyến tính, và trong một số bài toán tối ưu có thể ít bị một tọa độ rất lớn chi phối hơn. Cả hai vẫn phụ thuộc đơn vị và tỷ lệ các trục. Không có chuẩn nào tự mang ý nghĩa “giống nhau” cho mọi mục đích.
+Chúng dùng cùng tọa độ nhưng tổng hợp khác nhau. \\(\\kern0pt L\_2\\) bình phương từng chênh lệch rồi lấy căn, nên một sai khác lớn có ảnh hưởng mạnh hơn. \\(\\kern0pt L\_1\\) cộng độ lớn tuyến tính, và trong một số bài toán tối ưu có thể ít bị một tọa độ rất lớn chi phối hơn. Cả hai vẫn phụ thuộc đơn vị và tỷ lệ các trục. Không có chuẩn nào tự mang ý nghĩa “giống nhau” cho mọi mục đích.
 
 Với hai vector khác không, cosine similarity so sánh góc giữa chúng:
 
@@ -112,21 +112,21 @@ $$
 \\mathbf{x}\_C-\\mathbf{x}\_A=(2,2).
 $$
 
-Vậy \\(d\_2(A,C)=\\sqrt{2^2+2^2}=\\sqrt8\\approx2{,}83\\), còn \\(\\relax d\_1(A,C)=|2|+|2|=4\\). Tích vô hướng là \\(1\\cdot3+2\\cdot4=11\\); độ dài hai vector lần lượt là \\(\\sqrt5\\) và \\(\\relax 5\\), nên cosine similarity bằng \\(11/(5\\sqrt5)\\approx0{,}984\\). Các con số đều chính xác theo phép tính, nhưng chúng chỉ mô tả hai vector trừu tượng này.
+Vậy \\(d\_2(A,C)=\\sqrt{2^2+2^2}=\\sqrt8\\approx2{,}83\\), còn \\(\\kern0pt d\_1(A,C)=|2|+|2|=4\\). Tích vô hướng là \\(1\\cdot3+2\\cdot4=11\\); độ dài hai vector lần lượt là \\(\\sqrt5\\) và \\(\\kern0pt 5\\), nên cosine similarity bằng \\(11/(5\\sqrt5)\\approx0{,}984\\). Các con số đều chính xác theo phép tính, nhưng chúng chỉ mô tả hai vector trừu tượng này.
 
 Minh nhìn vào biểu đồ.
 
-— Nếu đổi \\(\\relax x\_1\\) từ mét sang centimet, hai điểm có thay đổi không?
+— Nếu đổi \\(\\kern0pt x\_1\\) từ mét sang centimet, hai điểm có thay đổi không?
 
 — Điểm được ghi bằng con số khác — Linh nói. — Nhưng đại lượng vật lý có thể vẫn như cũ. Điều quan trọng là phép đo khoảng cách ngây thơ sẽ coi các con số mới là tọa độ trực tiếp.
 
-Để thấy độ nhạy, ta nhân tọa độ \\(\\relax x\_1\\) của mọi điểm với 100, giữ nguyên \\(\\relax x\_2\\). Chênh lệch A–C khi đó là \\(\\relax (200,2)\\). Khoảng cách Euclid trở thành:
+Để thấy độ nhạy, ta nhân tọa độ \\(\\kern0pt x\_1\\) của mọi điểm với 100, giữ nguyên \\(\\kern0pt x\_2\\). Chênh lệch A–C khi đó là \\(\\kern0pt (200,2)\\). Khoảng cách Euclid trở thành:
 
 $$
 \\sqrt{200^2+2^2}=\\sqrt{40004}\\approx200{,}01.
 $$
 
-Trước phép đổi, nó xấp xỉ \\(\\relax 2{,}83\\). Vị trí tương đối theo nghĩa đời thường chưa hề được bàn đến; ta chỉ thay cách ghi một trục, nhưng hình học của \\(\\relax L\_2\\) đã thay đổi rất nhiều. Nếu các cột có thang số khác nhau, một trục có thể lấn át khoảng cách chỉ vì đơn vị hoặc biên độ số học.
+Trước phép đổi, nó xấp xỉ \\(\\kern0pt 2{,}83\\). Vị trí tương đối theo nghĩa đời thường chưa hề được bàn đến; ta chỉ thay cách ghi một trục, nhưng hình học của \\(\\kern0pt L\_2\\) đã thay đổi rất nhiều. Nếu các cột có thang số khác nhau, một trục có thể lấn át khoảng cách chỉ vì đơn vị hoặc biên độ số học.
 
 Điều này không chứng minh phải luôn chuẩn hóa dữ liệu. Nếu một độ lớn lớn hơn thật sự mang thông tin cần thiết cho mục tiêu, ép các trục về cùng độ lệch chuẩn cũng thay đổi câu hỏi. Chuẩn hóa là quyết định về trọng số tương đối, không phải nút “sửa dữ liệu” trung tính.
 
@@ -138,9 +138,9 @@ $$
 z\_{ij}=\\frac{x\_{ij}-\\mu\_j}{\\sigma\_j},
 $$
 
-trong đó \\(\\mu\_j\\) là trung bình của cột \\(\\relax j\\), \\(\\sigma\_j\\) là độ lệch chuẩn dùng cho cột đó. Sau khi trừ trung bình, cột được định tâm quanh 0; sau khi chia cho độ lệch chuẩn, một đơn vị mới tương ứng với một độ lệch chuẩn theo mẫu dùng để ước lượng. Kết quả không tự trở thành phân phối chuẩn, và hai cột chuẩn hóa cũng không nhất thiết độc lập.
+trong đó \\(\\mu\_j\\) là trung bình của cột \\(\\kern0pt j\\), \\(\\sigma\_j\\) là độ lệch chuẩn dùng cho cột đó. Sau khi trừ trung bình, cột được định tâm quanh 0; sau khi chia cho độ lệch chuẩn, một đơn vị mới tương ứng với một độ lệch chuẩn theo mẫu dùng để ước lượng. Kết quả không tự trở thành phân phối chuẩn, và hai cột chuẩn hóa cũng không nhất thiết độc lập.
 
-Trong ví dụ bốn điểm, trung bình mỗi cột đều bằng \\(\\relax 2{,}5\\), và phương sai mẫu hai cột đều bằng \\(\\relax 5/3\\). Chia cả hai cột cho cùng độ lệch chuẩn sẽ không đổi hướng tương đối giữa chúng; đó không phải ví dụ để chứng minh chuẩn hóa luôn sửa được khoảng cách. Nó chỉ cho thấy công thức áp dụng từng cột, còn hiệu ứng phụ thuộc vào số liệu và lựa chọn biến đổi.
+Trong ví dụ bốn điểm, trung bình mỗi cột đều bằng \\(\\kern0pt 2{,}5\\), và phương sai mẫu hai cột đều bằng \\(\\kern0pt 5/3\\). Chia cả hai cột cho cùng độ lệch chuẩn sẽ không đổi hướng tương đối giữa chúng; đó không phải ví dụ để chứng minh chuẩn hóa luôn sửa được khoảng cách. Nó chỉ cho thấy công thức áp dụng từng cột, còn hiệu ứng phụ thuộc vào số liệu và lựa chọn biến đổi.
 
 Trong quy trình dự báo, trung bình và độ lệch chuẩn phải được ước lượng trên phần dữ liệu huấn luyện. Ta lưu chúng lại, rồi áp dụng đúng các số ấy cho dữ liệu kiểm định hoặc dữ liệu đến sau. Nếu tính lại trung bình từ tập kiểm định, thông tin của tập đó đã ảnh hưởng đến phép biến đổi trước khi đánh giá. Với PCA cũng vậy: các trục chính phải được học trên tập huấn luyện rồi dùng để biến đổi tập giữ lại, không tái ước lượng trên từng tập theo cách làm rò rỉ thông tin.
 
@@ -148,7 +148,7 @@ Chuẩn hóa cũng có thể khuếch đại một cột có phương sai rất 
 
 ## Hiệp phương sai nhìn thấy hướng biến động chung
 
-Tôi quay lại ma trận của Linh. Trước khi tìm trục mới, ta cần đo hai cột biến thiên cùng nhau ra sao. Gọi \\(\\bar{x}\_j\\) là trung bình mẫu của cột \\(\\relax j\\). Ma trận đã trừ trung bình, thường gọi \\(\\relax X\_c\\), có được bằng cách lấy mỗi cột của \\(\\relax X\\) trừ đi trung bình cột ấy. Với \\(\\relax n\\) hàng và \\(\\relax p\\) cột:
+Tôi quay lại ma trận của Linh. Trước khi tìm trục mới, ta cần đo hai cột biến thiên cùng nhau ra sao. Gọi \\(\\bar{x}\_j\\) là trung bình mẫu của cột \\(\\kern0pt j\\). Ma trận đã trừ trung bình, thường gọi \\(\\kern0pt X\_c\\), có được bằng cách lấy mỗi cột của \\(\\kern0pt X\\) trừ đi trung bình cột ấy. Với \\(\\kern0pt n\\) hàng và \\(\\kern0pt p\\) cột:
 
 $$
 X\_c\\in\\mathbb{R}^{n\\times p},
@@ -156,9 +156,9 @@ X\_c\\in\\mathbb{R}^{n\\times p},
 S=\\frac{X\_c^{\\mathsf T}X\_c}{n-1}\\in\\mathbb{R}^{p\\times p}.
 $$
 
-Ma trận \\(\\relax S\\) là ma trận hiệp phương sai mẫu. Chia cho \\(\\relax n-1\\) là quy ước dùng ở đây để ước lượng hiệp phương sai tổng thể từ các hàng được xem như mẫu độc lập, cùng phân phối, với phương sai hữu hạn. Nếu mục tiêu chỉ là mô tả chính xác một tập hữu hạn đã quan sát, có thể dùng một quy ước mẫu số khác như \\(\\relax n\\); điều quan trọng là nêu rõ phép tính. Trong ví dụ này, bốn hàng là tập dựng để minh họa, nên \\(\\relax n-1=3\\) là lựa chọn ước lượng được khai báo, không phải phát biểu rằng các điểm đại diện cho người hay quần thể nào.
+Ma trận \\(\\kern0pt S\\) là ma trận hiệp phương sai mẫu. Chia cho \\(\\kern0pt n-1\\) là quy ước dùng ở đây để ước lượng hiệp phương sai tổng thể từ các hàng được xem như mẫu độc lập, cùng phân phối, với phương sai hữu hạn. Nếu mục tiêu chỉ là mô tả chính xác một tập hữu hạn đã quan sát, có thể dùng một quy ước mẫu số khác như \\(\\kern0pt n\\); điều quan trọng là nêu rõ phép tính. Trong ví dụ này, bốn hàng là tập dựng để minh họa, nên \\(\\kern0pt n-1=3\\) là lựa chọn ước lượng được khai báo, không phải phát biểu rằng các điểm đại diện cho người hay quần thể nào.
 
-Các trung bình là \\(\\relax (2{,}5,2{,}5)\\), nên:
+Các trung bình là \\(\\kern0pt (2{,}5,2{,}5)\\), nên:
 
 $$
 X\_c=
@@ -170,7 +170,7 @@ X\_c=
 \\end{bmatrix}.
 $$
 
-Khi nhân \\(X\_c^{\\mathsf T}X\_c\\), tổng bình phương của mỗi cột bằng \\(\\relax 5\\), còn tổng tích chéo bằng \\(\\relax 3\\). Do đó:
+Khi nhân \\(X\_c^{\\mathsf T}X\_c\\), tổng bình phương của mỗi cột bằng \\(\\kern0pt 5\\), còn tổng tích chéo bằng \\(\\kern0pt 3\\). Do đó:
 
 $$
 S=\\frac{1}{3}
@@ -178,7 +178,7 @@ S=\\frac{1}{3}
 =\\begin{bmatrix}5/3&1\\\\1&5/3\\end{bmatrix}.
 $$
 
-Hai phần tử trên đường chéo là phương sai mẫu từng cột; hai phần tử ngoài đường chéo đều là hiệp phương sai mẫu. Tương quan mẫu ở đây là \\(\\relax 1/(5/3)=0{,}6\\): cùng biến thiên dương, nhưng không hoàn hảo. Đây là phép tính trên đúng bốn hàng của ví dụ, không phải ước lượng quan hệ trong một tập bệnh nhân.
+Hai phần tử trên đường chéo là phương sai mẫu từng cột; hai phần tử ngoài đường chéo đều là hiệp phương sai mẫu. Tương quan mẫu ở đây là \\(\\kern0pt 1/(5/3)=0{,}6\\): cùng biến thiên dương, nhưng không hoàn hảo. Đây là phép tính trên đúng bốn hàng của ví dụ, không phải ước lượng quan hệ trong một tập bệnh nhân.
 
 Ma trận hiệp phương sai còn giúp nói rõ vì sao khoảng cách Euclid có thể đếm lặp một hướng biến động. Với tọa độ tương quan, thay đổi đồng thời trên hai trục có thể là cùng một hướng thông tin. Euclid vẫn cộng bình phương trên từng tọa độ như thể các trục trực giao, nên một hướng chung có thể đóng góp nhiều lần. Điều đó không biến Euclid thành sai: nó cho thấy cách đo phụ thuộc vào cách biểu diễn và câu hỏi ta muốn trả lời.
 
@@ -192,9 +192,9 @@ d\_M^2(\\mathbf{x},\\mathbf{y})
 \\Sigma^{-1}(\\mathbf{x}-\\mathbf{y}).
 $$
 
-Lấy căn bậc hai cho khoảng cách \\(\\relax d\_M\\). Nếu so sánh một điểm với trung bình \\(\\boldsymbol{\\mu}\\), dùng \\(\\mathbf{x}-\\boldsymbol{\\mu}\\) thay cho hiệu hai điểm. Ma trận nghịch đảo làm thay đổi trọng số theo phương sai và hiệp phương sai trong mẫu tham chiếu. Công thức cần ma trận khả nghịch; nếu có cột dư thừa tuyến tính hoặc ít hàng hơn số chiều, ma trận có thể không khả nghịch. Khi đó phải chọn một cách xử lý được biện minh, như giảm chiều hoặc ước lượng có điều chuẩn; không thể âm thầm dùng nghịch đảo như thể luôn tồn tại.
+Lấy căn bậc hai cho khoảng cách \\(\\kern0pt d\_M\\). Nếu so sánh một điểm với trung bình \\(\\boldsymbol{\\mu}\\), dùng \\(\\mathbf{x}-\\boldsymbol{\\mu}\\) thay cho hiệu hai điểm. Ma trận nghịch đảo làm thay đổi trọng số theo phương sai và hiệp phương sai trong mẫu tham chiếu. Công thức cần ma trận khả nghịch; nếu có cột dư thừa tuyến tính hoặc ít hàng hơn số chiều, ma trận có thể không khả nghịch. Khi đó phải chọn một cách xử lý được biện minh, như giảm chiều hoặc ước lượng có điều chuẩn; không thể âm thầm dùng nghịch đảo như thể luôn tồn tại.
 
-Trong ví dụ, định thức của \\(\\relax S\\) là \\(\\relax 16/9\\), nên:
+Trong ví dụ, định thức của \\(\\kern0pt S\\) là \\(\\kern0pt 16/9\\), nên:
 
 $$
 S^{-1} =
@@ -204,7 +204,7 @@ S^{-1} =
 \\end{bmatrix}.
 $$
 
-Hiệu A–C có thể lấy \\(\\relax (2,2)\\) hoặc \\(\\relax (-2,-2)\\); vì biểu thức bậc hai đối xứng, kết quả như nhau. Với \\(\\Delta=(2,2)\\):
+Hiệu A–C có thể lấy \\(\\kern0pt (2,2)\\) hoặc \\(\\kern0pt (-2,-2)\\); vì biểu thức bậc hai đối xứng, kết quả như nhau. Với \\(\\Delta=(2,2)\\):
 
 $$
 d\_M^2
@@ -212,7 +212,7 @@ d\_M^2
 =3.
 $$
 
-Trong khi \\(\\relax d\_2^2=8\\), Mahalanobis cho \\(\\relax 3\\), vì ma trận tham chiếu đã tính đến sự biến thiên chung trên hai tọa độ. Không nên so trực tiếp 3 với 8 như hai đại lượng cùng thang; công thức khác nhau. Quan trọng hơn, giá trị đó không phải xác suất, rủi ro, điểm bất thường y tế hay mức độ giống nhau về mặt lâm sàng. Nó chỉ là kết quả của một ma trận hiệp phương sai cụ thể trên dữ liệu được chọn.
+Trong khi \\(\\kern0pt d\_2^2=8\\), Mahalanobis cho \\(\\kern0pt 3\\), vì ma trận tham chiếu đã tính đến sự biến thiên chung trên hai tọa độ. Không nên so trực tiếp 3 với 8 như hai đại lượng cùng thang; công thức khác nhau. Quan trọng hơn, giá trị đó không phải xác suất, rủi ro, điểm bất thường y tế hay mức độ giống nhau về mặt lâm sàng. Nó chỉ là kết quả của một ma trận hiệp phương sai cụ thể trên dữ liệu được chọn.
 
 Minh nhìn lại hai điểm trên bảng.
 
@@ -232,7 +232,7 @@ Linh kẻ một đường chéo qua đám điểm.
 
 — Nếu các cột biến động cùng hướng, ta có thể biểu diễn lại theo một trục đi qua vùng biến động lớn nhất. Phần còn lại nằm trên một trục vuông góc.
 
-Đó là trực giác của phân tích thành phần chính, PCA. Ta bắt đầu với ma trận đã định tâm \\(\\relax X\_c\\) và chọn một vector đơn vị \\(\\mathbf{v}\\). Mỗi hàng được chiếu lên vector này bằng tích vô hướng. Phương sai các điểm chiếu bằng:
+Đó là trực giác của phân tích thành phần chính, PCA. Ta bắt đầu với ma trận đã định tâm \\(\\kern0pt X\_c\\) và chọn một vector đơn vị \\(\\mathbf{v}\\). Mỗi hàng được chiếu lên vector này bằng tích vô hướng. Phương sai các điểm chiếu bằng:
 
 $$
 \\operatorname{Var}(X\_c\\mathbf{v})
@@ -267,7 +267,7 @@ $$
 \\quad \\lambda\_2=\\frac23.
 $$
 
-Có thể kiểm tra trực tiếp \\(S\\mathbf{v}\_1=(8/3)\\mathbf{v}\_1\\) và \\(S\\mathbf{v}\_2=(2/3)\\mathbf{v}\_2\\). Tổng phương sai là tổng trị riêng, \\(\\relax 8/3+2/3=10/3\\). Tỷ lệ phương sai được giữ lại bởi thành phần thứ nhất là:
+Có thể kiểm tra trực tiếp \\(S\\mathbf{v}\_1=(8/3)\\mathbf{v}\_1\\) và \\(S\\mathbf{v}\_2=(2/3)\\mathbf{v}\_2\\). Tổng phương sai là tổng trị riêng, \\(\\kern0pt 8/3+2/3=10/3\\). Tỷ lệ phương sai được giữ lại bởi thành phần thứ nhất là:
 
 $$
 \\frac{\\lambda\_1}{\\lambda\_1+\\lambda\_2}
@@ -276,15 +276,15 @@ $$
 
 Nghĩa là nếu chỉ giữ PC1, phép chiếu bảo toàn 80% tổng phương sai của đúng bốn điểm đã dựng, theo ma trận hiệp phương sai và quy ước ở trên. Nó không có nghĩa 80% “thông tin y tế”, 80% khả năng dự báo hay 80% giá trị lâm sàng được giữ lại.
 
-Nếu ta xếp \\(\\relax k\\) vector riêng được chọn thành ma trận \\(V\_k\\in\\mathbb{R}^{p\\times k}\\), điểm chiếu là:
+Nếu ta xếp \\(\\kern0pt k\\) vector riêng được chọn thành ma trận \\(V\_k\\in\\mathbb{R}^{p\\times k}\\), điểm chiếu là:
 
 $$
 T=X\_cV\_k\\in\\mathbb{R}^{n\\times k}.
 $$
 
-Khi \\(\\relax k=p\\) và các vector tạo thành một cơ sở trực chuẩn, phép xoay vẫn giữ đủ tọa độ, chỉ biểu diễn chúng theo trục mới. Khi \\(\\relax k<p\\), ta bỏ các hướng còn lại. Khi ấy, tái dựng xấp xỉ là \\(\\widehat{X}\_c=TV\_k^{\\mathsf T}\\); thành phần sai khác \\(X\_c-\\widehat{X}\_c\\) là thông tin hình học đã bỏ trong phép nén. PCA chọn các hướng theo phương sai, không theo nhãn, tác động nhân quả hay tầm quan trọng đối với một kết quả cụ thể.
+Khi \\(\\kern0pt k=p\\) và các vector tạo thành một cơ sở trực chuẩn, phép xoay vẫn giữ đủ tọa độ, chỉ biểu diễn chúng theo trục mới. Khi \\(\\kern0pt k<p\\), ta bỏ các hướng còn lại. Khi ấy, tái dựng xấp xỉ là \\(\\widehat{X}\_c=TV\_k^{\\mathsf T}\\); thành phần sai khác \\(X\_c-\\widehat{X}\_c\\) là thông tin hình học đã bỏ trong phép nén. PCA chọn các hướng theo phương sai, không theo nhãn, tác động nhân quả hay tầm quan trọng đối với một kết quả cụ thể.
 
-Hình của Linh cho thấy hệ quả cụ thể. PC1 đi theo \\((1,1)/\\sqrt2\\). Điểm A, sau khi trừ trung bình, là \\(\\relax (-1{,}5,-0{,}5)\\), nên tọa độ chiếu bằng \\(-\\sqrt2\\). Điểm B là \\(\\relax (-0{,}5,-1{,}5)\\), cũng chiếu thành \\(-\\sqrt2\\). Tương tự, C và D cùng chiếu thành \\(+\\sqrt2\\). Nếu chỉ giữ trục PC1, A và B trở thành cùng một điểm một chiều; C và D cũng vậy. Phép chiếu xóa khác biệt giữa các cặp này, dù hình ban đầu có thể phân biệt chúng. Nhãn G0/G1 không tham gia vào phép tính.
+Hình của Linh cho thấy hệ quả cụ thể. PC1 đi theo \\((1,1)/\\sqrt2\\). Điểm A, sau khi trừ trung bình, là \\(\\kern0pt (-1{,}5,-0{,}5)\\), nên tọa độ chiếu bằng \\(-\\sqrt2\\). Điểm B là \\(\\kern0pt (-0{,}5,-1{,}5)\\), cũng chiếu thành \\(-\\sqrt2\\). Tương tự, C và D cùng chiếu thành \\(+\\sqrt2\\). Nếu chỉ giữ trục PC1, A và B trở thành cùng một điểm một chiều; C và D cũng vậy. Phép chiếu xóa khác biệt giữa các cặp này, dù hình ban đầu có thể phân biệt chúng. Nhãn G0/G1 không tham gia vào phép tính.
 
 ![Ô trái: hai điểm A, B thuộc nhóm G0 và C, D thuộc nhóm G1, hai trục cùng tỷ lệ, có đường chéo PC1. Ô phải: điểm PC1, A và B trùng nhau tại trừ căn hai, C và D trùng nhau tại căn hai; độ lệch dọc chỉ để tách nhãn.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/2d6ff5c0-743a-43c7-856b-d2e542c92e3a.png)
 
