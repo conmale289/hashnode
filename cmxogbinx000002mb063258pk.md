@@ -34,8 +34,7 @@ Minh nhìn sang tôi. Tôi nhớ ô màu vàng ở cuối buổi trước: candi
 
 “Đầy đủ hình thức không làm đầy đủ ý nghĩa,” Lan đáp. “Nếu câu là ‘không có tăng huyết áp’, em vừa đổi phủ định thành bệnh. Nếu là ‘mẹ tôi có tăng huyết áp’, em vừa đổi mẹ thành bệnh nhân. Nếu là ‘đã từng’, em vừa kéo quá khứ vào hiện tại. Nếu là ‘có thể’, em vừa biến khả năng thành xác nhận.”
 
-
-![Hai biểu đồ độc lập. Trái: tỉ lệ câu đúng hoàn toàn bộ năm thuộc tính, 1/8 khi chỉ nhận thực thể và 6/8 khi có phạm vi ngữ cảnh. Phải: số khẳng định sai rằng bệnh nhân hiện đang có bệnh, 9 so với 1, trên 10 thực thể mà đáng lẽ không được khẳng định.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/e6087d37-d462-4c0e-99ad-7e9d8052883a.png)
+![Hai biểu đồ độc lập. Trái: tỉ lệ câu đúng hoàn toàn bộ năm thuộc tính, 1/8 khi chỉ nhận thực thể và 6/8 khi có phạm vi ngữ cảnh. Phải: số khẳng định sai rằng bệnh nhân hiện đang có bệnh, 9 so với 1, trên 10 thực thể mà đáng lẽ không được khẳng định.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/e6087d37-d462-4c0e-99ad-7e9d8052883a.png align="center")
 
 *Hình 21. Hai số đo khác bản chất nên vẽ riêng: (a) tỉ lệ câu đúng hoàn toàn, (b) số khẳng định sai trên 10 thực thể phủ định, người thân, quá khứ hoặc giả định. Chỉ 8 câu tự viết, nên khoảng tin cậy rất rộng; hình minh hoạ cơ chế, không phải đánh giá.*
 
@@ -43,10 +42,10 @@ Minh nhìn sang tôi. Tôi nhớ ô màu vàng ở cuối buổi trước: candi
 
 Trong câu chuyện mô phỏng này, cả bốn câu đều có cùng bề mặt `tăng huyết áp`:
 
-* “Bệnh nhân **không có** tiền sử tăng huyết áp.”
-* “**Mẹ** bệnh nhân có tăng huyết áp.”
-* “Bệnh nhân **đã từng** bị tăng huyết áp.”
-* “**Có thể** bệnh nhân bị tăng huyết áp.”
+- “Bệnh nhân **không có** tiền sử tăng huyết áp.”
+- “**Mẹ** bệnh nhân có tăng huyết áp.”
+- “Bệnh nhân **đã từng** bị tăng huyết áp.”
+- “**Có thể** bệnh nhân bị tăng huyết áp.”
 
 Lan gọi từng câu là một *minimal pair* mở rộng: giữ concept, thay phần ngữ cảnh. Đây là ví dụ hư cấu, không phải nhãn vàng của bệnh nhân. Điều cần bảo vệ là bốn chiều khác nhau của một mệnh đề. `assertion` hỏi mệnh đề được khẳng định, phủ định, giả định hay điều kiện. `experiencer` hỏi ai có tình trạng ấy. `temporality` hỏi nó thuộc hiện tại, quá khứ, tương lai hay một thời điểm chưa xác định. `uncertainty` hỏi người nói có chắc hay chỉ nêu khả năng. Nghiên cứu i2b2/VA cũng tách concept extraction khỏi assertion và relation classification, với các lớp như present, absent, possible, conditional, hypothetical và vấn đề thuộc người khác (Nguồn 221).
 
@@ -159,9 +158,7 @@ Mỗi record còn phải có `evidence_span`. Fixture và gold tuple là synthet
 
 Tôi viết công thức exact match của cả tập câu:
 
-$$
-\mathrm{EM\ accuracy}=\frac{\#\{i:\hat{T}_i=T_i\}}{N}.
-$$
+$$\mathrm{EM\ accuracy}=\frac{\#\{i:\hat{T}_i=T_i\}}{N}.$$
 
 Ở đây $T_i$ là tập tuple synthetic của câu thứ $i$, còn $\hat{T}_i$ là tập dự đoán. Một record đúng concept nhưng sai assertion vẫn làm câu đó không exact-match. Với tám câu, entity-only đúng hoàn toàn 1 câu, nên accuracy là $1/8=0.125$. Context-scope đúng 6 câu, nên $6/8=0.75$. Output quan sát cũng ghi entity-only có 9 false-positive affirmations, context-scope có 1 (Nguồn 227; 228).
 
@@ -171,9 +168,7 @@ $$
 
 Trong một ví dụ synthetic đơn giản, giả sử có 4 tuple gold và hệ thống trả 3 tuple, trong đó 2 đúng. Khi đó $TP=2, FP=1, FN=2$. Precision là $2/(2+1)=0.667$, recall là $2/(2+2)=0.5$, và
 
-$$
-F1=2\frac{PR}{P+R}=2\frac{0.667\times0.5}{0.667+0.5}\approx0.571.
-$$
+$$F1=2\frac{PR}{P+R}=2\frac{0.667\times0.5}{0.667+0.5}\approx0.571.$$
 
 Đó là phép tính minh họa đã được kiểm bằng Python, không phải metric của ASCLEPIUS. Với tuple đầy đủ, “present” sai thành “possible” là một false prediction dù concept đúng. Với entity-only, false-positive affirmation đếm một tuple affirmed không có trong gold; đó là chỉ báo hành vi của fixture, không phải prevalence hay clinical harm. Script còn kiểm các record đều có evidence span và bốn thuộc tính; validation schema pass không chứng minh semantic correctness (Nguồn 227; 228; 229).
 
@@ -242,10 +237,10 @@ Linh chỉ vào bằng chứng. Evidence span phải trỏ tới artifact, turn 
 
 Chúng tôi đóng băng fact candidate trước khi nói về generation. Một draft được phép nói gì phải phụ thuộc vào frozen fact JSON và tập evidence span. Bốn lỗi được tách ra:
 
-* omission: câu bỏ mất thuộc tính đã biết;
-* unsupported addition: câu thêm một điều không có trong fact;
-* attribute change: `historical` thành `recent`, `other` thành `patient`, hoặc `possible` thành `affirmed`;
-* contradiction: câu ngược với assertion hoặc evidence.
+- omission: câu bỏ mất thuộc tính đã biết;
+- unsupported addition: câu thêm một điều không có trong fact;
+- attribute change: `historical` thành `recent`, `other` thành `patient`, hoặc `possible` thành `affirmed`;
+- contradiction: câu ngược với assertion hoặc evidence.
 
 Một câu văn trôi chảy không sửa được span bị mất. Một `Condition.code` hợp lệ không làm câu nguồn thành chẩn đoán. Một Provenance record đầy đủ không tự biến nghi ngờ thành thật. FHIR có thể là đích biểu diễn sau này, nhưng không nên là nơi đầu tiên ép ambiguity thành một resource.
 
@@ -277,20 +272,16 @@ Sơn lưu handoff cho phần 22. Huy giữ bản phác Clinical Fact Store. Lan 
 
 Và chúng tôi mở cuộc điều tra tiếp theo từ đúng chỗ đó: evidence span trước, document structure và context dài sau.
 
-## Phòng thí nghiệm nhỏ: phạm vi ngữ cảnh và khẳng định sai
-
-Tám câu tổng hợp (thí nghiệm đi kèm trong thư mục `experiments`) cho thấy cái giá của việc bỏ qua ngữ cảnh. Một bộ chỉ nhận thực thể có bộ năm thuộc tính đúng hoàn toàn ở 1/8 câu và khẳng định sai “bệnh nhân hiện đang có bệnh” ở 9 trong 10 thực thể không đáng được khẳng định; thêm phạm vi ngữ cảnh đưa các con số về 6/8 và 1/10. `labs/l09_nlp_bert` lặp lại phép so sánh trên 36 câu: luật phạm vi đạt 1,00 với các mẫu câu đã thấy, nhưng chỉ 0,50 (12 khẳng định sai trên 36) khi câu được diễn đạt theo cách mới. Với tám hay 36 câu tự viết, đây là ví dụ phản chứng về cơ chế, không phải một đánh giá. Luật tốt trên mẫu câu quen và gãy khi cách nói đổi, và đó là lý do bước tiếp theo cần mô hình học được và một bộ kiểm tra độc lập.
-
 ## Tài liệu tham khảo
 
-- **[220]** https://pmc.ncbi.nlm.nih.gov/articles/PMC2757457/; Harkema et al., ConText (2009), retrieved 2026-12-13, §§3.1.1–3.1.4, §§3.2–3.4 Verified open full text defines contextual defaults, trigger, pseudo-trigger and termination terms, scope direction and the ConText algorithm for negation, temporality and experiencer. Limitation: clinical reports, not conversational AI Scribe or Vietnamese. (nguồn).
-- **[221]** https://pmc.ncbi.nlm.nih.gov/articles/PMC3168320/; Uzuner et al., i2b2/VA challenge (2011), retrieved 2026-12-13, Abstract, Introduction, Systems, Results, Conclusions Verified open full text separates concept, assertion and relation classification and defines present, absent, possible, conditional, hypothetical and someone-else-associated classes. Limitation: shared-task corpus, not a universal ontology or current conversational benchmark. (nguồn).
-- **[222]** https://hl7.org/fhir/R4/condition.html; HL7 FHIR R4.0.1 Condition, retrieved 2026-12-13, Scope and Usage and field definitions Verified normative FHIR R4 page defines clinicalStatus, verificationStatus, subject, onset, recordedDate, asserter and evidence. Structure does not infer assertion scope, experiencer, source span or truth. (nguồn).
-- **[223]** https://hl7.org/fhir/R4/provenance.html; HL7 FHIR R4.0.1 Provenance, retrieved 2026-12-13, §6.3.1 Verified normative FHIR R4 page defines provenance target, activity, agent, time, policy and reason for processes influencing a resource. Metadata does not validate clinical meaning. (nguồn).
-- **[224]** https://hl7.org/fhir/R4/clinicalimpression.html; HL7 FHIR R4.0.1 ClinicalImpression, retrieved 2026-12-13, Scope and Usage and field definitions Verified normative FHIR R4 page defines status, statusReason, subject, effective/date, assessor, findings and supporting information. It does not replace sentence-level context extraction. (nguồn).
-- **[225]** https://hl7.org/fhir/R4/extensibility.html; HL7 FHIR R4.0.1 Extensibility, retrieved 2026-12-13, Extensibility, Safety and Modifier Extensions Verified normative guidance supports explicit extensions for additional context and modifier semantics. Extension mechanics do not define a negation or experiencer ontology. (nguồn).
-- **[226]** Invented eight-sentence minimal-pair and edge-case fixture with gold tuples for assertion, temporality, experiencer, uncertainty and scope. (mô phỏng).
-- **[227]** Observed local run compares entity-only NER and a ConText-style scope extractor using exact-match tuple accuracy and per-case predictions. (quan sát cục bộ từ thí nghiệm).
-- **[228]** Observed local run reports false-positive affirmation counts and explicit edge-case results; inputs are synthetic. (quan sát cục bộ từ thí nghiệm).
-- **[229]** Observed local run validates records requiring evidence_span plus assertion, temporality, experiencer and uncertainty. (quan sát cục bộ từ thí nghiệm).
-- **[230]** Observed deterministic output from the rerunnable standard-library script; inputs remain simulated and results support implementation behavior only. (quan sát cục bộ từ thí nghiệm).
+- **\[220\]** <https://pmc.ncbi.nlm.nih.gov/articles/PMC2757457/>; Harkema et al., ConText (2009), retrieved 2026-12-13, §§3.1.1–3.1.4, §§3.2–3.4 Verified open full text defines contextual defaults, trigger, pseudo-trigger and termination terms, scope direction and the ConText algorithm for negation, temporality and experiencer. Limitation: clinical reports, not conversational AI Scribe or Vietnamese. (nguồn).
+- **\[221\]** <https://pmc.ncbi.nlm.nih.gov/articles/PMC3168320/>; Uzuner et al., i2b2/VA challenge (2011), retrieved 2026-12-13, Abstract, Introduction, Systems, Results, Conclusions Verified open full text separates concept, assertion and relation classification and defines present, absent, possible, conditional, hypothetical and someone-else-associated classes. Limitation: shared-task corpus, not a universal ontology or current conversational benchmark. (nguồn).
+- **\[222\]** <https://hl7.org/fhir/R4/condition.html>; HL7 FHIR R4.0.1 Condition, retrieved 2026-12-13, Scope and Usage and field definitions Verified normative FHIR R4 page defines clinicalStatus, verificationStatus, subject, onset, recordedDate, asserter and evidence. Structure does not infer assertion scope, experiencer, source span or truth. (nguồn).
+- **\[223\]** <https://hl7.org/fhir/R4/provenance.html>; HL7 FHIR R4.0.1 Provenance, retrieved 2026-12-13, §6.3.1 Verified normative FHIR R4 page defines provenance target, activity, agent, time, policy and reason for processes influencing a resource. Metadata does not validate clinical meaning. (nguồn).
+- **\[224\]** <https://hl7.org/fhir/R4/clinicalimpression.html>; HL7 FHIR R4.0.1 ClinicalImpression, retrieved 2026-12-13, Scope and Usage and field definitions Verified normative FHIR R4 page defines status, statusReason, subject, effective/date, assessor, findings and supporting information. It does not replace sentence-level context extraction. (nguồn).
+- **\[225\]** <https://hl7.org/fhir/R4/extensibility.html>; HL7 FHIR R4.0.1 Extensibility, retrieved 2026-12-13, Extensibility, Safety and Modifier Extensions Verified normative guidance supports explicit extensions for additional context and modifier semantics. Extension mechanics do not define a negation or experiencer ontology. (nguồn).
+- **\[226\]** Invented eight-sentence minimal-pair and edge-case fixture with gold tuples for assertion, temporality, experiencer, uncertainty and scope. (mô phỏng).
+- **\[227\]** Observed local run compares entity-only NER and a ConText-style scope extractor using exact-match tuple accuracy and per-case predictions. (quan sát cục bộ từ thí nghiệm).
+- **\[228\]** Observed local run reports false-positive affirmation counts and explicit edge-case results; inputs are synthetic. (quan sát cục bộ từ thí nghiệm).
+- **\[229\]** Observed local run validates records requiring evidence_span plus assertion, temporality, experiencer and uncertainty. (quan sát cục bộ từ thí nghiệm).
+- **\[230\]** Observed deterministic output from the rerunnable standard-library script; inputs remain simulated and results support implementation behavior only. (quan sát cục bộ từ thí nghiệm).
