@@ -25,31 +25,31 @@ Tôi xóa phần góc bảng và kẻ một hình chữ nhật. Ở trên cùng,
 
 ## Trước hết, ta đang đếm xác suất nào?
 
-Trong xác suất, ta thường bắt đầu với một không gian mẫu: tập hợp những kết quả mà bài toán cho phép. Một biến cố là một tập con của không gian đó. Nếu ký hiệu $D$ là biến cố mục tiêu “sự kiện xảy ra trong chân trời dự báo đã định”, thì $\neg D$ là phần bù: sự kiện không xảy ra trong chân trời ấy, theo quy tắc xác định trạng thái đã chọn. Ký hiệu $T+$ chỉ kết quả dương của một bộ phân loại nhị phân cố định; $T-$ là kết quả âm.
+Trong xác suất, ta thường bắt đầu với một không gian mẫu: tập hợp những kết quả mà bài toán cho phép. Một biến cố là một tập con của không gian đó. Nếu ký hiệu \\(\\relax D\\) là biến cố mục tiêu “sự kiện xảy ra trong chân trời dự báo đã định”, thì \\(\\neg D\\) là phần bù: sự kiện không xảy ra trong chân trời ấy, theo quy tắc xác định trạng thái đã chọn. Ký hiệu \\(\\relax T+\\) chỉ kết quả dương của một bộ phân loại nhị phân cố định; \\(\\relax T-\\) là kết quả âm.
 
-Ta có $D$ và $\neg D$ không giao nhau, và trong một bài toán đã xác định đầy đủ trạng thái, chúng bao phủ không gian đang xét. Tương tự, nếu bộ phân loại luôn trả một trong hai nhãn, $T+$ và $T-$ cũng phân hoạch kết quả đầu ra. Đây là một mô hình hóa đơn giản. Trong dữ liệu thực, có thể có nhãn chưa biết, theo dõi chưa đầy đủ hoặc trường hợp không thể phân loại; khi ấy phải định nghĩa cách xử lý chúng trước khi giả vờ rằng mọi quan sát nằm trong một trong bốn ô.
+Ta có \\(\\relax D\\) và \\(\\neg D\\) không giao nhau, và trong một bài toán đã xác định đầy đủ trạng thái, chúng bao phủ không gian đang xét. Tương tự, nếu bộ phân loại luôn trả một trong hai nhãn, \\(\\relax T+\\) và \\(\\relax T-\\) cũng phân hoạch kết quả đầu ra. Đây là một mô hình hóa đơn giản. Trong dữ liệu thực, có thể có nhãn chưa biết, theo dõi chưa đầy đủ hoặc trường hợp không thể phân loại; khi ấy phải định nghĩa cách xử lý chúng trước khi giả vờ rằng mọi quan sát nằm trong một trong bốn ô.
 
-Xác suất của một biến cố $A$, viết $P(A)$, là tỷ lệ hoặc mức độ khả dĩ mà ta gán cho $A$ trong một mô hình xác suất xác định. Nếu $A$ và $B$ cùng xảy ra, xác suất giao $P(A\cap B)$ mô tả phần không gian mẫu thỏa mãn đồng thời cả hai. Xác suất có điều kiện $P(A\mid B)$ trả lời một câu hỏi khác: trong số các trường hợp mà $B$ đã xảy ra, phần nào cũng có $A$? Khi $P(B)>0$, định nghĩa là
+Xác suất của một biến cố \\(\\relax A\\), viết \\(\\relax P(A)\\), là tỷ lệ hoặc mức độ khả dĩ mà ta gán cho \\(\\relax A\\) trong một mô hình xác suất xác định. Nếu \\(\\relax A\\) và \\(\\relax B\\) cùng xảy ra, xác suất giao \\(P(A\\cap B)\\) mô tả phần không gian mẫu thỏa mãn đồng thời cả hai. Xác suất có điều kiện \\(P(A\\mid B)\\) trả lời một câu hỏi khác: trong số các trường hợp mà \\(\\relax B\\) đã xảy ra, phần nào cũng có \\(\\relax A\\)? Khi \\(\\relax P(B)>0\\), định nghĩa là
 
 $$
-P(A\mid B)=\frac{P(A\cap B)}{P(B)}.
+P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}.
 $$
 
-Mẫu số không phải đồ trang trí. Nó xác định ta đang chia cho nhóm nào. Nếu đặt $A=T+$ và $B=D$, ta hỏi trong số người có biến cố, bao nhiêu người được bộ phân loại đánh dấu dương. Nếu đặt $A=D$ và $B=T+$, ta hỏi trong số kết quả dương, bao nhiêu trường hợp có biến cố. Hai phân số có thể dùng cùng tử số $P(D\cap T+)$, nhưng mẫu số khác nhau: $P(D)$ ở câu thứ nhất và $P(T+)$ ở câu thứ hai.
+Mẫu số không phải đồ trang trí. Nó xác định ta đang chia cho nhóm nào. Nếu đặt \\(\\relax A=T+\\) và \\(\\relax B=D\\), ta hỏi trong số người có biến cố, bao nhiêu người được bộ phân loại đánh dấu dương. Nếu đặt \\(\\relax A=D\\) và \\(\\relax B=T+\\), ta hỏi trong số kết quả dương, bao nhiêu trường hợp có biến cố. Hai phân số có thể dùng cùng tử số \\(P(D\\cap T+)\\), nhưng mẫu số khác nhau: \\(\\relax P(D)\\) ở câu thứ nhất và \\(\\relax P(T+)\\) ở câu thứ hai.
 
 Tôi viết hai biểu thức song song:
 
 $$
-\underbrace{P(T+\mid D)}_{\text{độ nhạy}}
-\qquad\qquad
-\underbrace{P(D\mid T+)}_{\text{giá trị dự báo dương, PPV}}.
+\\underbrace{P(T+\\mid D)}\_{\\text{độ nhạy}}
+\\qquad\\qquad
+\\underbrace{P(D\\mid T+)}\_{\\text{giá trị dự báo dương, PPV}}.
 $$
 
 — Em đang nghĩ theo hướng “đã có biến cố thì mô hình có bắt được không” — Minh nói. — Còn câu Lan hỏi là “đã có cảnh báo rồi thì biến cố có xảy ra không”.
 
 — Đúng — Linh nói, bước tới bảng. — Nếu ta không ghi mẫu số, một báo cáo rất dễ đặt hai con số cạnh nhau rồi khiến người đọc tưởng chúng trả lời cùng việc.
 
-Độ nhạy là $P(T+\mid D)$: tỷ lệ kết quả dương trong những trường hợp có biến cố. Độ đặc hiệu là $P(T-\mid\neg D)$: tỷ lệ kết quả âm trong những trường hợp không có biến cố. PPV là $P(D\mid T+)$: tỷ lệ có biến cố trong các kết quả dương. NPV là $P(\neg D\mid T-)$: tỷ lệ không có biến cố trong các kết quả âm. Các tên gọi này thường xuất hiện cùng nhau, nhưng chúng có hai hướng điều kiện khác nhau.
+Độ nhạy là \\(P(T+\\mid D)\\): tỷ lệ kết quả dương trong những trường hợp có biến cố. Độ đặc hiệu là \\(P(T-\\mid\\neg D)\\): tỷ lệ kết quả âm trong những trường hợp không có biến cố. PPV là \\(P(D\\mid T+)\\): tỷ lệ có biến cố trong các kết quả dương. NPV là \\(P(\\neg D\\mid T-)\\): tỷ lệ không có biến cố trong các kết quả âm. Các tên gọi này thường xuất hiện cùng nhau, nhưng chúng có hai hướng điều kiện khác nhau.
 
 Minh quay máy tính bảng về phía chúng tôi.
 
@@ -67,14 +67,14 @@ Tôi ghi nhận ý đó ở lề. Một phép tính Bayes không tự tạo ra m
 
 Để bàn về cách tính, hãy dùng một tập hợp giả định gồm 10.000 trường hợp trừu tượng, không chồng lấn. Mỗi trường hợp được xếp vào đúng một phía của biến cố trong cùng một chân trời. Ta đặt tỷ lệ biến cố là 1%, độ nhạy là 80%, độ đặc hiệu là 95%. Ba con số đầu vào này chỉ minh họa phép tính. Chúng không phải tỷ lệ hay hiệu năng được đo ở bệnh viện hoặc mô hình nào.
 
-Một phần trăm của 10.000 là 100. Vậy trong phép dựng này có 100 trường hợp $D$, và 9.900 trường hợp $\neg D$. Độ nhạy giả định 80% nghĩa là 80% trong 100 trường hợp biến cố được gắn nhãn $T+$: $100\times0{,}80=80$. Hai mươi trường hợp còn lại là âm tính giả $T-$: $100-80=20$.
+Một phần trăm của 10.000 là 100. Vậy trong phép dựng này có 100 trường hợp \\(\\relax D\\), và 9.900 trường hợp \\(\\neg D\\). Độ nhạy giả định 80% nghĩa là 80% trong 100 trường hợp biến cố được gắn nhãn \\(\\relax T+\\): \\(100\\times0{,}80=80\\). Hai mươi trường hợp còn lại là âm tính giả \\(\\relax T-\\): \\(\\relax 100-80=20\\).
 
-Độ đặc hiệu giả định 95% nghĩa là 95% trong 9.900 trường hợp không biến cố được gắn $T-$: $9.900\times0{,}95=9.405$. Năm phần trăm còn lại bị gắn $T+$, tức 495 dương tính giả: $9.900\times0{,}05=495$. Cộng theo hàng, $80+20=100$, $9.405+495=9.900$; tổng cả bảng là 10.000. Các phép cộng này kiểm tra rằng bốn ô khớp với giả định đã nêu.
+Độ đặc hiệu giả định 95% nghĩa là 95% trong 9.900 trường hợp không biến cố được gắn \\(\\relax T-\\): \\(9.900\\times0{,}95=9.405\\). Năm phần trăm còn lại bị gắn \\(\\relax T+\\), tức 495 dương tính giả: \\(9.900\\times0{,}05=495\\). Cộng theo hàng, \\(\\relax 80+20=100\\), \\(\\relax 9.405+495=9.900\\); tổng cả bảng là 10.000. Các phép cộng này kiểm tra rằng bốn ô khớp với giả định đã nêu.
 
-| Kết quả giả định | Có biến cố $D$ | Không có biến cố $\neg D$ | Tổng |
+| Kết quả giả định | Có biến cố \\(\\relax D\\) | Không có biến cố \\(\\neg D\\) | Tổng |
 |---|---:|---:|---:|
-| Dương $T+$ | 80 (dương tính thật) | 495 (dương tính giả) | 575 |
-| Âm $T-$ | 20 (âm tính giả) | 9.405 (âm tính thật) | 9.425 |
+| Dương \\(\\relax T+\\) | 80 (dương tính thật) | 495 (dương tính giả) | 575 |
+| Âm \\(\\relax T-\\) | 20 (âm tính giả) | 9.405 (âm tính thật) | 9.425 |
 | Tổng | 100 | 9.900 | 10.000 |
 
 **Bảng 7.1.** Bảng đếm giả định để minh họa phép tính xác suất; mọi số đếm và tỷ lệ đều được đặt ra cho ví dụ. Đây không phải dữ liệu PROMETHEUS, đoàn hệ, quan sát độc lập theo mốc giờ hay kết quả mô hình.
@@ -86,22 +86,22 @@ Linh chỉ vào mẫu số của từng chỉ số:
 Cô viết:
 
 $$
-\text{Độ nhạy}=\frac{TP}{TP+FN}=\frac{80}{80+20}=80\%.
+\\text{Độ nhạy}=\\frac{TP}{TP+FN}=\\frac{80}{80+20}=80\\%.
 $$
 
 $$
-\text{Độ đặc hiệu}=\frac{TN}{TN+FP}
-=\frac{9.405}{9.405+495}=95\%.
+\\text{Độ đặc hiệu}=\\frac{TN}{TN+FP}
+=\\frac{9.405}{9.405+495}=95\\%.
 $$
 
 $$
-\text{PPV}=\frac{TP}{TP+FP}
-=\frac{80}{80+495}=\frac{80}{575}\approx13{,}9\%.
+\\text{PPV}=\\frac{TP}{TP+FP}
+=\\frac{80}{80+495}=\\frac{80}{575}\\approx13{,}9\\%.
 $$
 
 $$
-\text{NPV}=\frac{TN}{TN+FN}
-=\frac{9.405}{9.405+20}=\frac{9.405}{9.425}\approx99{,}8\%.
+\\text{NPV}=\\frac{TN}{TN+FN}
+=\\frac{9.405}{9.405+20}=\\frac{9.405}{9.425}\\approx99{,}8\\%.
 $$
 
 Trong ví dụ này, độ nhạy 80% không đồng nghĩa với “80% cảnh báo đúng”. PPV khoảng 13,9% vì câu hỏi về cảnh báo dương chia cho tổng số cảnh báo dương, trong đó có cả 80 dương tính thật lẫn 495 dương tính giả. NPV cao cũng là kết quả của chính các giả định trong bảng, không phải bằng chứng rằng một cảnh báo âm có thể bảo đảm an toàn cho bất cứ người nào.
@@ -117,61 +117,61 @@ Linh không nói rằng 495 cảnh báo sẽ xảy ra trong một hệ thống t
 Ta có thể viết lại PPV bằng định nghĩa xác suất có điều kiện:
 
 $$
-P(D\mid T+)=\frac{P(D\cap T+)}{P(T+)}.
+P(D\\mid T+)=\\frac{P(D\\cap T+)}{P(T+)}.
 $$
 
-Tử số là xác suất vừa có biến cố vừa có kết quả dương. Từ quy tắc nhân xác suất, $P(D\cap T+)=P(T+\mid D)P(D)$. Vì vậy:
+Tử số là xác suất vừa có biến cố vừa có kết quả dương. Từ quy tắc nhân xác suất, \\(P(D\\cap T+)=P(T+\\mid D)P(D)\\). Vì vậy:
 
 $$
-P(D\mid T+)=\frac{P(T+\mid D)P(D)}{P(T+)}.
+P(D\\mid T+)=\\frac{P(T+\\mid D)P(D)}{P(T+)}.
 $$
 
-Nhưng $P(T+)$ vẫn cần được khai triển. Mọi kết quả dương thuộc về một trong hai trường hợp: biến cố có xảy ra hoặc không xảy ra. Do đó, theo quy tắc xác suất toàn phần:
+Nhưng \\(\\relax P(T+)\\) vẫn cần được khai triển. Mọi kết quả dương thuộc về một trong hai trường hợp: biến cố có xảy ra hoặc không xảy ra. Do đó, theo quy tắc xác suất toàn phần:
 
 $$
-P(T+)=P(T+\cap D)+P(T+\cap\neg D).
+P(T+)=P(T+\\cap D)+P(T+\\cap\\neg D).
 $$
 
 Áp dụng quy tắc nhân cho từng phần:
 
 $$
-P(T+)=P(T+\mid D)P(D)+P(T+\mid\neg D)P(\neg D).
+P(T+)=P(T+\\mid D)P(D)+P(T+\\mid\\neg D)P(\\neg D).
 $$
 
-Đặt $\pi=P(D)$ là xác suất nền của biến cố trong quần thể và chân trời đang xét; $\operatorname{Se}=P(T+\mid D)$ là độ nhạy; $\operatorname{Sp}=P(T-\mid\neg D)$ là độ đặc hiệu. Khi bộ phân loại luôn trả dương hoặc âm, $P(T+\mid\neg D)=1-\operatorname{Sp}$. Thay vào biểu thức PPV:
+Đặt \\(\\pi=P(D)\\) là xác suất nền của biến cố trong quần thể và chân trời đang xét; \\(\\operatorname{Se}=P(T+\\mid D)\\) là độ nhạy; \\(\\operatorname{Sp}=P(T-\\mid\\neg D)\\) là độ đặc hiệu. Khi bộ phân loại luôn trả dương hoặc âm, \\(P(T+\\mid\\neg D)=1-\\operatorname{Sp}\\). Thay vào biểu thức PPV:
 
 $$
-\operatorname{PPV}
-=P(D\mid T+)
-=\frac{\operatorname{Se}\,\pi}
-{\operatorname{Se}\,\pi+(1-\operatorname{Sp})(1-\pi)}.
+\\operatorname{PPV}
+=P(D\\mid T+)
+=\\frac{\\operatorname{Se}\\,\\pi}
+{\\operatorname{Se}\\,\\pi+(1-\\operatorname{Sp})(1-\\pi)}.
 $$
 
-Mẫu số gồm hai con đường tạo ra kết quả dương: dương tính thật từ nhóm $D$, và dương tính giả từ nhóm $\neg D$. Đây là quy tắc Bayes trong hình thức phù hợp với bảng hai nhân hai.
+Mẫu số gồm hai con đường tạo ra kết quả dương: dương tính thật từ nhóm \\(\\relax D\\), và dương tính giả từ nhóm \\(\\neg D\\). Đây là quy tắc Bayes trong hình thức phù hợp với bảng hai nhân hai.
 
-Với bảng giả định, phần dương tính thật trên toàn bộ 10.000 là $80/10.000=0{,}008$, còn phần dương tính giả là $495/10.000=0{,}0495$. Tổng xác suất dương là $575/10.000=0{,}0575$. Chia phần giao $0{,}008$ cho tổng $0{,}0575$ cho kết quả $0{,}008/0{,}0575\approx0{,}1391$, tức khoảng 13,9%.
+Với bảng giả định, phần dương tính thật trên toàn bộ 10.000 là \\(\\relax 80/10.000=0{,}008\\), còn phần dương tính giả là \\(\\relax 495/10.000=0{,}0495\\). Tổng xác suất dương là \\(\\relax 575/10.000=0{,}0575\\). Chia phần giao \\(\\relax 0{,}008\\) cho tổng \\(\\relax 0{,}0575\\) cho kết quả \\(0{,}008/0{,}0575\\approx0{,}1391\\), tức khoảng 13,9%.
 
 Ta cũng có thể tính PPV bằng cách thế trực tiếp các tỷ lệ giả định:
 
 $$
-\frac{0{,}80\times0{,}01}
-{0{,}80\times0{,}01+(1-0{,}95)(1-0{,}01)}
-=\frac{0{,}008}{0{,}008+0{,}0495}
-=\frac{0{,}008}{0{,}0575}
-\approx0{,}1391.
+\\frac{0{,}80\\times0{,}01}
+{0{,}80\\times0{,}01+(1-0{,}95)(1-0{,}01)}
+=\\frac{0{,}008}{0{,}008+0{,}0495}
+=\\frac{0{,}008}{0{,}0575}
+\\approx0{,}1391.
 $$
 
-Các mẫu số ở đây rất cụ thể: $0{,}01$ là xác suất biến cố giả định trước khi xét kết quả; $0{,}008$ là khối lượng xác suất vừa có biến cố vừa dương; $0{,}0495$ là khối lượng xác suất không biến cố nhưng vẫn dương. Nếu thay đổi quần thể, cách chọn thời điểm dự báo, chân trời, ngưỡng phân loại hoặc cách xác định biến cố, những đầu vào có thể cần thay đổi.
+Các mẫu số ở đây rất cụ thể: \\(\\relax 0{,}01\\) là xác suất biến cố giả định trước khi xét kết quả; \\(\\relax 0{,}008\\) là khối lượng xác suất vừa có biến cố vừa dương; \\(\\relax 0{,}0495\\) là khối lượng xác suất không biến cố nhưng vẫn dương. Nếu thay đổi quần thể, cách chọn thời điểm dự báo, chân trời, ngưỡng phân loại hoặc cách xác định biến cố, những đầu vào có thể cần thay đổi.
 
 NPV được suy ra theo chiều âm:
 
 $$
-\operatorname{NPV}=P(\neg D\mid T-)
-=\frac{\operatorname{Sp}(1-\pi)}
-{(1-\operatorname{Se})\pi+\operatorname{Sp}(1-\pi)}.
+\\operatorname{NPV}=P(\\neg D\\mid T-)
+=\\frac{\\operatorname{Sp}(1-\\pi)}
+{(1-\\operatorname{Se})\\pi+\\operatorname{Sp}(1-\\pi)}.
 $$
 
-Ở tử số là phần vừa không biến cố vừa âm; mẫu số cộng thêm các trường hợp âm tính giả từ nhóm có biến cố. Với ví dụ, $0{,}95\times0{,}99=0{,}9405$; phần âm tính giả là $0{,}20\times0{,}01=0{,}002$. Do vậy $0{,}9405/(0{,}9405+0{,}002)=0{,}9405/0{,}9425\approx0{,}9979$. Một lần nữa, đó là kết quả của các giả định, không phải một kết luận lâm sàng.
+Ở tử số là phần vừa không biến cố vừa âm; mẫu số cộng thêm các trường hợp âm tính giả từ nhóm có biến cố. Với ví dụ, \\(0{,}95\\times0{,}99=0{,}9405\\); phần âm tính giả là \\(0{,}20\\times0{,}01=0{,}002\\). Do vậy \\(0{,}9405/(0{,}9405+0{,}002)=0{,}9405/0{,}9425\\approx0{,}9979\\). Một lần nữa, đó là kết quả của các giả định, không phải một kết luận lâm sàng.
 
 Tôi viết dưới bảng:
 
@@ -187,11 +187,11 @@ Lan nhìn con số 13,9% rồi hỏi:
 
 — Nếu ta giữ độ nhạy và độ đặc hiệu ở mức đã giả định, nhưng biến cố ít phổ biến hơn nữa, điều gì xảy ra với PPV?
 
-Trong công thức, giảm $\pi$ làm giảm phần $\operatorname{Se}\pi$ ở tử số; đồng thời làm tăng trọng lượng tương đối của nhóm không biến cố trong mẫu số. Nếu giữ nguyên hai tỷ lệ có điều kiện, PPV giảm khi xác suất nền giảm. Theo công thức NPV, trong cùng điều kiện, phần không biến cố chiếm tỷ trọng lớn hơn và NPV tăng. Đây là hệ quả đại số khi cố định độ nhạy và độ đặc hiệu, không phải bằng chứng rằng hai tỷ lệ ấy sẽ giữ nguyên khi chuyển mô hình sang một cơ sở, quần thể hay quy trình khác.
+Trong công thức, giảm \\(\\pi\\) làm giảm phần \\(\\operatorname{Se}\\pi\\) ở tử số; đồng thời làm tăng trọng lượng tương đối của nhóm không biến cố trong mẫu số. Nếu giữ nguyên hai tỷ lệ có điều kiện, PPV giảm khi xác suất nền giảm. Theo công thức NPV, trong cùng điều kiện, phần không biến cố chiếm tỷ trọng lớn hơn và NPV tăng. Đây là hệ quả đại số khi cố định độ nhạy và độ đặc hiệu, không phải bằng chứng rằng hai tỷ lệ ấy sẽ giữ nguyên khi chuyển mô hình sang một cơ sở, quần thể hay quy trình khác.
 
 — Vậy ta không thể lấy một tỷ lệ chung của bệnh viện rồi thế vào đây? — Minh hỏi.
 
-— Không thể tùy tiện — tôi nói. — $\pi$ phải thuộc đúng đơn vị và chân trời mà ta đang dự báo. Nếu ta đếm người, mẫu số là người. Nếu ta đếm lần khám, mẫu số là lần khám. Nếu thiết kế dùng các mốc dự báo mỗi giờ, một người có thể đóng góp nhiều mốc; khi ấy ta phải định nghĩa chính xác mốc nào đủ điều kiện, sự kiện nào được gán cho mốc đó, và theo dõi đến đâu.
+— Không thể tùy tiện — tôi nói. — \\(\\pi\\) phải thuộc đúng đơn vị và chân trời mà ta đang dự báo. Nếu ta đếm người, mẫu số là người. Nếu ta đếm lần khám, mẫu số là lần khám. Nếu thiết kế dùng các mốc dự báo mỗi giờ, một người có thể đóng góp nhiều mốc; khi ấy ta phải định nghĩa chính xác mốc nào đủ điều kiện, sự kiện nào được gán cho mốc đó, và theo dõi đến đâu.
 
 Một tỷ lệ biến cố tính theo năm cho bệnh nhân nhập viện không tự động bằng xác suất biến cố trong một cửa sổ sáu giờ ở các landmark đủ điều kiện. Hai phép tính có thể khác đơn vị, thời gian theo dõi và quy tắc loại trừ. Với PC001, các yếu tố này chưa được đưa vào một đoàn hệ có dữ liệu; vì vậy không có tỷ lệ nền để điền vào công thức.
 
@@ -209,55 +209,55 @@ Linh viết lên cạnh bảng hai chữ “odds” và “xác suất”.
 
 — Ta có thể diễn đạt cập nhật bằng odds để nhìn phần bằng chứng đóng góp riêng không? — cô hỏi.
 
-Được. Nếu xác suất trước khi thấy kết quả là $\pi=P(D)$, odds trước bằng xác suất biến cố chia cho xác suất không biến cố:
+Được. Nếu xác suất trước khi thấy kết quả là \\(\\pi=P(D)\\), odds trước bằng xác suất biến cố chia cho xác suất không biến cố:
 
 $$
-\text{prior odds}=\frac{\pi}{1-\pi}.
+\\text{prior odds}=\\frac{\\pi}{1-\\pi}.
 $$
 
 Likelihood ratio dương so sánh xác suất nhận kết quả dương khi có biến cố với xác suất nhận kết quả dương khi không có biến cố:
 
 $$
-LR^+=\frac{P(T+\mid D)}{P(T+\mid\neg D)}
-=\frac{\operatorname{Se}}{1-\operatorname{Sp}}.
+LR^+=\\frac{P(T+\\mid D)}{P(T+\\mid\\neg D)}
+=\\frac{\\operatorname{Se}}{1-\\operatorname{Sp}}.
 $$
 
 Quy tắc odds cho cùng kết quả như Bayes:
 
 $$
-\text{posterior odds}
-=\text{prior odds}\times LR^+.
+\\text{posterior odds}
+=\\text{prior odds}\\times LR^+.
 $$
 
 “Posterior” chỉ có nghĩa là sau khi cập nhật bằng kết quả đã thấy; nó không hàm ý xác suất chắc chắn, chẩn đoán, hay quyết định điều trị.
 
-Trong ví dụ giả định, odds trước là $0{,}01/0{,}99=1/99$. $LR^+=0{,}80/(1-0{,}95)=0{,}80/0{,}05=16$. Sau kết quả dương, odds là $(1/99)\times16=16/99$. Đổi odds thành xác suất bằng $o/(1+o)$, với $o$ là odds sau cập nhật:
+Trong ví dụ giả định, odds trước là \\(\\relax 0{,}01/0{,}99=1/99\\). \\(\\relax LR^+=0{,}80/(1-0{,}95)=0{,}80/0{,}05=16\\). Sau kết quả dương, odds là \\((1/99)\\times16=16/99\\). Đổi odds thành xác suất bằng \\(\\relax o/(1+o)\\), với \\(\\relax o\\) là odds sau cập nhật:
 
 $$
-\frac{16/99}{1+16/99}
-=\frac{16/99}{115/99}
-=\frac{16}{115}
-\approx0{,}1391.
+\\frac{16/99}{1+16/99}
+=\\frac{16/99}{115/99}
+=\\frac{16}{115}
+\\approx0{,}1391.
 $$
 
-Kết quả trùng với PPV lấy từ bảng: $80/575=16/115\approx13,9\%$. Hai cách biểu diễn không phải hai bằng chứng độc lập; chúng là hai đường viết cùng phép tính.
+Kết quả trùng với PPV lấy từ bảng: \\(80/575=16/115\\approx13,9\\%\\). Hai cách biểu diễn không phải hai bằng chứng độc lập; chúng là hai đường viết cùng phép tính.
 
 Nếu kết quả là âm, likelihood ratio âm là:
 
 $$
-LR^-=\frac{P(T-\mid D)}{P(T-\mid\neg D)}
-=\frac{1-\operatorname{Se}}{\operatorname{Sp}}.
+LR^-=\\frac{P(T-\\mid D)}{P(T-\\mid\\neg D)}
+=\\frac{1-\\operatorname{Se}}{\\operatorname{Sp}}.
 $$
 
-Với những giả định đang dùng, $LR^-=0{,}20/0{,}95\approx0{,}2105$. Ta có thể nhân odds trước với $LR^-$ rồi đổi về xác suất nếu muốn tìm xác suất biến cố sau kết quả âm. Cách tính ấy tương ứng với $1-\operatorname{NPV}$ trong cùng bài toán hai trạng thái, không biến một kết quả âm thành bảo đảm rằng biến cố không thể xảy ra.
+Với những giả định đang dùng, \\(LR^-=0{,}20/0{,}95\\approx0{,}2105\\). Ta có thể nhân odds trước với \\(\\relax LR^-\\) rồi đổi về xác suất nếu muốn tìm xác suất biến cố sau kết quả âm. Cách tính ấy tương ứng với \\(1-\\operatorname{NPV}\\) trong cùng bài toán hai trạng thái, không biến một kết quả âm thành bảo đảm rằng biến cố không thể xảy ra.
 
 Minh xem lại phép biến đổi.
 
 — Vậy likelihood ratio đo mức thay đổi của odds do kết quả, còn PPV vẫn phụ thuộc vào odds trước.
 
-— Chính xác — tôi nói. — Một $LR^+$ lớn không thể tự nó cho biết xác suất sau xét nghiệm nếu ta chưa biết xác suất trước và chưa chắc các tỷ lệ có điều kiện phù hợp với quần thể đó.
+— Chính xác — tôi nói. — Một \\(\\relax LR^+\\) lớn không thể tự nó cho biết xác suất sau xét nghiệm nếu ta chưa biết xác suất trước và chưa chắc các tỷ lệ có điều kiện phù hợp với quần thể đó.
 
-Không có $LR^+$ nào được biết cho PC001. Số 16 chỉ thuộc ví dụ giả định vừa dựng. Ta không có cơ sở để gọi đó là sức mạnh bằng chứng của PROMETHEUS, hay gán ý nghĩa cho một tín hiệu ngoài bảng.
+Không có \\(\\relax LR^+\\) nào được biết cho PC001. Số 16 chỉ thuộc ví dụ giả định vừa dựng. Ta không có cơ sở để gọi đó là sức mạnh bằng chứng của PROMETHEUS, hay gán ý nghĩa cho một tín hiệu ngoài bảng.
 
 ## Tín hiệu dương không phải là quyết định
 
@@ -289,7 +289,7 @@ Lan nhìn bảng hai nhân hai.
 
 — Hôm nay ta đã tách “có liên quan đến cảnh báo” khỏi “xác suất biến cố sau cảnh báo”. Lần tới, tôi muốn tách “cùng xuất hiện” khỏi “gây ra”.
 
-Tôi đặt bút xuống cạnh chữ $D$. Một xác suất có điều kiện mô tả mối liên hệ theo câu hỏi ta đã đặt; nó không tự xác định cơ chế tạo ra mối liên hệ ấy. Nếu một biến được ghi nhận thường đi cùng kết quả, ta vẫn phải hỏi liệu quan hệ đó có bị một nguyên nhân chung, cách chọn mẫu, hoặc quá trình quan sát làm lệch hay không. Chưa có đặc trưng nào được chọn cho PC001, nên đây mới là hướng điều tra, không phải kết luận.
+Tôi đặt bút xuống cạnh chữ \\(\\relax D\\). Một xác suất có điều kiện mô tả mối liên hệ theo câu hỏi ta đã đặt; nó không tự xác định cơ chế tạo ra mối liên hệ ấy. Nếu một biến được ghi nhận thường đi cùng kết quả, ta vẫn phải hỏi liệu quan hệ đó có bị một nguyên nhân chung, cách chọn mẫu, hoặc quá trình quan sát làm lệch hay không. Chưa có đặc trưng nào được chọn cho PC001, nên đây mới là hướng điều tra, không phải kết luận.
 
 Linh bắt đầu vẽ một nút thứ ba ở phía trên, giữa hai ô. Cuộc họp chuyển sang câu hỏi khác: nếu đặc trưng và biến cố cùng xuất hiện, điều gì còn có thể đứng phía sau cả hai?
 
