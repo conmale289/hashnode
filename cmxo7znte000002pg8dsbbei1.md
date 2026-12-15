@@ -52,9 +52,9 @@ Ta có thể đặt các trạng thái cạnh nhau mà không gộp chúng:
 
 ## Ba giả định thống kê không phải ba nhãn nhìn thấy trong heatmap
 
-Sau khi chia trạng thái, ta mới có thể hỏi cách thống kê mô hình hóa missingness. Gọi \\(\\relax Y\\) là dữ liệu đầy đủ mà ta muốn phân tích, \\(Y\_{\\mathrm{obs}}\\) là phần đã quan sát, và \\(\\relax R\\) là chỉ báo phần nào bị thiếu. Trong cách nói phổ biến ngày nay:
+Sau khi chia trạng thái, ta mới có thể hỏi cách thống kê mô hình hóa missingness. Gọi \\(\\kern0pt Y\\) là dữ liệu đầy đủ mà ta muốn phân tích, \\(Y\_{\\mathrm{obs}}\\) là phần đã quan sát, và \\(\\kern0pt R\\) là chỉ báo phần nào bị thiếu. Trong cách nói phổ biến ngày nay:
 
-- **MCAR** (missing completely at random): mẫu trạng thái thiếu độc lập với dữ liệu đầy đủ \\(\\relax Y\\).
+- **MCAR** (missing completely at random): mẫu trạng thái thiếu độc lập với dữ liệu đầy đủ \\(\\kern0pt Y\\).
 - **MAR** (missing at random): sau khi điều kiện hóa trên dữ liệu đã quan sát và các biến được đưa vào mô hình, trạng thái thiếu không còn phụ thuộc vào phần giá trị chưa quan sát.
 - **MNAR** (missing not at random): trạng thái thiếu vẫn có thể phụ thuộc vào giá trị chưa quan sát, ngay cả sau khi điều kiện hóa trên phần đã quan sát.
 
@@ -80,20 +80,20 @@ Một chỉ báo rằng có phép đo không nhất thiết là tín hiệu sinh
 
 — Có thể xem đó là một ứng viên để đánh giá, nếu định nghĩa và mục đích cho phép — tôi đáp. — Nhưng phải biết count tính trên cửa sổ nào, record nào được tính, availability ra sao, và nó ổn định đến đâu. Không được gán cho nó nghĩa sinh lý chỉ vì nó tương quan với nhãn.
 
-Thời gian từ lần đo gần nhất cũng là một ứng viên biểu diễn observation process. Nếu \\(\\relax x\_{ik}(s)\\) là giá trị feature \\(\\relax k\\) của đối tượng \\(\\relax i\\) ở thời điểm \\(\\relax s\\), một định nghĩa có thể là
+Thời gian từ lần đo gần nhất cũng là một ứng viên biểu diễn observation process. Nếu \\(\\kern0pt x\_{ik}(s)\\) là giá trị feature \\(\\kern0pt k\\) của đối tượng \\(\\kern0pt i\\) ở thời điểm \\(\\kern0pt s\\), một định nghĩa có thể là
 
 $$
 \\Delta\_{ik}(t) =
 t-\\max\\{s\\mid s\\le t,\\;x\_{ik}(s)\\text{ đã khả dụng tại }t\\}.
 $$
 
-\\(\\Delta\\) có đơn vị thời gian phải ghi rõ — phút, giờ hoặc ngày — và cutoff \\(\\relax t\\) phải nhất quán với prediction task. Tập trong phép lấy cực đại chỉ gồm những giá trị đã sẵn sàng cho model tại hoặc trước cutoff; một quan sát xuất hiện trong bản xuất về sau không được kéo ngược vào. Phải đặt thêm lookback hoặc freshness rule nếu ý nghĩa feature cần giới hạn tuổi dữ liệu. Nếu không có một thời điểm hợp lệ trong tập, kết quả là undefined hoặc một trạng thái thiếu được giữ riêng, không âm thầm gán bằng 0. Một \\(\\Delta\\) nhỏ chỉ nói lần quan sát gần hơn theo định nghĩa đó; nó không khẳng định một chỉ số sinh lý đang tốt hay xấu.
+\\(\\Delta\\) có đơn vị thời gian phải ghi rõ — phút, giờ hoặc ngày — và cutoff \\(\\kern0pt t\\) phải nhất quán với prediction task. Tập trong phép lấy cực đại chỉ gồm những giá trị đã sẵn sàng cho model tại hoặc trước cutoff; một quan sát xuất hiện trong bản xuất về sau không được kéo ngược vào. Phải đặt thêm lookback hoặc freshness rule nếu ý nghĩa feature cần giới hạn tuổi dữ liệu. Nếu không có một thời điểm hợp lệ trong tập, kết quả là undefined hoặc một trạng thái thiếu được giữ riêng, không âm thầm gán bằng 0. Một \\(\\Delta\\) nhỏ chỉ nói lần quan sát gần hơn theo định nghĩa đó; nó không khẳng định một chỉ số sinh lý đang tốt hay xấu.
 
-Một heatmap gọn có thể biểu diễn ba trạng thái: có giá trị, vắng giá trị tại cơ hội đã biết, và chưa rõ. Nhưng nếu nó chỉ giữ `1`, `0`, `?`, ta có thể làm mất lý do khác nhau đằng sau cùng một ký hiệu. Với ma trận của Minh, tôi yêu cầu giữ cả cột status. `not_ordered` và `unknown` đều không tạo ra \\(\\relax R=0\\), nhưng chúng không thể bị gộp vào cùng một trạng thái cơ hội. `ordered_not_completed` và `recorded_but_late` có thể cùng trở thành \\(\\relax R=0\\) tại cutoff minh họa vì đã biết có cơ hội nhưng chưa có giá trị khả dụng; cột status vẫn phân biệt chúng. Một record bị lọc cần một trạng thái riêng nếu pipeline biết việc đó đã xảy ra.
+Một heatmap gọn có thể biểu diễn ba trạng thái: có giá trị, vắng giá trị tại cơ hội đã biết, và chưa rõ. Nhưng nếu nó chỉ giữ `1`, `0`, `?`, ta có thể làm mất lý do khác nhau đằng sau cùng một ký hiệu. Với ma trận của Minh, tôi yêu cầu giữ cả cột status. `not_ordered` và `unknown` đều không tạo ra \\(\\kern0pt R=0\\), nhưng chúng không thể bị gộp vào cùng một trạng thái cơ hội. `ordered_not_completed` và `recorded_but_late` có thể cùng trở thành \\(\\kern0pt R=0\\) tại cutoff minh họa vì đã biết có cơ hội nhưng chưa có giá trị khả dụng; cột status vẫn phân biệt chúng. Một record bị lọc cần một trạng thái riêng nếu pipeline biết việc đó đã xảy ra.
 
-## Tạo \\(\\relax R(t)\\) mà không tự suy diễn điều chưa biết
+## Tạo \\(\\kern0pt R(t)\\) mà không tự suy diễn điều chưa biết
 
-Đặt \\(\\relax R\_{ijk}(t)\\) cho đối tượng \\(\\relax i\\), bin thời gian \\(\\relax j\\), feature \\(\\relax k\\), xét tại cutoff \\(\\relax t\\). Trong cách biểu diễn synthetic của phần này:
+Đặt \\(\\kern0pt R\_{ijk}(t)\\) cho đối tượng \\(\\kern0pt i\\), bin thời gian \\(\\kern0pt j\\), feature \\(\\kern0pt k\\), xét tại cutoff \\(\\kern0pt t\\). Trong cách biểu diễn synthetic của phần này:
 
 $$
 R\_{ijk}(t)=
@@ -104,9 +104,9 @@ R\_{ijk}(t)=
 \\end{cases}
 $$
 
-`null` là giá trị của chỉ báo rút gọn khi status là `not_ordered` hoặc `unknown`; đó là hai trạng thái khác nhau và cột status phải giữ chúng riêng. Heatmap trực quan hóa `not_ordered` bằng `∅` và `unknown` bằng `?`, để người đọc không nhầm không có cơ hội đã biết với lý do chưa rõ. `recorded_but_late` được giữ là status riêng, dù nó cho \\(\\relax R=0\\) ở cutoff trước khi giá trị tới. Nếu một giá trị bị lọc, việc gán chỉ báo phụ thuộc vào câu hỏi: liệu feature có khả dụng cho model sau bộ lọc hay không, và ta biết gì về cơ hội đo. Vì thế, status và availability không nên bị suy ra từ nhau bằng một phép recode chung.
+`null` là giá trị của chỉ báo rút gọn khi status là `not_ordered` hoặc `unknown`; đó là hai trạng thái khác nhau và cột status phải giữ chúng riêng. Heatmap trực quan hóa `not_ordered` bằng `∅` và `unknown` bằng `?`, để người đọc không nhầm không có cơ hội đã biết với lý do chưa rõ. `recorded_but_late` được giữ là status riêng, dù nó cho \\(\\kern0pt R=0\\) ở cutoff trước khi giá trị tới. Nếu một giá trị bị lọc, việc gán chỉ báo phụ thuộc vào câu hỏi: liệu feature có khả dụng cho model sau bộ lọc hay không, và ta biết gì về cơ hội đo. Vì thế, status và availability không nên bị suy ra từ nhau bằng một phép recode chung.
 
-Trong ví dụ, mỗi đối tượng có bốn bin và một signal tổng hợp. Bảng dưới đây biểu diễn chỉ báo availability \\(\\relax R\\) và đồng thời giữ hai ký hiệu cho trạng thái gốc. Cả `∅` và `?` đều tương ứng với `null` trong \\(\\relax R\\) rút gọn, nhưng lần lượt biểu thị `not_ordered` và `unknown`.
+Trong ví dụ, mỗi đối tượng có bốn bin và một signal tổng hợp. Bảng dưới đây biểu diễn chỉ báo availability \\(\\kern0pt R\\) và đồng thời giữ hai ký hiệu cho trạng thái gốc. Cả `∅` và `?` đều tương ứng với `null` trong \\(\\kern0pt R\\) rút gọn, nhưng lần lượt biểu thị `not_ordered` và `unknown`.
 
 | Subject | bin-1 | bin-2 | bin-3 | bin-4 |
 |---|---:|---:|---:|---:|
@@ -128,13 +128,13 @@ Các phương pháp xử lý missingness thường được nói như thể ta c
 
 **Forward fill** chép lần quan sát trước đó sang khoảng trống sau. Với dự báo tại cutoff, chỉ có thể dùng giá trị đã khả dụng trước đó, và phải định nghĩa giới hạn độ cũ: có thể là tối đa một số bin hoặc thời lượng cụ thể. Không có giới hạn, giá trị cũ có thể bị giữ quá lâu dù quá trình đo đã thay đổi. Chép lại không tạo ra lần đo mới; nó giữ một giá trị với quy tắc khác. Các ô `unknown` hay `not_ordered` không nên được lấp chỉ vì có ô bên cạnh mang số.
 
-**Interpolation** ước tính giá trị giữa hai đầu mút. Nội suy tuyến tính giữa \\(\\relax x\_a\\) tại \\(\\relax t\_a\\) và \\(\\relax x\_b\\) tại \\(\\relax t\_b\\), với \\(\\relax t\_a<t<t\_b\\), dùng:
+**Interpolation** ước tính giá trị giữa hai đầu mút. Nội suy tuyến tính giữa \\(\\kern0pt x\_a\\) tại \\(\\kern0pt t\_a\\) và \\(\\kern0pt x\_b\\) tại \\(\\kern0pt t\_b\\), với \\(\\kern0pt t\_a<t<t\_b\\), dùng:
 
 $$
 \\widehat{x}(t)=x\_a+\\frac{x\_b-x\_a}{t\_b-t\_a}(t-t\_a).
 $$
 
-Nếu \\(\\relax t\_b\\) nằm sau prediction cutoff, đầu mút tương lai chưa sẵn sàng tại thời điểm dự báo. Nội suy hai phía khi đó không phải feature online hợp lệ ở cutoff cũ, dù nó có thể được tính trong một xử lý hồi cứu. Một nội suy nhân quả chỉ dùng điểm trước cutoff là một quy tắc khác và cần định nghĩa riêng; không được gọi hai cách là tương đương.
+Nếu \\(\\kern0pt t\_b\\) nằm sau prediction cutoff, đầu mút tương lai chưa sẵn sàng tại thời điểm dự báo. Nội suy hai phía khi đó không phải feature online hợp lệ ở cutoff cũ, dù nó có thể được tính trong một xử lý hồi cứu. Một nội suy nhân quả chỉ dùng điểm trước cutoff là một quy tắc khác và cần định nghĩa riêng; không được gọi hai cách là tương đương.
 
 **Missingness indicator** giữ một bit hoặc trạng thái mô tả sự hiện diện/khả dụng. **Elapsed-time feature** biểu diễn thời gian kể từ lần quan sát cuối cùng. Cả hai có thể mang thông tin về observation process, nhưng ý nghĩa, cutoff, lookback và cách tính phải ghi rõ. Nếu cách đo đổi theo chính sách, thay đổi trang thiết bị, quy trình hoặc bối cảnh, quan hệ dự báo học được từ indicator cũng có thể đổi. Phân tích và xác thực cần đặt trong đúng intended use; một cột thiếu không tự biến thành lý do lâm sàng.
 
