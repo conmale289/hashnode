@@ -124,7 +124,7 @@ Tất cả ID và giá trị trong bảng này đều được tạo cho ví d�
 
 
 
-Ta có thể viết hồ sơ lịch sử của patient \\(\\relax p\\) như một tập record có liên kết:
+Ta có thể viết hồ sơ lịch sử của patient \\(\\kern0pt p\\) như một tập record có liên kết:
 
 $$
 R\_p = \\{r\_1, r\_2, \\ldots, r\_n\\}.
@@ -136,7 +136,7 @@ $$
 z\_p = A(R\_p),
 $$
 
-trong đó \\(\\relax A\\) có thể lấy giá trị mới nhất, trung bình, lớn nhất, số lượng record, hoặc một quy tắc khác. Nếu \\(\\relax A\\) không giữ đầy đủ các record, thì nhiều lịch sử khác nhau có thể ánh xạ thành cùng \\(\\relax z\_p\\). Khi đó ta không thể đảo ngược hàng tổng hợp để biết thứ tự hay episode nào đã tạo nên giá trị. Đây không phải lời kết tội mọi bảng tóm tắt: phép gộp có thể phù hợp nếu câu hỏi, khoảng thời gian, quy tắc, đơn vị và ý nghĩa được xác định rõ.
+trong đó \\(\\kern0pt A\\) có thể lấy giá trị mới nhất, trung bình, lớn nhất, số lượng record, hoặc một quy tắc khác. Nếu \\(\\kern0pt A\\) không giữ đầy đủ các record, thì nhiều lịch sử khác nhau có thể ánh xạ thành cùng \\(\\kern0pt z\_p\\). Khi đó ta không thể đảo ngược hàng tổng hợp để biết thứ tự hay episode nào đã tạo nên giá trị. Đây không phải lời kết tội mọi bảng tóm tắt: phép gộp có thể phù hợp nếu câu hỏi, khoảng thời gian, quy tắc, đơn vị và ý nghĩa được xác định rõ.
 
 Một hàng duy nhất cũng có thể trộn các mốc: `last_encounter_id` từ lần gần nhất, `mean_observation` từ nhiều episode, `has_medication` từ toàn bộ lịch sử, và `lab_count` cộng từ mọi lần xét nghiệm. Khi đó các ô trong cùng một hàng không nhất thiết mô tả cùng giai đoạn. Một bộ dữ liệu mô hình hóa vẫn có thể chọn cách tổng hợp như vậy, nhưng cần ghi rõ vì sao và tránh gọi nó là bản sao trung tính của người bệnh.
 
