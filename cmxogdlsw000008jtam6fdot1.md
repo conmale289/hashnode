@@ -21,8 +21,7 @@ Khoảng trống nằm ngay trên sơ đồ mà Minh mang tới. Có một mũi 
 
 “Câu hỏi của hôm nay,” tôi nói, “không phải ASCLEPIUS thông minh đến đâu. Là khi nó không được phép tự quyết định, nó bàn giao sự không chắc chắn cho đúng người như thế nào.”
 
-
-![Các trạng thái INTAKE, ASR, NORMALIZE, EXTRACT, CONTEXT, GENERATE, VALIDATE nối tiếp nhau. Nhánh rẽ: thiếu đồng ý dẫn tới ABSTAINED; hết thời gian công cụ dẫn tới CONTEXT_RETRY rồi HELD nếu lặp lại; cố ghi hồ sơ dẫn tới HELD; VALIDATE chọn READY_FOR_CLINICIAN_REVIEW, REVIEW_REQUIRED, HELD hoặc ABSTAINED; REVIEW_REQUIRED kết thúc ở REVIEWED_DRAFT hoặc REJECTED_BY_REVIEWER. Quá ngân sách 12 bước từ một trong sáu giai đoạn ASR đến VALIDATE dẫn tới HELD. Không có công cụ ghi.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/05d93f5e-072a-4b42-ab21-08ac1e2a408c.png)
+![Các trạng thái INTAKE, ASR, NORMALIZE, EXTRACT, CONTEXT, GENERATE, VALIDATE nối tiếp nhau. Nhánh rẽ: thiếu đồng ý dẫn tới ABSTAINED; hết thời gian công cụ dẫn tới CONTEXT_RETRY rồi HELD nếu lặp lại; cố ghi hồ sơ dẫn tới HELD; VALIDATE chọn READY_FOR_CLINICIAN_REVIEW, REVIEW_REQUIRED, HELD hoặc ABSTAINED; REVIEW_REQUIRED kết thúc ở REVIEWED_DRAFT hoặc REJECTED_BY_REVIEWER. Quá ngân sách 12 bước từ một trong sáu giai đoạn ASR đến VALIDATE dẫn tới HELD. Không có công cụ ghi.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/05d93f5e-072a-4b42-ab21-08ac1e2a408c.png align="center")
 
 *Hình 40. Máy trạng thái của tác tử tóm tắt trong cài đặt tham chiếu: các trạng thái kết thúc, nhánh thử lại, điều kiện dừng khi hết ngân sách hoặc cố ghi hồ sơ, và đường đến người xem lại. Chỉ là nguyên mẫu trên dữ liệu tổng hợp.*
 
@@ -154,20 +153,16 @@ Tôi đóng laptop.
 ## Ví dụ bàn giao: checklist đóng gói một hệ thống biết dừng
 
 | Hạng mục bàn giao | Trạng thái tối thiểu trước khi chuyển giao | Nếu thiếu |
-|---|---|---|
+| --- | --- | --- |
 | Phạm vi dùng và điều kiện dừng | Văn bản ngắn, có chủ sở hữu | Thu hẹp phạm vi hoặc giữ hold |
 | Danh sách bằng chứng theo claim | Mỗi claim truy được về nguồn/artifact | Đánh dấu chưa xác định, không suy diễn |
 | Quy trình sự cố và rollback | Bước kích hoạt, người trực, bản tương thích đã biết | Không coi là sẵn sàng vận hành |
 | Câu hỏi mở và giới hạn | Liệt kê rõ điều chưa chứng minh | Chuyển thành backlog có chủ sở hữu |
 
-## Phòng thí nghiệm nhỏ: máy trạng thái có điều kiện dừng
-
-Bảng chuyển trạng thái của cài đặt tham chiếu có 23 cạnh và được kiểm tra bằng chính mã chạy chứ không vẽ tay. Sáu giai đoạn chính (từ ASR đến VALIDATE) đều có một cạnh đi ra HELD khi hết ngân sách (trạng thái thử lại CONTEXT_RETRY không có cạnh ngân sách riêng, nó bị giới hạn bởi đúng một lần thử lại); thiếu đồng ý dẫn tới ABSTAINED; hết giờ công cụ đi qua một lần thử lại rồi dừng ở HELD nếu còn lặp lại; kết quả của bước kiểm chứng là sẵn sàng cho bác sĩ xem lại, cần xem lại, giữ lại hoặc bỏ cuộc. Người xem lại (mô phỏng) chấp nhận hoặc từ chối bản nháp, và không có cạnh nào dẫn tới việc ghi vào hồ sơ. Điều này cho một hệ thống “biết dừng” một nghĩa cụ thể: mọi đường đi đều kết thúc ở một trạng thái được đặt tên, và không có đường nào vòng qua người xem lại. Nó không chứng minh hệ thống an toàn trong bệnh viện.
-
 ## Ký hiệu và thuật ngữ
 
 | Thuật ngữ/ký hiệu | Ý nghĩa dùng trong sách |
-|---|---|
+| --- | --- |
 | EHR / EMR | Hồ sơ sức khoẻ điện tử trong bệnh viện; EMR thiên về hồ sơ nội bộ, EHR nhấn mạnh chia sẻ liên thông |
 | FHIR R4 | Chuẩn HL7 về tài nguyên và trao đổi dữ liệu y tế (Patient, Encounter, Observation, ...) |
 | Index time (`t0`) | Mốc thời gian dự báo; chỉ thông tin đã có tại mốc này mới được dùng làm feature |
@@ -187,22 +182,16 @@ Bảng chuyển trạng thái của cài đặt tham chiếu có 23 cạnh và �
 | CDSS | Hệ thống hỗ trợ quyết định lâm sàng |
 | Provenance | Dấu vết nguồn gốc, phiên bản và chuỗi biến đổi của dữ liệu/kết quả |
 
-## Hướng dẫn chạy lab cục bộ
-
-Phần lớn thí nghiệm trong sách là script Python chỉ dùng thư viện chuẩn, chạy trên dữ liệu tổng hợp tự đặt trong script; chúng không đọc dữ liệu bệnh nhân và không gọi dịch vụ bên ngoài. Để tự chạy lại một lab, mở thư mục gốc của kho và chạy script tương ứng trong thư mục `experiments/` của chương đó, ví dụ chương về hiệu chỉnh xác suất dùng script trong thư mục thí nghiệm của phần 9. Đầu ra chuẩn (stdout) của script phải khớp (cùng SHA-256) với artifact đã lưu cạnh script khi dùng đúng phiên bản Python ghi trong mô tả thí nghiệm; một số artifact ghi rõ phiên bản Python 3.11, nên hãy dùng đúng phiên bản đó khi đối chiếu byte-for-byte, nếu không chỉ kỳ vọng sai khác ở metadata như số phiên bản runtime hoặc cách in số thập phân.
-
-Việc chạy lại một fixture chỉ chứng minh hành vi của code trên dữ liệu tổng hợp đó. Nó không phải hiệu năng mô hình, không phải đánh giá lâm sàng và không mở bất kỳ quyền ghi hồ sơ hay triển khai nào. Các phép kiểm được ghi là “đề xuất, chưa chạy” trong chương là thiết kế để thảo luận và kiểm chứng sau này, không có đầu ra để đối chiếu.
-
 ## Tài liệu tham khảo
 
-- **[390]** https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles Lifecycle principles for intended use, representative data, independent testing, human-AI performance and monitoring; not ASCLEPIUS clearance or evidence. (nguồn).
-- **[391]** https://doi.org/10.6028/NIST.AI.100-1 NIST AI RMF 1.0 GOVERN/MAP/MEASURE/MANAGE framework; not clinical evaluation or legal determination. (nguồn).
-- **[392]** https://www.who.int/publications/i/item/9789240029200 WHO AI-in-health ethics and governance guidance; not validation or approval evidence. (nguồn).
-- **[393]** https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial FDA planned AI software change and impact-assessment guidance; does not imply ASCLEPIUS authorization. (nguồn). *Ghi chú kiểm tra liên kết (2026-12-15): Liên kết cũ trả về 404; trang hướng dẫn hiện ghi bản cuối tháng 8/2025.*
-- **[394]** https://csrc.nist.gov/pubs/sp/800/61/r2/final NIST incident lifecycle guidance; clinical escalation, privacy and evidence-preservation adaptation remains necessary. (nguồn).
-- **[395]** https://doi.org/10.1145/3287560.3287596 Model Cards proposal for intended use, out-of-scope use, subgroup performance and caveats; not clinical validation. (nguồn).
-- **[396]** https://doi.org/10.1145/3458723 Datasheets for Datasets proposal for dataset motivation, composition, collection, preprocessing and maintenance; not proof of representativeness. (nguồn).
-- **[397]** Proposed lifecycle and handover design inferred from E473-E479 and prior constraints; no live deployment or clinical authorization result. (suy luận).
-- **[398]** Proposed staged roadmap from preflight through controlled change and post-change learning; no executed study is reported. (suy luận).
-- **[399]** Proposed human-oversight contract with context, source verification, uncertainty, hold, escalation and authority; not observed human-factors evidence. (suy luận).
-- **[400]** Observed local standard-library handover checker on two invented records; narrow record eligible for further review and broad record rejected with missing owners/scope/control findings. Gate explicitly emitted NO_APPROVAL_OR_DEPLOYMENT; supports fixture behavior only. (quan sát cục bộ từ thí nghiệm).
+- **\[390\]** <https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles> Lifecycle principles for intended use, representative data, independent testing, human-AI performance and monitoring; not ASCLEPIUS clearance or evidence. (nguồn).
+- **\[391\]** <https://doi.org/10.6028/NIST.AI.100-1> NIST AI RMF 1.0 GOVERN/MAP/MEASURE/MANAGE framework; not clinical evaluation or legal determination. (nguồn).
+- **\[392\]** <https://www.who.int/publications/i/item/9789240029200> WHO AI-in-health ethics and governance guidance; not validation or approval evidence. (nguồn).
+- **\[393\]** <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial> FDA planned AI software change and impact-assessment guidance; does not imply ASCLEPIUS authorization. (nguồn). *Ghi chú kiểm tra liên kết (2026-12-15): Liên kết cũ trả về 404; trang hướng dẫn hiện ghi bản cuối tháng 8/2025.*
+- **\[394\]** <https://csrc.nist.gov/pubs/sp/800/61/r2/final> NIST incident lifecycle guidance; clinical escalation, privacy and evidence-preservation adaptation remains necessary. (nguồn).
+- **\[395\]** <https://doi.org/10.1145/3287560.3287596> Model Cards proposal for intended use, out-of-scope use, subgroup performance and caveats; not clinical validation. (nguồn).
+- **\[396\]** <https://doi.org/10.1145/3458723> Datasheets for Datasets proposal for dataset motivation, composition, collection, preprocessing and maintenance; not proof of representativeness. (nguồn).
+- **\[397\]** Proposed lifecycle and handover design inferred from E473-E479 and prior constraints; no live deployment or clinical authorization result. (suy luận).
+- **\[398\]** Proposed staged roadmap from preflight through controlled change and post-change learning; no executed study is reported. (suy luận).
+- **\[399\]** Proposed human-oversight contract with context, source verification, uncertainty, hold, escalation and authority; not observed human-factors evidence. (suy luận).
+- **\[400\]** Observed local standard-library handover checker on two invented records; narrow record eligible for further review and broad record rejected with missing owners/scope/control findings. Gate explicitly emitted NO_APPROVAL_OR_DEPLOYMENT; supports fixture behavior only. (quan sát cục bộ từ thí nghiệm).
