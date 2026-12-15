@@ -53,9 +53,9 @@ $$
 g(p)=1-p^2-(1-p)^2=2p(1-p).
 $$
 
-Với nhiều lớp, công thức là \\(1-\\sum\_k p\_k^2\\), trong đó \\(\\relax p\_k\\) là tỷ lệ lớp k. Nút thuần có Gini zero; nút nhị phân cân bằng có Gini \\(\\relax 1/2\\). Gini không mang đơn vị bit. Hai tiêu chí cùng khuyến khích các nhóm thuần hơn nhưng không vì thế mà luôn xếp mọi phép chia giống nhau.
+Với nhiều lớp, công thức là \\(1-\\sum\_k p\_k^2\\), trong đó \\(\\kern0pt p\_k\\) là tỷ lệ lớp k. Nút thuần có Gini zero; nút nhị phân cân bằng có Gini \\(\\kern0pt 1/2\\). Gini không mang đơn vị bit. Hai tiêu chí cùng khuyến khích các nhóm thuần hơn nhưng không vì thế mà luôn xếp mọi phép chia giống nhau.
 
-Tại gốc của bảng tự đặt, \\(\\relax p=8/12=2/3\\):
+Tại gốc của bảng tự đặt, \\(\\kern0pt p=8/12=2/3\\):
 
 $$
 H\_0=-\\frac23\\log\_2\\frac23-\\frac13\\log\_2\\frac13
@@ -74,7 +74,7 @@ Minh đặt R12 cách hẳn những thẻ khác.
 
 — Còn bên kia? — Linh hỏi.
 
-Mười một thẻ vẫn nằm trên bàn. Muốn chấm một phép chia, phải tính cả hai phía. Với n thẻ ở cha, \\(\\relax n\_L,n\_R\\) ở hai con, impurity con có trọng số là
+Mười một thẻ vẫn nằm trên bàn. Muốn chấm một phép chia, phải tính cả hai phía. Với n thẻ ở cha, \\(\\kern0pt n\_L,n\_R\\) ở hai con, impurity con có trọng số là
 
 $$
 W\_I=\\frac{n\_L}{n}I\_L+\\frac{n\_R}{n}I\_R.
@@ -84,11 +84,11 @@ Entropy information gain là \\(IG=H\_{\\mathrm{cha}}-W\_H\\); độ giảm Gini
 
 ## Chấm đủ ba câu hỏi ở gốc
 
-Với đặc trưng số, cách tìm split đang xét sắp các giá trị phân biệt rồi lấy trung điểm của từng cặp kề nhau làm ứng viên. X1 có `{0,1,2}`, nên có `0.5,1.5`; X2 có `{0,1}`, nên có `0.5`. Đó là toàn bộ ba ứng viên không rỗng tại gốc của bảng. Quy ước trái là \\(X\_j\\le t\\), phải là \\(\\relax X\_j>t\\). Trung điểm đại diện một khoảng trống giữa các giá trị, không được chọn từ ý nghĩa chăm sóc.
+Với đặc trưng số, cách tìm split đang xét sắp các giá trị phân biệt rồi lấy trung điểm của từng cặp kề nhau làm ứng viên. X1 có `{0,1,2}`, nên có `0.5,1.5`; X2 có `{0,1}`, nên có `0.5`. Đó là toàn bộ ba ứng viên không rỗng tại gốc của bảng. Quy ước trái là \\(X\_j\\le t\\), phải là \\(\\kern0pt X\_j>t\\). Trung điểm đại diện một khoảng trống giữa các giá trị, không được chọn từ ý nghĩa chăm sóc.
 
 Tôi đặt tên chúng A, B, C để Linh có thể kiểm từng cột mà không nhầm câu hỏi.
 
-**A: X1 ≤ 0.5.** Trái có R01–R06, số đếm lớp \\(\\relax (n\_0,n\_1)=(1,5)\\); phải có R07–R12, số đếm \\(\\relax (3,3)\\). Do đó:
+**A: X1 ≤ 0.5.** Trái có R01–R06, số đếm lớp \\(\\kern0pt (n\_0,n\_1)=(1,5)\\); phải có R07–R12, số đếm \\(\\kern0pt (3,3)\\). Do đó:
 
 $$
 H\_L=h(5/6)=0.650022421648,\\quad H\_R=1,
@@ -107,7 +107,7 @@ $$
 
 Cả hai phía vẫn chứa hai nhãn. A chưa giải xong bảng, nhưng đã giảm mức pha trộn trung bình.
 
-**B: X1 ≤ 1.5.** Trái là R01–R11, số đếm \\(\\relax (4,7)\\); phải chỉ có R12, số đếm \\(\\relax (0,1)\\). Nhánh thuần có cả entropy lẫn Gini bằng zero. Nhánh còn lại có
+**B: X1 ≤ 1.5.** Trái là R01–R11, số đếm \\(\\kern0pt (4,7)\\); phải chỉ có R12, số đếm \\(\\kern0pt (0,1)\\). Nhánh thuần có cả entropy lẫn Gini bằng zero. Nhánh còn lại có
 
 $$
 H\_L=h(7/11)=0.945660304601,
@@ -124,11 +124,11 @@ W\_G^B=\\frac{11}{12}\\frac{56}{121}
 \\Delta\_G^B=\\frac49-\\frac{14}{33}=\\frac2{99}.
 $$
 
-Một con thậm chí có entropy cao hơn cha vẫn có thể đi cùng mức giảm chung dương. Điều cần so là trung bình có trọng số của hai con. Ở B, hệ số \\(\\relax 11/12\\) giữ mười một thẻ còn lại trong phép chấm; lá đơn không đủ đưa B vượt A.
+Một con thậm chí có entropy cao hơn cha vẫn có thể đi cùng mức giảm chung dương. Điều cần so là trung bình có trọng số của hai con. Ở B, hệ số \\(\\kern0pt 11/12\\) giữ mười một thẻ còn lại trong phép chấm; lá đơn không đủ đưa B vượt A.
 
 Minh kéo R12 trở lại sát bảng số. Anh gạch vòng tròn quanh chữ “thuần” rồi thay bằng “thuần ở một nhánh”.
 
-**C: X2 ≤ 0.5.** Trái có R01, R07, R08, R12, số đếm \\(\\relax (1,3)\\); phải có tám thẻ còn lại, số đếm \\(\\relax (3,5)\\):
+**C: X2 ≤ 0.5.** Trái có R01, R07, R08, R12, số đếm \\(\\kern0pt (1,3)\\); phải có tám thẻ còn lại, số đếm \\(\\kern0pt (3,5)\\):
 
 $$
 H\_L=h(3/4)=0.811278124459,
@@ -165,7 +165,7 @@ Tôi đánh số gốc ở depth 0; mỗi cạnh tăng độ sâu một đơn v�
 
 Đó là điểm phải tính lại ở mỗi nút. Trong miền X1 thấp, X2 cao đi với nhãn 1; trong miền X1 cao, X2 cao đi với nhãn 0. Câu hỏi giống nhau, miền áp dụng khác nhau.
 
-Ở con phải vẫn còn ứng viên `X1 ≤ 1.5`. Nó tạo các nhóm \\(\\relax (3,2)\\) và \\(\\relax (0,1)\\), cho \\(\\relax W\_H=(5/6)h(2/5)=0.809125495379\\) và \\(\\relax W\_G=2/5\\). Split X2 đưa cả hai về zero, nên thắng. Bên trái chỉ còn một ứng viên không rỗng là X2. Đây là tính lại trên tập con, không tái sử dụng thứ hạng ở gốc.
+Ở con phải vẫn còn ứng viên `X1 ≤ 1.5`. Nó tạo các nhóm \\(\\kern0pt (3,2)\\) và \\(\\kern0pt (0,1)\\), cho \\(\\kern0pt W\_H=(5/6)h(2/5)=0.809125495379\\) và \\(\\kern0pt W\_G=2/5\\). Split X2 đưa cả hai về zero, nên thắng. Bên trái chỉ còn một ứng viên không rỗng là X2. Đây là tính lại trên tập con, không tái sử dụng thứ hạng ở gốc.
 
 Linh yêu cầu thêm một cột: đóng góp của từng split vào toàn bộ bảng. Công thức weighted impurity decrease theo quy ước API là
 
@@ -174,9 +174,9 @@ $$
 \\frac{N\_L}{N\_t}I\_L-\\frac{N\_R}{N\_t}I\_R\\right).
 $$
 
-N là tổng số mẫu, \\(\\relax N\_t\\) là số mẫu tại nút đang xét; nếu dùng sample weight, các số đếm ấy được thay bằng tổng trọng số tương ứng. Gain cục bộ nằm trong ngoặc; hệ số \\(\\relax N\_t/N\\) mới cho đóng góp theo toàn cây. Tham số `min_impurity_decrease` của API dùng đại lượng đã nhân hệ số này.
+N là tổng số mẫu, \\(\\kern0pt N\_t\\) là số mẫu tại nút đang xét; nếu dùng sample weight, các số đếm ấy được thay bằng tổng trọng số tương ứng. Gain cục bộ nằm trong ngoặc; hệ số \\(\\kern0pt N\_t/N\\) mới cho đóng góp theo toàn cây. Tham số `min_impurity_decrease` của API dùng đại lượng đã nhân hệ số này.
 
-Mỗi con của A chứa \\(\\relax 6/12\\) số thẻ. Hai đóng góp entropy là \\(\\relax 0.325011210824\\) và \\(\\relax 0.5\\) bit. Với Gini, chúng là \\(\\relax 5/36\\) và \\(\\relax 1/4\\). Linh cộng:
+Mỗi con của A chứa \\(\\kern0pt 6/12\\) số thẻ. Hai đóng góp entropy là \\(\\kern0pt 0.325011210824\\) và \\(\\kern0pt 0.5\\) bit. Với Gini, chúng là \\(\\kern0pt 5/36\\) và \\(\\kern0pt 1/4\\). Linh cộng:
 
 $$
 0.093284623230+0.325011210824+0.5
@@ -251,7 +251,7 @@ root split (gini)=X1<=0.5 gain=0.055555555556
 
 Đây là kết quả chương trình trên dữ liệu đã mã hóa, khớp phép tính tay ở gốc.
 
-Cả hai lần dựng cây với `max_depth=2`, `min_samples_leaf=1` đều ghi bốn lá. Log ghi đúng các nhóm R01; R02–R06; R07,R08,R12; R09–R11, với số đếm lớp \\(\\relax (1,0),(0,5),(0,3),(3,0)\\). Hai nút depth 1 đều hỏi X2; cây có ba nút trong và bốn lá.
+Cả hai lần dựng cây với `max_depth=2`, `min_samples_leaf=1` đều ghi bốn lá. Log ghi đúng các nhóm R01; R02–R06; R07,R08,R12; R09–R11, với số đếm lớp \\(\\kern0pt (1,0),(0,5),(0,3),(3,0)\\). Hai nút depth 1 đều hỏi X2; cây có ba nút trong và bốn lá.
 
 
 Lần chạy entropy không giới hạn độ sâu cũng ghi `leaf count=4` và `singleton leaves=['R01']`. Nó không mọc thêm nhánh: bốn lá ở depth 2 đã thuần nên dừng. So sánh này cho thấy lá đơn tồn tại cả khi đặt depth 2 lẫn khi bỏ giới hạn; không được kể thành cây sâu hơn đã tạo nhiều lá hơn hoặc đã làm hiệu năng giảm. Không có train/test split trong lần chạy này.
@@ -266,7 +266,7 @@ Trở lại bàn thẻ, Minh giữ R01 giữa hai ngón tay.
 
 Các điều kiện dừng giải quyết những câu hỏi khác nhau. `max_depth` giới hạn số tầng được đi xuống. `min_samples_split` yêu cầu nút cha có đủ mẫu để xét tách; `min_samples_leaf` yêu cầu từng con sau tách có đủ mẫu. Đặt `min_samples_split=2` vẫn có thể sinh lá một mẫu. Các giới hạn này cùng ngưỡng giảm impurity kiểm soát tăng trưởng ngay khi dựng cây, thường gọi là pre-pruning. Chương trình minh họa trên có kiểm purity, depth, min-leaf và gain dương; nó không triển khai riêng tham số min-split hay ngưỡng giảm impurity toàn cây như API.
 
-Linh xếp ba lựa chọn bằng phép tính tay. Nếu dừng ở depth 1, lá trái đoán 1; lá phải hòa 3–3, quy ước đoán 0. Có bốn thẻ không khớp nhãn. Depth 2 cho bốn lá thuần. Nếu yêu cầu `min_samples_leaf=2`, B bị loại ngay vì cô lập R12; sau A, con trái cũng không được tách vì sẽ cô lập R01. Con phải vẫn tách được, để lại một thẻ không khớp ở lá trái \\(\\relax (1,5)\\). Những số này là đối chiếu trên bảng tự đặt, không phải các lần chạy bổ sung hay phép chọn tham số đã thẩm định.
+Linh xếp ba lựa chọn bằng phép tính tay. Nếu dừng ở depth 1, lá trái đoán 1; lá phải hòa 3–3, quy ước đoán 0. Có bốn thẻ không khớp nhãn. Depth 2 cho bốn lá thuần. Nếu yêu cầu `min_samples_leaf=2`, B bị loại ngay vì cô lập R12; sau A, con trái cũng không được tách vì sẽ cô lập R01. Con phải vẫn tách được, để lại một thẻ không khớp ở lá trái \\(\\kern0pt (1,5)\\). Những số này là đối chiếu trên bảng tự đặt, không phải các lần chạy bổ sung hay phép chọn tham số đã thẩm định.
 
 — Hoặc dựng rồi gộp nhánh trái lại? — Minh hỏi.
 
@@ -276,7 +276,7 @@ Tôi yêu cầu Minh ghi cạnh phương án gộp nhánh: bớt hai lá thành 
 
 ## Đổi một nhãn, đổi câu hỏi đầu
 
-Linh lấy một tờ giấy khác, ghi “Bản sao perturbation — không thay bảng gốc”. Cô đổi riêng R02 từ nhãn 1 sang 0. Gốc bản sao thành \\(\\relax (5,7)\\), entropy \\(\\relax h(7/12)=0.979868756651\\), Gini \\(\\relax 35/72\\). Phép tính tay cho:
+Linh lấy một tờ giấy khác, ghi “Bản sao perturbation — không thay bảng gốc”. Cô đổi riêng R02 từ nhãn 1 sang 0. Gốc bản sao thành \\(\\kern0pt (5,7)\\), entropy \\(\\kern0pt h(7/12)=0.979868756651\\), Gini \\(\\kern0pt 35/72\\). Phép tính tay cho:
 
 | Split trên bản sao tự đặt | IG (bit) | Giảm Gini |
 | --- | ---: | ---: |
@@ -290,19 +290,19 @@ Minh nhìn lại câu hỏi đầu vừa đổi. Chỉ một thẻ được sử
 
 Greedy search chọn split tốt nhất ngay tại nút đang xét; nó không tối ưu đồng thời mọi cấu trúc cây có thể có trong tương lai. Cây có thể nhạy với biến động nhỏ của dữ liệu. Hai giới hạn này được tài liệu nêu cho phương pháp; ví dụ gốc của chúng tôi không chứng minh greedy thất bại, vì A thực sự dẫn đến cây thuần ở depth 2.
 
-Để thấy hệ quả của câu hỏi đầu, tôi ép B trên bảng gốc bằng một sơ đồ tính tay riêng. Ở con trái, lượt tiếp theo chọn `X1 ≤ 0.5`. Khi dừng ở depth 2, ba lá có số đếm \\(\\relax (1,5),(3,2),(0,1)\\), còn ba thẻ không khớp đa số. Muốn biểu diễn hết quy tắc cần thêm tầng. Một lá thuần sớm không nói hộ chi phí của những bước sau.
+Để thấy hệ quả của câu hỏi đầu, tôi ép B trên bảng gốc bằng một sơ đồ tính tay riêng. Ở con trái, lượt tiếp theo chọn `X1 ≤ 0.5`. Khi dừng ở depth 2, ba lá có số đếm \\(\\kern0pt (1,5),(3,2),(0,1)\\), còn ba thẻ không khớp đa số. Muốn biểu diễn hết quy tắc cần thêm tầng. Một lá thuần sớm không nói hộ chi phí của những bước sau.
 
 — Nếu đưa mã R vào thì nhớ được từng thẻ — Minh nói, rồi tự dừng ở chữ “nhớ”.
 
-Tôi cho giả định ấy đi đến cuối: nếu coi mã duy nhất là đặc trưng categorical và cho một split nhiều nhánh theo từng mã, ta có mười hai lá đơn, impurity có trọng số zero, entropy gain bằng \\(\\relax H\_0\\). Đó là ghi nhớ tên thẻ; phép chia giả định này không thuộc ba ứng viên CART nhị phân đã tính. Feature có nhiều giá trị cũng đặt ra câu hỏi về nhiều cơ hội thử threshold, nhưng bảng hiện tại không đo một thiên lệch tổng quát nào của loại feature đó.
+Tôi cho giả định ấy đi đến cuối: nếu coi mã duy nhất là đặc trưng categorical và cho một split nhiều nhánh theo từng mã, ta có mười hai lá đơn, impurity có trọng số zero, entropy gain bằng \\(\\kern0pt H\_0\\). Đó là ghi nhớ tên thẻ; phép chia giả định này không thuộc ba ứng viên CART nhị phân đã tính. Feature có nhiều giá trị cũng đặt ra câu hỏi về nhiều cơ hội thử threshold, nhưng bảng hiện tại không đo một thiên lệch tổng quát nào của loại feature đó.
 
 Linh đẩy tờ bản sao sang một góc riêng. Cô muốn giữ cả hai bảng để lần sau còn phân biệt được cái đã thay đổi với cái chúng tôi chỉ tưởng là thay đổi.
 
 ## Chi phí và ranh giới của một chiếc lá
 
-Với d đặc trưng và m hàng tại một nút, cách quét ngây thơ trong mã chấm mỗi candidate bằng cách duyệt lại hàng. Có tối đa bậc \\(\\relax dm\\) candidate, nên phần chấm có thể lên tới \\(\\relax O(dm^2)\\), cộng chi phí tạo giá trị phân biệt và sắp xếp. Một cách triển khai khác sắp từng feature rồi cập nhật bộ đếm lớp khi quét, đạt \\(O(dm\\log m)\\) cho sắp xếp và \\(\\relax O(dm)\\) cho quét tại nút. Với depth tối đa D, cận đơn giản cho cách sau là \\(O(Ddn\\log n)\\); không giả định mọi cây đều cân bằng. Không được gán chi phí của bản quét tối ưu cho đoạn mã ngây thơ đã chạy.
+Với d đặc trưng và m hàng tại một nút, cách quét ngây thơ trong mã chấm mỗi candidate bằng cách duyệt lại hàng. Có tối đa bậc \\(\\kern0pt dm\\) candidate, nên phần chấm có thể lên tới \\(\\kern0pt O(dm^2)\\), cộng chi phí tạo giá trị phân biệt và sắp xếp. Một cách triển khai khác sắp từng feature rồi cập nhật bộ đếm lớp khi quét, đạt \\(O(dm\\log m)\\) cho sắp xếp và \\(\\kern0pt O(dm)\\) cho quét tại nút. Với depth tối đa D, cận đơn giản cho cách sau là \\(O(Ddn\\log n)\\); không giả định mọi cây đều cân bằng. Không được gán chi phí của bản quét tối ưu cho đoạn mã ngây thơ đã chạy.
 
-Riêng cấu trúc đang xét có ba candidate ở gốc, một ở con trái, hai ở con phải: sáu lượt chấm. Đếm một lượt phân tuyến mỗi hàng cho mỗi candidate cho \\(3\\times12+1\\times6+2\\times6=54\\) lượt; đây không phải số phép toán CPU, vì mã còn đếm lớp, tính log và dựng tuple. Cây có bảy nút; một dự đoán theo cây sâu 2 cần hai phép so, tổng quát \\(\\relax O(D)\\); lưu cấu trúc cây cần bậc số nút, chưa tính các bản sao hàng mà mã giáo dục giữ để in đối chiếu. Các con số ấy không phải benchmark độ trễ.
+Riêng cấu trúc đang xét có ba candidate ở gốc, một ở con trái, hai ở con phải: sáu lượt chấm. Đếm một lượt phân tuyến mỗi hàng cho mỗi candidate cho \\(3\\times12+1\\times6+2\\times6=54\\) lượt; đây không phải số phép toán CPU, vì mã còn đếm lớp, tính log và dựng tuple. Cây có bảy nút; một dự đoán theo cây sâu 2 cần hai phép so, tổng quát \\(\\kern0pt O(D)\\); lưu cấu trúc cây cần bậc số nút, chưa tính các bản sao hàng mà mã giáo dục giữ để in đối chiếu. Các con số ấy không phải benchmark độ trễ.
 
 Tôi đặt một tọa độ giả định `(100,0)` ở ngoài mép hình. Cây vẫn đi qua `X1>0.5`, rồi `X2≤0.5`, đến lá nhãn 1 như `(1,0)` và `(2,0)`. Dự đoán của lá là hằng trên cả miền được định tuyến tới nó. Vì vậy mở rộng đầu vào vượt khoảng đã thấy không tạo một xu hướng ngoại suy mới; cây tiếp tục trả đầu ra của lá. Đường đi đọc được chỉ giải thích phép định tuyến, không tự chứng minh quan hệ nhân quả hay sự đáng tin ở vùng chưa có dữ liệu.
 
