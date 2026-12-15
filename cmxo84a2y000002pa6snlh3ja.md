@@ -23,7 +23,7 @@ Tôi viết ba tiêu đề lên bảng: **gate**, **time**, **status**. Ở dư�
 
 ## Hai trạng thái trong một LSTM
 
-Một cell hồi quy nhận một quan sát hiện tại và trạng thái từ bước trước, rồi áp dụng cùng một phép chuyển lặp đi lặp lại. LSTM bổ sung một trạng thái cell riêng bên cạnh hidden state. Cell state \\(\\relax c\_t\\) tham gia đường giữ/thêm thông tin theo các cổng; hidden state \\(\\relax h\_t\\) vừa giúp tính các cổng ở bước kế, vừa là đầu ra biểu diễn của bước hiện tại. Cả hai có thể cùng chiều \\(\\relax H\\), nhưng không đồng nghĩa. Cách gọi “bộ nhớ” là trực giác về vai trò của cấu trúc, không phải bảo đảm rằng trạng thái đã lưu một sự thật lâm sàng hay phụ thuộc xa nào hữu ích.
+Một cell hồi quy nhận một quan sát hiện tại và trạng thái từ bước trước, rồi áp dụng cùng một phép chuyển lặp đi lặp lại. LSTM bổ sung một trạng thái cell riêng bên cạnh hidden state. Cell state \\(\\kern0pt c\_t\\) tham gia đường giữ/thêm thông tin theo các cổng; hidden state \\(\\kern0pt h\_t\\) vừa giúp tính các cổng ở bước kế, vừa là đầu ra biểu diễn của bước hiện tại. Cả hai có thể cùng chiều \\(\\kern0pt H\\), nhưng không đồng nghĩa. Cách gọi “bộ nhớ” là trực giác về vai trò của cấu trúc, không phải bảo đảm rằng trạng thái đã lưu một sự thật lâm sàng hay phụ thuộc xa nào hữu ích.
 
 Tôi chọn quy ước đơn giản để shapes không bị che khuất bởi layout thư viện. Xét một tầng, một hướng, không projection, dùng vector cột:
 
@@ -32,7 +32,7 @@ x\_t\\in\\mathbb R^{D\\times1},\\qquad
 h\_{t-1},h\_t,c\_{t-1},c\_t\\in\\mathbb R^{H\\times1}.
 $$
 
-Ở đây \\(\\relax D\\) là số đặc trưng đầu vào tại bước \\(\\relax t\\), \\(\\relax H\\) là số hidden units, \\(\\relax t\\) là chỉ số bước. Mỗi cổng và ứng viên cell cũng là vector \\(H\\times1\\). Dùng bốn affine map riêng, ta có:
+Ở đây \\(\\kern0pt D\\) là số đặc trưng đầu vào tại bước \\(\\kern0pt t\\), \\(\\kern0pt H\\) là số hidden units, \\(\\kern0pt t\\) là chỉ số bước. Mỗi cổng và ứng viên cell cũng là vector \\(H\\times1\\). Dùng bốn affine map riêng, ta có:
 
 $$
 \\begin{aligned}
@@ -47,11 +47,11 @@ $$
 
 \\(\\sigma(u)=1/(1+\\exp(-u))\\) áp dụng theo tọa độ; \\(\\tanh\\) cũng vậy. \\(\\odot\\) là phép nhân từng phần tử. Mỗi \\(W\_{x\*}\\in\\mathbb R^{H\\times D}\\), mỗi \\(W\_{h\*}\\in\\mathbb R^{H\\times H}\\), mỗi bias \\(b\_\*\\in\\mathbb R^{H\\times1}\\). Do đó từng tổng affine có shape \\(H\\times1\\), và các phép nhân theo tọa độ chỉ kết hợp các vector cùng shape.
 
-Các chữ cái gợi một cách đọc: \\(\\relax i\_t\\) định trọng số của ứng viên mới \\(\\relax g\_t\\), \\(\\relax f\_t\\) định trọng số của cell cũ \\(\\relax c\_{t-1}\\), còn \\(\\relax o\_t\\) điều tiết phần \\(\\tanh(c\_t)\\) xuất hiện trong hidden state. Vì sigmoid cho giá trị trong \\(\\relax (0,1)\\), mỗi tọa độ của gate là hệ số trộn trong khoảng đó. Tuy vậy, phương trình không bảo đảm một gate sẽ mở hay đóng theo cách mà ta diễn giải bằng lời; đó vẫn là giá trị do tham số và dữ liệu đầu vào tạo ra.
+Các chữ cái gợi một cách đọc: \\(\\kern0pt i\_t\\) định trọng số của ứng viên mới \\(\\kern0pt g\_t\\), \\(\\kern0pt f\_t\\) định trọng số của cell cũ \\(\\kern0pt c\_{t-1}\\), còn \\(\\kern0pt o\_t\\) điều tiết phần \\(\\tanh(c\_t)\\) xuất hiện trong hidden state. Vì sigmoid cho giá trị trong \\(\\kern0pt (0,1)\\), mỗi tọa độ của gate là hệ số trộn trong khoảng đó. Tuy vậy, phương trình không bảo đảm một gate sẽ mở hay đóng theo cách mà ta diễn giải bằng lời; đó vẫn là giá trị do tham số và dữ liệu đầu vào tạo ra.
 
-Linh khoanh dòng cập nhật cell. “Đây là chỗ hai nhánh gặp nhau. Nếu \\(\\relax f\_t\\) gần một ở một tọa độ, nhánh cũ được nhân gần nguyên vẹn; nếu nhỏ, đóng góp nhánh cũ nhỏ hơn. Nhưng \\(\\relax i\_t\\) nhân ứng viên mới ở tọa độ đó. Ta không được nói có một công tắc toàn cục cho cả vector.”
+Linh khoanh dòng cập nhật cell. “Đây là chỗ hai nhánh gặp nhau. Nếu \\(\\kern0pt f\_t\\) gần một ở một tọa độ, nhánh cũ được nhân gần nguyên vẹn; nếu nhỏ, đóng góp nhánh cũ nhỏ hơn. Nhưng \\(\\kern0pt i\_t\\) nhân ứng viên mới ở tọa độ đó. Ta không được nói có một công tắc toàn cục cho cả vector.”
 
-Tôi viết shape nhỏ hơn dưới bảng: nếu \\(\\relax D=3,H=2\\), thì \\(\\relax W\_{xi}\\) là \\(2\\times3\\), \\(\\relax W\_{hi}\\) là \\(2\\times2\\), \\(\\relax x\_t\\) là \\(3\\times1\\), còn \\(\\relax h\_{t-1}\\), mỗi gate và \\(\\relax c\_t\\) đều \\(2\\times1\\). Tích nào không cho ra \\(2\\times1\\) là sai quy ước hoặc sai phép nhân. Phần mềm thường gộp bốn phép chiếu input thành khối \\(4H\\times D\\) và bốn phép chiếu hồi quy thành khối \\(4H\\times H\\), rồi tách thành bốn đoạn. Một số API lưu hai dải bias riêng cho hai nhánh; có thể gộp chúng để viết gọn forward, nhưng cách trình bày đó không đồng nghĩa số tham số hay cập nhật optimizer giống nhau.
+Tôi viết shape nhỏ hơn dưới bảng: nếu \\(\\kern0pt D=3,H=2\\), thì \\(\\kern0pt W\_{xi}\\) là \\(2\\times3\\), \\(\\kern0pt W\_{hi}\\) là \\(2\\times2\\), \\(\\kern0pt x\_t\\) là \\(3\\times1\\), còn \\(\\kern0pt h\_{t-1}\\), mỗi gate và \\(\\kern0pt c\_t\\) đều \\(2\\times1\\). Tích nào không cho ra \\(2\\times1\\) là sai quy ước hoặc sai phép nhân. Phần mềm thường gộp bốn phép chiếu input thành khối \\(4H\\times D\\) và bốn phép chiếu hồi quy thành khối \\(4H\\times H\\), rồi tách thành bốn đoạn. Một số API lưu hai dải bias riêng cho hai nhánh; có thể gộp chúng để viết gọn forward, nhưng cách trình bày đó không đồng nghĩa số tham số hay cập nhật optimizer giống nhau.
 
 Sơ đồ trên bảng cho thấy hai đường chạy song song. Cell state đi vào phép giữ/thêm của bước tiếp theo. Hidden state đi vào các affine map hồi quy và trở thành output của cell. Hai đường gặp nhau ở công thức \\(\\tanh(c\_t)\\) được nhân với output gate. Chia hai đường giúp mô tả cơ chế; nó không chứng minh gradient xa sẽ luôn ổn định, và không tự xác lập “ký ức dài” hữu ích cho một mục tiêu.
 
@@ -74,7 +74,7 @@ h\_t &= z\_t\\odot h\_{t-1}+(1-z\_t)\\odot\\tilde h\_t.
 \\end{aligned}
 $$
 
-Ở đây \\(\\relax r\_t\\) là reset gate, \\(\\relax z\_t\\) là update gate theo tên thường gặp trong nguồn, và \\(\\tilde h\_t\\) là ứng viên. Trong đúng quy ước này, \\(\\relax z\_t\\) nhân trạng thái cũ; \\(\\relax 1-z\_t\\) nhân ứng viên mới. Nếu \\(\\relax z\_t\\) gần một, nhánh cũ có trọng số cao hơn trong phép nội suy. Vì reset gate nhân \\(\\relax h\_{t-1}\\) **trước** \\(\\relax W\_{hg}\\), thứ tự phép tính là một phần của định nghĩa, không phải chi tiết trình bày có thể tùy tiện bỏ.
+Ở đây \\(\\kern0pt r\_t\\) là reset gate, \\(\\kern0pt z\_t\\) là update gate theo tên thường gặp trong nguồn, và \\(\\tilde h\_t\\) là ứng viên. Trong đúng quy ước này, \\(\\kern0pt z\_t\\) nhân trạng thái cũ; \\(\\kern0pt 1-z\_t\\) nhân ứng viên mới. Nếu \\(\\kern0pt z\_t\\) gần một, nhánh cũ có trọng số cao hơn trong phép nội suy. Vì reset gate nhân \\(\\kern0pt h\_{t-1}\\) **trước** \\(\\kern0pt W\_{hg}\\), thứ tự phép tính là một phần của định nghĩa, không phải chi tiết trình bày có thể tùy tiện bỏ.
 
 Có một khác biệt dễ bị bỏ qua khi chuyển từ bài báo sang thư viện. Tài liệu PyTorch 2.9 định nghĩa candidate của GRU là
 
@@ -83,31 +83,31 @@ n\_t=\\tanh\\!\\left(W\_{in}x\_t+b\_{in}
 +r\_t\\odot(W\_{hn}h\_{t-1}+b\_{hn})\\right),
 $$
 
-tức reset nhân nhánh hồi quy affine **sau** phép nhân \\(\\relax W\_{hn}h\_{t-1}\\). Trong dạng Cho vừa ghi, reset nhân trạng thái trước phép nhân \\(\\relax W\_{hg}\\). Với cùng một ma trận và cùng vector, nói chung
+tức reset nhân nhánh hồi quy affine **sau** phép nhân \\(\\kern0pt W\_{hn}h\_{t-1}\\). Trong dạng Cho vừa ghi, reset nhân trạng thái trước phép nhân \\(\\kern0pt W\_{hg}\\). Với cùng một ma trận và cùng vector, nói chung
 \\(W(r\\odot h)\\ne r\\odot(Wh)\\); vì vậy hai biểu thức không thể bị coi là một công thức đại số duy nhất chỉ vì cả hai cùng được gọi GRU.
 
-PyTorch gộp các ma trận của ba cổng/ứng viên thành khối có chiều đầu là \\(\\relax 3H\\). API cũng phân biệt chuỗi đầu ra với trạng thái cuối: mặc định, chuỗi dùng các trục thời gian–batch–đặc trưng; với `batch_first=True`, thứ tự thành batch–thời gian–đặc trưng. Trạng thái cuối vẫn giữ các trục tầng/hướng–batch–hidden, không đổi theo `batch_first`. Khi dùng một API cụ thể, phải kiểm tra cả phương trình lẫn các trục tensor của API đó.
+PyTorch gộp các ma trận của ba cổng/ứng viên thành khối có chiều đầu là \\(\\kern0pt 3H\\). API cũng phân biệt chuỗi đầu ra với trạng thái cuối: mặc định, chuỗi dùng các trục thời gian–batch–đặc trưng; với `batch_first=True`, thứ tự thành batch–thời gian–đặc trưng. Trạng thái cuối vẫn giữ các trục tầng/hướng–batch–hidden, không đổi theo `batch_first`. Khi dùng một API cụ thể, phải kiểm tra cả phương trình lẫn các trục tensor của API đó.
 
 “Vậy chữ update có thể làm người đọc đoán ngược?” Minh nói.
 
 “Đúng. Hãy đọc phép nhân ở phương trình,” Linh đáp. “Tên là nhãn; phương trình cho biết nhánh nào được trọng số.”
 
-Ta có thể kiểm tra phép nội suy bằng ví dụ vô hướng tự đặt. Lấy \\(\\relax z=0.75\\), \\(\\relax h\_{t-1}=0.60\\), \\(\\tilde h\_t=-0.20\\). Theo quy ước Cho:
+Ta có thể kiểm tra phép nội suy bằng ví dụ vô hướng tự đặt. Lấy \\(\\kern0pt z=0.75\\), \\(\\kern0pt h\_{t-1}=0.60\\), \\(\\tilde h\_t=-0.20\\). Theo quy ước Cho:
 
 $$
 h\_t=0.75(0.60)+(1-0.75)(-0.20)
 =0.45-0.05=0.40.
 $$
 
-Đây là phép tính minh họa trên số tự đặt: cổng \\(\\relax z\\) đánh trọng số nhánh trạng thái cũ, không phải một phần trăm phổ quát của “ký ức” hay mức tin cậy lâm sàng.
+Đây là phép tính minh họa trên số tự đặt: cổng \\(\\kern0pt z\\) đánh trọng số nhánh trạng thái cũ, không phải một phần trăm phổ quát của “ký ức” hay mức tin cậy lâm sàng.
 
 ## Đầu ra theo chuỗi: một nhãn hay một nhãn mỗi bước?
 
-Cell tạo các trạng thái \\(h\_1,\\ldots,h\_T\\); nhiệm vụ quyết định cách đọc chúng. Với batch \\(\\relax B\\), độ dài \\(\\relax T\\), đầu vào batch-first \\(X\\in\\mathbb R^{B\\times T\\times D}\\), một tầng một hướng có thể trả chuỗi hidden \\(H\_{\\mathrm{seq}}\\in\\mathbb R^{B\\times T\\times H}\\).
+Cell tạo các trạng thái \\(h\_1,\\ldots,h\_T\\); nhiệm vụ quyết định cách đọc chúng. Với batch \\(\\kern0pt B\\), độ dài \\(\\kern0pt T\\), đầu vào batch-first \\(X\\in\\mathbb R^{B\\times T\\times D}\\), một tầng một hướng có thể trả chuỗi hidden \\(H\_{\\mathrm{seq}}\\in\\mathbb R^{B\\times T\\times H}\\).
 
 Trong **sequence-to-one**, một đầu đọc \\(q:\\mathbb R^H\\to\\mathbb R^K\\) áp dụng lên trạng thái cuối hợp lệ của mỗi mẫu, cho \\(Y\\in\\mathbb R^{B\\times K}\\). “Cuối” cần gắn với đoạn dữ liệu có mặt tại prediction instant đã định nghĩa. Nếu các chuỗi có độ dài khác nhau, không được mặc định vị trí padding cuối là trạng thái cuối có nghĩa; cần dùng độ dài hợp lệ hoặc xử lý sequence tương ứng. Đầu ra này không tự định nghĩa outcome hay horizon.
 
-Trong **sequence-to-sequence**, đầu đọc \\(\\relax q\\) áp dụng ở từng bước, \\(\\relax y\_t=q(h\_t)\\), tạo \\(Y\\in\\mathbb R^{B\\times T\\times K}\\). Loss có thể tính ở mọi bước hoặc một tập con. Nhãn, mask loss, mốc thời gian gắn nhãn và tính sẵn có của đầu vào vẫn phải được quy định ngoài kiến trúc cell.
+Trong **sequence-to-sequence**, đầu đọc \\(\\kern0pt q\\) áp dụng ở từng bước, \\(\\kern0pt y\_t=q(h\_t)\\), tạo \\(Y\\in\\mathbb R^{B\\times T\\times K}\\). Loss có thể tính ở mọi bước hoặc một tập con. Nhãn, mask loss, mốc thời gian gắn nhãn và tính sẵn có của đầu vào vẫn phải được quy định ngoài kiến trúc cell.
 
 Một tầng hai hướng còn cần thận trọng hơn trong dự báo online: biểu diễn tại một vị trí có thể nhận thông tin từ phần sau của chuỗi đầu vào. Muốn dùng ở một prediction instant, ta phải xác định chính xác chuỗi nào đã sẵn có tại instant ấy. Một shape hợp lệ không chứng minh điều kiện point-in-time đã được đáp ứng.
 
@@ -132,7 +132,7 @@ $$
 s^\\star=\\gamma(\\Delta)s.
 $$
 
-Ở đây \\(\\relax s\\) là một đại lượng trạng thái được chọn rõ, \\(\\Delta\\ge0\\) là gap theo một đơn vị thời gian đã khai báo, \\(\\tau>0\\) là hằng số cùng đơn vị. Khi \\(\\Delta=0\\), \\(\\gamma=1\\); khi \\(\\Delta\\) tăng, \\(\\gamma\\) giảm. Nhưng công thức này chỉ giảm đúng \\(\\relax s\\) mà người thiết kế đưa vào: dùng cho hidden state, cell state hay giá trị quan sát cũ là ba thiết kế khác nhau. Cổng sigmoid phụ thuộc trạng thái/input và một hệ số decay trực tiếp phụ thuộc thời gian cũng là hai cơ chế khác nhau.
+Ở đây \\(\\kern0pt s\\) là một đại lượng trạng thái được chọn rõ, \\(\\Delta\\ge0\\) là gap theo một đơn vị thời gian đã khai báo, \\(\\tau>0\\) là hằng số cùng đơn vị. Khi \\(\\Delta=0\\), \\(\\gamma=1\\); khi \\(\\Delta\\) tăng, \\(\\gamma\\) giảm. Nhưng công thức này chỉ giảm đúng \\(\\kern0pt s\\) mà người thiết kế đưa vào: dùng cho hidden state, cell state hay giá trị quan sát cũ là ba thiết kế khác nhau. Cổng sigmoid phụ thuộc trạng thái/input và một hệ số decay trực tiếp phụ thuộc thời gian cũng là hai cơ chế khác nhau.
 
 Linh ghi bên cạnh: *reset ≠ decay*. Reset là ranh giới khởi tạo lại trạng thái theo một quy tắc. Decay biến đổi trạng thái theo một hàm thời gian. Carry truyền trạng thái cũ sang đoạn tiếp theo. Chọn cái nào đòi hỏi biết một sequence bắt đầu/kết thúc ở đâu; không thể suy từ một khoảng trống rằng phải reset, và cũng không thể xem carry qua ranh giới là vô hại.
 
@@ -155,13 +155,13 @@ Cell đã điều chỉnh \\(c^\\star\_{t-1}\\) thay cho cell cũ trong bước 
 
 Với \\(1/\\Delta\\), hệ số chỉ nhỏ hơn 1 khi \\(\\Delta>1\\), bằng 1 tại \\(\\Delta=1\\), lớn hơn 1 khi \\(0<\\Delta<1\\) và không xác định tại \\(\\Delta=0\\). Vì vậy, gọi nó là hệ số giảm đòi hỏi quy định thang đo và miền áp dụng; không thể đưa khoảng bằng zero vào biểu thức này. Với dạng thứ hai và \\(\\Delta\\ge0\\) đo bằng một đơn vị đã thống nhất, \\(0<g(\\Delta)\\le1\\): tại \\(\\Delta=0\\), \\(g=1/\\log(e)=1\\), nên thành phần ngắn hạn chưa bị giảm; khi \\(\\Delta\\) tăng, trọng số đó nhỏ đi. Đây là giả định mô hình hóa về state và thời gian, không phải định luật sinh lý hay lựa chọn đã xác nhận cho PROMETHEUS. Đổi ngày thành giờ mà không đổi thang đo làm thay đổi giá trị decay.
 
-Lan nhìn phần \\(\\relax c^S\\) rồi hỏi: “Ai xác định thành phần nào là ngắn hạn trong một hồ sơ bệnh?”
+Lan nhìn phần \\(\\kern0pt c^S\\) rồi hỏi: “Ai xác định thành phần nào là ngắn hạn trong một hồ sơ bệnh?”
 
 “Phép biến đổi ấy được học trong mô hình,” tôi nói. “Còn gọi thành phần đó là ngắn hạn là giả định của phương pháp. Cái tên không tự chứng minh rằng nó tương ứng một quá trình lâm sàng cụ thể.”
 
 ### GRU-D và ba kênh không nên gộp
 
-GRU-D là một thiết kế cho chuỗi đa biến có giá trị thiếu, với các đại lượng được phân biệt rõ. Với biến \\(\\relax j\\) tại bước \\(\\relax t\\), \\(\\relax m\_{tj}=1\\) nếu biến được quan sát theo quy ước của phương pháp, và \\(\\relax m\_{tj}=0\\) nếu không; \\(\\delta\_{tj}\\) là thời gian từ lần quan sát trước gần nhất, có tính cả khoảng giữa các timestamp khi vẫn chưa quan sát lại. Đây là mask quan sát và elapsed time, không phải điều kiện record đã có mặt trong hệ thống vào prediction instant.
+GRU-D là một thiết kế cho chuỗi đa biến có giá trị thiếu, với các đại lượng được phân biệt rõ. Với biến \\(\\kern0pt j\\) tại bước \\(\\kern0pt t\\), \\(\\kern0pt m\_{tj}=1\\) nếu biến được quan sát theo quy ước của phương pháp, và \\(\\kern0pt m\_{tj}=0\\) nếu không; \\(\\delta\_{tj}\\) là thời gian từ lần quan sát trước gần nhất, có tính cả khoảng giữa các timestamp khi vẫn chưa quan sát lại. Đây là mask quan sát và elapsed time, không phải điều kiện record đã có mặt trong hệ thống vào prediction instant.
 
 Trong GRU-D, hệ số suy giảm được học từ khoảng thời gian, với dạng
 
@@ -169,9 +169,9 @@ $$
 \\gamma\_t=\\exp\\{-\\max(0,W\_\\gamma\\delta\_t+b\_\\gamma)\\}.
 $$
 
-Trong đó \\(\\delta\_t\\) là vector khoảng thời gian theo biến, \\(W\_\\gamma\\) và \\(b\_\\gamma\\) có shape tương ứng với đầu ra decay đã định nghĩa; với phép tính theo từng feature, các hệ số áp lên từng biến. Vì biểu thức trong mũ không âm sau phép \\(\\max\\), các hệ số thuộc \\(\\relax (0,1\]\\). Bài báo dùng hai bộ decay riêng: một điều chỉnh input, một điều chỉnh hidden state.
+Trong đó \\(\\delta\_t\\) là vector khoảng thời gian theo biến, \\(W\_\\gamma\\) và \\(b\_\\gamma\\) có shape tương ứng với đầu ra decay đã định nghĩa; với phép tính theo từng feature, các hệ số áp lên từng biến. Vì biểu thức trong mũ không âm sau phép \\(\\max\\), các hệ số thuộc \\(\\kern0pt (0,1\]\\). Bài báo dùng hai bộ decay riêng: một điều chỉnh input, một điều chỉnh hidden state.
 
-Đối với input thiếu, GRU-D trộn lần quan sát gần nhất \\(\\relax x\_{t'j}\\) với trung bình thực nghiệm \\(\\bar x\_j\\), dùng decay \\(\\gamma^x\_{tj}\\):
+Đối với input thiếu, GRU-D trộn lần quan sát gần nhất \\(\\kern0pt x\_{t'j}\\) với trung bình thực nghiệm \\(\\bar x\_j\\), dùng decay \\(\\gamma^x\_{tj}\\):
 
 $$
 \\tilde x\_{tj}
@@ -179,7 +179,7 @@ $$
 \\left\[\\gamma^x\_{tj}x\_{t'j}+(1-\\gamma^x\_{tj})\\bar x\_j\\right\].
 $$
 
-Nếu có quan sát (\\(\\relax m=1\\)), biểu thức trả về giá trị hiện tại. Nếu thiếu (\\(\\relax m=0\\)), nó trộn giá trị cũ và mean theo hệ số decay. Một nhánh khác của GRU-D giảm hidden cũ thành \\(\\gamma^h\_t\\odot h\_{t-1}\\) trước recurrence. Mask \\(\\relax m\_t\\) cũng đi trực tiếp vào các phép biến đổi affine của gate/candidate. Vì vậy “điền giá trị”, “đưa trạng thái quan sát vào mạng” và “giảm hidden state” là ba thao tác phân biệt được, dù cùng xuất hiện trong một kiến trúc.
+Nếu có quan sát (\\(\\kern0pt m=1\\)), biểu thức trả về giá trị hiện tại. Nếu thiếu (\\(\\kern0pt m=0\\)), nó trộn giá trị cũ và mean theo hệ số decay. Một nhánh khác của GRU-D giảm hidden cũ thành \\(\\gamma^h\_t\\odot h\_{t-1}\\) trước recurrence. Mask \\(\\kern0pt m\_t\\) cũng đi trực tiếp vào các phép biến đổi affine của gate/candidate. Vì vậy “điền giá trị”, “đưa trạng thái quan sát vào mạng” và “giảm hidden state” là ba thao tác phân biệt được, dù cùng xuất hiện trong một kiến trúc.
 
 Tôi dựng một bảng nhỏ trên giấy, dùng số tự đặt để nhìn rõ các kênh dữ liệu:
 
@@ -200,7 +200,7 @@ Huy bước vào với một mẩu sơ đồ nguồn dữ liệu tổng quát, k
 
 “Mask có thể mô tả trạng thái quan sát theo định nghĩa dữ liệu,” tôi nói. “Nhưng nó không thể làm cho một phiên bản chưa đến trở thành thông tin đã biết.”
 
-Đặt \\(\\relax t\_p\\) là prediction instant và \\(\\relax a\_j\\) là available time của phiên bản record \\(\\relax j\\). Điều kiện eligibility tối thiểu cho record đó là \\(a\_j\\le t\_p\\), cùng quy tắc provenance/version phù hợp. Event time, thời điểm ghi nhận, thời điểm ingest và thời điểm model-ready có thể khác nhau; chỉ kiểm tra event time không đủ để xác nhận dữ liệu đã sẵn có lúc dự báo. Cờ eligibility vì thế nằm ngoài cổng học được của RNN: nó quyết định dữ liệu có thể đi vào phép tính ở mốc đó hay không.
+Đặt \\(\\kern0pt t\_p\\) là prediction instant và \\(\\kern0pt a\_j\\) là available time của phiên bản record \\(\\kern0pt j\\). Điều kiện eligibility tối thiểu cho record đó là \\(a\_j\\le t\_p\\), cùng quy tắc provenance/version phù hợp. Event time, thời điểm ghi nhận, thời điểm ingest và thời điểm model-ready có thể khác nhau; chỉ kiểm tra event time không đủ để xác nhận dữ liệu đã sẵn có lúc dự báo. Cờ eligibility vì thế nằm ngoài cổng học được của RNN: nó quyết định dữ liệu có thể đi vào phép tính ở mốc đó hay không.
 
 Minh nối thêm một ô ngoài hình vẽ: `available_time <= prediction_time`. “Vậy em phải giữ bốn thứ riêng: giá trị hoặc giá trị đã điền, trạng thái quan sát, elapsed time, và provenance/availability.”
 
@@ -210,7 +210,7 @@ Tôi gạch dưới câu ấy. Một trường nhị phân chỉ có ý nghĩa s
 
 ## Trở lại trang giấy
 
-Linh quay lại các sơ đồ. Cô đề nghị mỗi đặc tả tuần tự tương lai phải ghi rõ \\(\\relax B,T,D,H\\), trục nào là batch/time/feature, cách xử lý padding, và đầu ra gắn với chỉ số nào. “Không để ký hiệu \\(\\relax H\\) vừa là số hidden units vừa là tensor hidden,” cô nói. “Cũng không để chữ reset làm nhiệm vụ của decay.”
+Linh quay lại các sơ đồ. Cô đề nghị mỗi đặc tả tuần tự tương lai phải ghi rõ \\(\\kern0pt B,T,D,H\\), trục nào là batch/time/feature, cách xử lý padding, và đầu ra gắn với chỉ số nào. “Không để ký hiệu \\(\\kern0pt H\\) vừa là số hidden units vừa là tensor hidden,” cô nói. “Cũng không để chữ reset làm nhiệm vụ của decay.”
 
 Minh sửa trang giấy. Cậu xóa mũi tên nối “missing” với “forget gate”, rồi vẽ ba dòng riêng: gate/state, elapsed time, observation status. Ở ngoài khung, cậu thêm eligibility theo available time.
 
