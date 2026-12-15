@@ -21,85 +21,85 @@ Chúng tôi đặt ra bốn khả năng. H1 là hỗn hợp đầu vào đổi t
 
 ## Phân loại dịch chuyển và drift thật–ảo
 
-Tôi gọi đầu vào là X, nhãn là Y, và phân phối của chúng là P. Khi tập huấn luyện và tập kiểm tra có phân phối chung khác nhau, $P_{tr}(X,Y)\ne P_{tst}(X,Y)$, [Moreno-Torres và cộng sự](https://doi.org/10.1016/j.patcog.2011.06.019) gọi đó là dịch chuyển phân phối (dataset shift). Nguồn cũng ghi nhận nhiều tên khác, từ concept drift đến thay đổi môi trường hay điểm gãy. Ở đây chúng tôi dùng dịch chuyển phân phối (dataset shift) theo nghĩa rộng này. Phần kết luận của nguồn còn dùng nghĩa hẹp hơn cho phần dư không thuộc các loại cụ thể.
+Tôi gọi đầu vào là X, nhãn là Y, và phân phối của chúng là P. Khi tập huấn luyện và tập kiểm tra có phân phối chung khác nhau, \\(P\_{tr}(X,Y)\\ne P\_{tst}(X,Y)\\), [Moreno-Torres và cộng sự](https://doi.org/10.1016/j.patcog.2011.06.019) gọi đó là dịch chuyển phân phối (dataset shift). Nguồn cũng ghi nhận nhiều tên khác, từ concept drift đến thay đổi môi trường hay điểm gãy. Ở đây chúng tôi dùng dịch chuyển phân phối (dataset shift) theo nghĩa rộng này. Phần kết luận của nguồn còn dùng nghĩa hẹp hơn cho phần dư không thuộc các loại cụ thể.
 
-Muốn hiểu cái gì đổi, ta có thể tách phân phối chung theo hai hướng. Trong khung X–Y, nhãn được mô hình hóa là phụ thuộc đầu vào. Khi đó phân phối chung phân tích thành $P(Y\mid X)P(X)$. Trong khung Y–X, nhãn được mô hình hóa là nguyên nhân của đầu vào, nên phân phối chung phân tích thành $P(X\mid Y)P(Y)$. Nguồn lấy chẩn đoán y học làm ví dụ cho hướng thứ hai, với bệnh là nhãn và triệu chứng là đầu vào. Cách nhìn ấy chưa chứng minh bài toán thận của nhóm thuộc hướng Y–X.
+Muốn hiểu cái gì đổi, ta có thể tách phân phối chung theo hai hướng. Trong khung X–Y, nhãn được mô hình hóa là phụ thuộc đầu vào. Khi đó phân phối chung phân tích thành \\(P(Y\\mid X)P(X)\\). Trong khung Y–X, nhãn được mô hình hóa là nguyên nhân của đầu vào, nên phân phối chung phân tích thành \\(P(X\\mid Y)P(Y)\\). Nguồn lấy chẩn đoán y học làm ví dụ cho hướng thứ hai, với bệnh là nhãn và triệu chứng là đầu vào. Cách nhìn ấy chưa chứng minh bài toán thận của nhóm thuộc hướng Y–X.
 
-Bảng sau ghi các trường hợp thuần theo đề xuất của nguồn. Chẳng hạn, covariate shift chỉ đổi $P(x)$, trong khi quan hệ $P(y\mid x)$ giữ nguyên. Label shift đi theo hướng phân tích còn lại. Nó đổi $P(Y)$, nhưng giữ $P(X\mid Y)$. Concept shift thuần đổi một trong hai quan hệ điều kiện, còn thành phần kia đứng yên. Nguồn gọi đây là dạng khó xử lý nhất.
+Bảng sau ghi các trường hợp thuần theo đề xuất của nguồn. Chẳng hạn, covariate shift chỉ đổi \\(\\kern0pt P(x)\\), trong khi quan hệ \\(P(y\\mid x)\\) giữ nguyên. Label shift đi theo hướng phân tích còn lại. Nó đổi \\(\\kern0pt P(Y)\\), nhưng giữ \\(P(X\\mid Y)\\). Concept shift thuần đổi một trong hai quan hệ điều kiện, còn thành phần kia đứng yên. Nguồn gọi đây là dạng khó xử lý nhất.
 
 | Loại | Khung | Thành phần đổi | Thành phần giữ nguyên |
 |---|---|---|---|
-| Dataset shift | cả hai | chung $P(X,Y)$ | Không yêu cầu |
-| Covariate shift | X–Y | $P(X)$ | $P(Y\mid X)$ |
-| Prior / label shift | Y–X | $P(Y)$ | $P(X\mid Y)$ |
-| Concept shift thuần | X–Y | $P(Y\mid X)$ | $P(X)$ |
-| Concept shift thuần | Y–X | $P(X\mid Y)$ | $P(Y)$ |
+| Dataset shift | cả hai | chung \\(\\kern0pt P(X,Y)\\) | Không yêu cầu |
+| Covariate shift | X–Y | \\(\\kern0pt P(X)\\) | \\(P(Y\\mid X)\\) |
+| Prior / label shift | Y–X | \\(\\kern0pt P(Y)\\) | \\(P(X\\mid Y)\\) |
+| Concept shift thuần | X–Y | \\(P(Y\\mid X)\\) | \\(\\kern0pt P(X)\\) |
+| Concept shift thuần | Y–X | \\(P(X\\mid Y)\\) | \\(\\kern0pt P(Y)\\) |
 
-Thuật ngữ chưa hoàn toàn thống nhất. Nguồn ghi nhận covariate shift từng được gọi là population drift, từng được định nghĩa qua biến tiềm ẩn với $P(Y\mid X,t_1)\ne P(Y\mid X,t_2)$, và có những định nghĩa không tương đương. Phần kết luận của nguồn viết label shift với $P_{tst}(Y)\ne P_{tr}(Y)$ nhưng $P_{tst}(Y\mid X)=P_{tr}(Y\mid X)$. Cách đó không tương đương với định nghĩa trong bảng. Khi $P(Y)$ đổi và $P(X\mid Y)$ giữ nguyên, $P(Y\mid X)$ nói chung đổi theo Bayes.
+Thuật ngữ chưa hoàn toàn thống nhất. Nguồn ghi nhận covariate shift từng được gọi là population drift, từng được định nghĩa qua biến tiềm ẩn với \\(P(Y\\mid X,t\_1)\\ne P(Y\\mid X,t\_2)\\), và có những định nghĩa không tương đương. Phần kết luận của nguồn viết label shift với \\(P\_{tst}(Y)\\ne P\_{tr}(Y)\\) nhưng \\(P\_{tst}(Y\\mid X)=P\_{tr}(Y\\mid X)\\). Cách đó không tương đương với định nghĩa trong bảng. Khi \\(\\kern0pt P(Y)\\) đổi và \\(P(X\\mid Y)\\) giữ nguyên, \\(P(Y\\mid X)\\) nói chung đổi theo Bayes.
 
-Một cách nhìn khác theo dõi thay đổi qua thời gian. [Gama và cộng sự](https://doi.org/10.1145/2523813) khảo sát concept drift, tức thay đổi liên quan đến quan hệ giữa đầu vào và đích dự báo. Phân phối chung tại hai thời điểm có thể khác nhau, $p_{t_0}(X,Y)\ne p_{t_1}(X,Y)$. Tỷ lệ tiên nghiệm $p(Y)$, điều kiện theo lớp $p(X\mid Y)$ và hậu nghiệm $p(Y\mid X)$ đều có thể thay đổi. Hai câu hỏi thực dụng là thay đổi có ảnh hưởng quyết định dự báo không và có thể thấy nó từ đầu vào mà chưa có nhãn không. Xét riêng mục tiêu dự báo, chỉ thay đổi chạm tới quyết định mới cần đặt vấn đề thích ứng.
+Một cách nhìn khác theo dõi thay đổi qua thời gian. [Gama và cộng sự](https://doi.org/10.1145/2523813) khảo sát concept drift, tức thay đổi liên quan đến quan hệ giữa đầu vào và đích dự báo. Phân phối chung tại hai thời điểm có thể khác nhau, \\(p\_{t\_0}(X,Y)\\ne p\_{t\_1}(X,Y)\\). Tỷ lệ tiên nghiệm \\(\\kern0pt p(Y)\\), điều kiện theo lớp \\(p(X\\mid Y)\\) và hậu nghiệm \\(p(Y\\mid X)\\) đều có thể thay đổi. Hai câu hỏi thực dụng là thay đổi có ảnh hưởng quyết định dự báo không và có thể thấy nó từ đầu vào mà chưa có nhãn không. Xét riêng mục tiêu dự báo, chỉ thay đổi chạm tới quyết định mới cần đặt vấn đề thích ứng.
 
-Drift thật là $P(Y\mid X)$ đổi, dù $P(X)$ có đổi hay không. Thay đổi này có thể làm hiệu chuẩn, ranh giới hoặc quyết định đổi, tùy mức thay đổi, ngưỡng và chi phí quyết định. Chẳng hạn, xác suất ở hai tầng lần lượt đổi từ 0,2 và 0,8 thành 0,3 và 0,7, nhưng ngưỡng 0,5 vẫn cho cùng hai lớp. Nếu quy tắc luôn dự báo lớp 0 và hai tầng có trọng số bằng nhau, accuracy vẫn là 1/2 trước và sau thay đổi. Một thước hiệu năng tổng hợp ổn định cũng không loại trừ drift thật. Drift thật không đòi $p(X)$ đứng yên, khác dạng thuần ở trên đòi yếu tố còn lại đứng yên. Khi nói concept drift, ta phải nói rõ khung nào.
+Drift thật là \\(P(Y\\mid X)\\) đổi, dù \\(\\kern0pt P(X)\\) có đổi hay không. Thay đổi này có thể làm hiệu chuẩn, ranh giới hoặc quyết định đổi, tùy mức thay đổi, ngưỡng và chi phí quyết định. Chẳng hạn, xác suất ở hai tầng lần lượt đổi từ 0,2 và 0,8 thành 0,3 và 0,7, nhưng ngưỡng 0,5 vẫn cho cùng hai lớp. Nếu quy tắc luôn dự báo lớp 0 và hai tầng có trọng số bằng nhau, accuracy vẫn là 1/2 trước và sau thay đổi. Một thước hiệu năng tổng hợp ổn định cũng không loại trừ drift thật. Drift thật không đòi \\(\\kern0pt p(X)\\) đứng yên, khác dạng thuần ở trên đòi yếu tố còn lại đứng yên. Khi nói concept drift, ta phải nói rõ khung nào.
 
-Drift ảo là $P(X)$ đổi trong khi $P(Y\mid X)$ giữ nguyên. Khảo sát liệt kê cách dùng khác của virtual drift: thay đổi bề ngoài do biểu diễn thiếu, đổi phân phối làm ranh giới dịch, đổi không chạm khái niệm mục tiêu, hoặc temporary drift. Ở đây nó chọn nghĩa là $P(X)$ đổi. Population drift thì tên bao quát cho thay đổi quần thể được lấy mẫu trong tương lai so với quần thể thiết kế, gồm nhiều dạng drift. Vì vậy hai thuật ngữ không đồng nghĩa.
+Drift ảo là \\(\\kern0pt P(X)\\) đổi trong khi \\(P(Y\\mid X)\\) giữ nguyên. Khảo sát liệt kê cách dùng khác của virtual drift: thay đổi bề ngoài do biểu diễn thiếu, đổi phân phối làm ranh giới dịch, đổi không chạm khái niệm mục tiêu, hoặc temporary drift. Ở đây nó chọn nghĩa là \\(\\kern0pt P(X)\\) đổi. Population drift thì tên bao quát cho thay đổi quần thể được lấy mẫu trong tương lai so với quần thể thiết kế, gồm nhiều dạng drift. Vì vậy hai thuật ngữ không đồng nghĩa.
 
-Điều này ảnh hưởng cách giám sát. Chỉ nhìn phân phối đầu vào không đủ để xác định mọi thay đổi của $P(Y\mid X)$. Xử lý drift thật thường cần phản hồi hiệu năng, trong khi theo dõi tiên nghiệm, drift ảo hay điểm lạ thường không cần nhãn. Nhãn có thể đến trễ hoặc vắng mặt. Khảo sát tập trung vào drift thật và không bao quát các phương pháp phát hiện thay đổi từ $p(X)$.
+Điều này ảnh hưởng cách giám sát. Chỉ nhìn phân phối đầu vào không đủ để xác định mọi thay đổi của \\(P(Y\\mid X)\\). Xử lý drift thật thường cần phản hồi hiệu năng, trong khi theo dõi tiên nghiệm, drift ảo hay điểm lạ thường không cần nhãn. Nhãn có thể đến trễ hoặc vắng mặt. Khảo sát tập trung vào drift thật và không bao quát các phương pháp phát hiện thay đổi từ \\(\\kern0pt p(X)\\).
 
 Thích ứng cũng có nhiều hình thức. Huấn luyện lại dựng mô hình mới từ dữ liệu đã thu thập, còn cập nhật tăng dần điều chỉnh mô hình từng bước. Cập nhật có thể theo chu kỳ hoặc dựa vào tín hiệu từ bộ phát hiện. Thay thế toàn bộ mô hình là phản ứng mạnh nhất. Chúng tôi chưa chọn bộ phát hiện hay ngưỡng nào.
 
 ## Năm nhãn của sách, và nguồn gây dịch chuyển
 
-Tôi ánh xạ năm nhãn của dự án, ghi nhãn nào có nguồn, nhãn nào là của sách. Covariate drift đổi $P(X)$ nhưng giữ $P(Y\mid X)$, ứng với virtual drift theo nghĩa đã chọn. Label drift đổi $P(Y)$ nhưng giữ $P(X\mid Y)$, tức thay đổi tiên nghiệm trong cách phân tích của khảo sát. Concept drift đổi quan hệ điều kiện, trong đó $P(Y\mid X)$ trong khung X–Y tương ứng với drift thật, còn $P(X\mid Y)$ trong khung Y–X là dạng thuần trong nguồn phân loại. Mỗi lần dùng phải nói rõ đang dùng khung nào, và dịch chuyển đầu vào (data drift) chỉ là ô chung phía đầu vào của sách, khác ô chung dịch chuyển phân phối (dataset shift) của nguồn.
+Tôi ánh xạ năm nhãn của dự án, ghi nhãn nào có nguồn, nhãn nào là của sách. Covariate drift đổi \\(\\kern0pt P(X)\\) nhưng giữ \\(P(Y\\mid X)\\), ứng với virtual drift theo nghĩa đã chọn. Label drift đổi \\(\\kern0pt P(Y)\\) nhưng giữ \\(P(X\\mid Y)\\), tức thay đổi tiên nghiệm trong cách phân tích của khảo sát. Concept drift đổi quan hệ điều kiện, trong đó \\(P(Y\\mid X)\\) trong khung X–Y tương ứng với drift thật, còn \\(P(X\\mid Y)\\) trong khung Y–X là dạng thuần trong nguồn phân loại. Mỗi lần dùng phải nói rõ đang dùng khung nào, và dịch chuyển đầu vào (data drift) chỉ là ô chung phía đầu vào của sách, khác ô chung dịch chuyển phân phối (dataset shift) của nguồn.
 
-Model drift là tên làm việc của sách, không phải thuật ngữ được hai nguồn trên định nghĩa. Nó mô tả rủi ro của một mô hình cố định trên phân phối mới. Gọi $f$ là mô hình, $L$ là hàm mất mát, còn $P$ là phân phối chung của đầu vào và nhãn. Khi đó rủi ro là
+Model drift là tên làm việc của sách, không phải thuật ngữ được hai nguồn trên định nghĩa. Nó mô tả rủi ro của một mô hình cố định trên phân phối mới. Gọi \\(\\kern0pt f\\) là mô hình, \\(\\kern0pt L\\) là hàm mất mát, còn \\(\\kern0pt P\\) là phân phối chung của đầu vào và nhãn. Khi đó rủi ro là
 
 $$
-R(f;P)=\mathbb{E}_{(X,Y)\sim P}[L(f(X),Y)].
+R(f;P)=\\mathbb{E}\_{(X,Y)\\sim P}\[L(f(X),Y)\].
 $$
 
-Nếu giữ nguyên $f$ nhưng phân phối $P$ đổi, rủi ro có thể thay đổi. Đây là nhãn cho hệ quả của dịch chuyển, không phải một loại phân tích phân phối thứ sáu.
+Nếu giữ nguyên \\(\\kern0pt f\\) nhưng phân phối \\(\\kern0pt P\\) đổi, rủi ro có thể thay đổi. Đây là nhãn cho hệ quả của dịch chuyển, không phải một loại phân tích phân phối thứ sáu.
 
 Calibration drift cũng là khung của sách mang từ buổi hiệu chuẩn trước, không được hai nguồn định nghĩa. Nghĩa làm việc của sách là ánh xạ giữa xác suất dự báo và tần suất quan sát thay đổi theo thời gian. Điều này có thể biểu hiện qua hệ số chặn hoặc độ dốc hiệu chuẩn, kể cả khi thứ hạng dự báo không đổi. Tôi gắn nhãn sách tại chỗ. Cả hai nguồn đều không định nghĩa khái niệm này. Hệ quả cho ví dụ hôm nay được nêu ở bảng sau. Quy tắc chỉ phát lớp thì không có xác suất để tính độ lệch hiệu chuẩn tổng thể.
 
-Nguồn phân loại nói các nguyên nhân là yếu tố có thể dẫn tới dịch chuyển, không phải bản thân dịch chuyển. Hai nguyên nhân chính là lệch chọn mẫu và môi trường không đứng yên. Mẫu huấn luyện thiên lệch có thể không đại diện cho nơi triển khai, từ đó tạo covariate shift, prior shift hoặc dịch chuyển phân phối (dataset shift) rộng hơn. Môi trường thay đổi có thể làm đổi $P(X)$ hay $P(Y\mid X)$ trong khung X–Y, và $P(Y)$ hay $P(X\mid Y)$ trong khung Y–X.
+Nguồn phân loại nói các nguyên nhân là yếu tố có thể dẫn tới dịch chuyển, không phải bản thân dịch chuyển. Hai nguyên nhân chính là lệch chọn mẫu và môi trường không đứng yên. Mẫu huấn luyện thiên lệch có thể không đại diện cho nơi triển khai, từ đó tạo covariate shift, prior shift hoặc dịch chuyển phân phối (dataset shift) rộng hơn. Môi trường thay đổi có thể làm đổi \\(\\kern0pt P(X)\\) hay \\(P(Y\\mid X)\\) trong khung X–Y, và \\(\\kern0pt P(Y)\\) hay \\(P(X\\mid Y)\\) trong khung Y–X.
 
-Đây là các giả thuyết điều tra của sách, chưa phải kết quả đo ở bệnh viện. Quần thể có thể đổi theo người đến, hỗn hợp ca, nguồn nhập hoặc thành phần khoa. Trong khung Y–X, thay đổi ấy có thể làm $P(Y)$ đổi. Khi trộn các nhóm, $P(X)$ cũng có thể đổi. Kết quả phụ thuộc vào yếu tố nào được giữ cố định nên phải kiểm tra trên dữ liệu đã xác minh.
+Đây là các giả thuyết điều tra của sách, chưa phải kết quả đo ở bệnh viện. Quần thể có thể đổi theo người đến, hỗn hợp ca, nguồn nhập hoặc thành phần khoa. Trong khung Y–X, thay đổi ấy có thể làm \\(\\kern0pt P(Y)\\) đổi. Khi trộn các nhóm, \\(\\kern0pt P(X)\\) cũng có thể đổi. Kết quả phụ thuộc vào yếu tố nào được giữ cố định nên phải kiểm tra trên dữ liệu đã xác minh.
 
-Chính sách đo cũng có thể thay đổi theo thứ được đo, nhóm được đo và tần suất đo. Khi dữ liệu ghi nhận thay đổi nhưng $P(Y\mid X)$ giữ nguyên, đó có thể là covariate shift hay drift ảo. Nếu $P(X\mid Y)$ đổi trong dữ liệu đã ghi, có thể xem đó là concept shift theo khung Y–X. Một tín hiệu đầu vào không phân biệt được thay đổi quần thể với thay đổi quy trình đo. Muốn biết khả năng nào phù hợp, cần kiểm tra việc đặt lệnh và ghi nhận.
+Chính sách đo cũng có thể thay đổi theo thứ được đo, nhóm được đo và tần suất đo. Khi dữ liệu ghi nhận thay đổi nhưng \\(P(Y\\mid X)\\) giữ nguyên, đó có thể là covariate shift hay drift ảo. Nếu \\(P(X\\mid Y)\\) đổi trong dữ liệu đã ghi, có thể xem đó là concept shift theo khung Y–X. Một tín hiệu đầu vào không phân biệt được thay đổi quần thể với thay đổi quy trình đo. Muốn biết khả năng nào phù hợp, cần kiểm tra việc đặt lệnh và ghi nhận.
 
 ## Đếm tay ở kỳ tham chiếu và ba biến thể thuần
 
-Linh dựng bốn bảng, mỗi bảng gồm 40 hàng giả định. Đầu vào X∈{0,1} là biến trừu tượng, còn Y∈{0,1} không phải kết quả thận. Quy tắc cố định dự báo Ŷ=X, không huấn luyện lại. Nhãn kỳ tham chiếu được cho bởi $P(Y=1\mid X=0)$=1/5 và $P(Y=1\mid X=1)$=3/5, chứ không do quy tắc dự báo sinh ra.
+Linh dựng bốn bảng, mỗi bảng gồm 40 hàng giả định. Đầu vào X∈{0,1} là biến trừu tượng, còn Y∈{0,1} không phải kết quả thận. Quy tắc cố định dự báo Ŷ=X, không huấn luyện lại. Nhãn kỳ tham chiếu được cho bởi \\(P(Y=1\\mid X=0)\\)=1/5 và \\(P(Y=1\\mid X=1)\\)=3/5, chứ không do quy tắc dự báo sinh ra.
 
 Gọi a, b, c, d lần lượt là số hàng (X0,Y0), (X0,Y1), (X1,Y0), (X1,Y1) trong bảng 2×2. Quy tắc đúng ở hai ô a và d. Accuracy là tỷ lệ dự báo đúng, sensitivity là tỷ lệ phát hiện đúng trong lớp dương, còn specificity là tỷ lệ nhận đúng trong lớp âm.
 
-Linh đọc các ô kỳ tham chiếu. a=24, b=6, c=4, d=6, tổng N=40. Có 10 hàng mang X=1, nên $P(X=1)$=10/40=1/4. Có 12 nhãn dương, nên prevalence $P(Y=1)$=12/40=3/10.
+Linh đọc các ô kỳ tham chiếu. a=24, b=6, c=4, d=6, tổng N=40. Có 10 hàng mang X=1, nên \\(\\kern0pt P(X=1)\\)=10/40=1/4. Có 12 nhãn dương, nên prevalence \\(\\kern0pt P(Y=1)\\)=12/40=3/10.
 
-Trong từng tầng, $P(Y=1\mid X=0)$=6/30=1/5 và $P(Y=1\mid X=1)$=6/10=3/5. Nhìn theo nhãn, $P(X=1\mid Y=0)$=4/28=1/7 và $P(X=1\mid Y=1)$=6/12=1/2.
+Trong từng tầng, \\(P(Y=1\\mid X=0)\\)=6/30=1/5 và \\(P(Y=1\\mid X=1)\\)=6/10=3/5. Nhìn theo nhãn, \\(P(X=1\\mid Y=0)\\)=4/28=1/7 và \\(P(X=1\\mid Y=1)\\)=6/12=1/2.
 
 Accuracy=(24+6)/40=3/4. Sensitivity=6/12=1/2, còn specificity=24/28=6/7. Vì Ŷ=X, tỷ lệ dự báo dương là 1/4. Tỷ lệ đúng lần lượt là 24/30=4/5 ở tầng X=0 và 6/10=3/5 ở tầng X=1.
 
-Bảng covariate thuần có a=8, b=2, c=12, d=18. Có 10 hàng X=0 và 30 hàng X=1, nên $P(X=1)$=30/40=3/4. Bộ đầu vào nhận ra thay đổi này mà chưa cần nhãn. Các tỷ lệ điều kiện vẫn là 2/10=1/5 và 18/30=3/5.
+Bảng covariate thuần có a=8, b=2, c=12, d=18. Có 10 hàng X=0 và 30 hàng X=1, nên \\(\\kern0pt P(X=1)\\)=30/40=3/4. Bộ đầu vào nhận ra thay đổi này mà chưa cần nhãn. Các tỷ lệ điều kiện vẫn là 2/10=1/5 và 18/30=3/5.
 
 Accuracy giảm xuống (8+18)/40=13/20, tức giảm 1/10. Trong từng tầng, tỷ lệ đúng vẫn là 4/5 và 3/5. Linh tính lại accuracy theo trọng số mới, (1/4)(4/5)+(3/4)(3/5)=1/5+9/20=13/20. Tầng X=1 có tỷ lệ đúng thấp hơn và nay chiếm phần lớn hơn.
 
 Các hệ quả khác là prevalence 20/40=1/2, sensitivity 18/20=9/10 và specificity 8/20=2/5. “Tỷ lệ đúng trong từng tầng vẫn vậy. Anh cần biết thêm gì trước khi chọn huấn luyện lại?” Linh hỏi Minh.
 
-Bảng concept thuần có a=15, b=15, c=9, d=1. Tổng hàng X=0 và X=1 vẫn là 30 và 10, nên $P(X=1)$=10/40=1/4. Bộ đầu vào không nhận ra thay đổi.
+Bảng concept thuần có a=15, b=15, c=9, d=1. Tổng hàng X=0 và X=1 vẫn là 30 và 10, nên \\(\\kern0pt P(X=1)\\)=10/40=1/4. Bộ đầu vào không nhận ra thay đổi.
 
-Các tỷ lệ điều kiện đổi mạnh. $P(Y=1\mid X=0)$ tăng từ 1/5 lên 15/30=1/2. $P(Y=1\mid X=1)$ giảm từ 3/5 xuống 1/10. Accuracy là (15+1)/40=2/5, thấp hơn kỳ tham chiếu 7/20. Tỷ lệ đúng theo hai tầng là 1/2 và 1/10, nên phép tính có trọng số cho (3/4)(1/2)+(1/4)(1/10)=3/8+1/40=2/5. Prevalence 16/40=2/5 là hệ quả của các ô đếm.
+Các tỷ lệ điều kiện đổi mạnh. \\(P(Y=1\\mid X=0)\\) tăng từ 1/5 lên 15/30=1/2. \\(P(Y=1\\mid X=1)\\) giảm từ 3/5 xuống 1/10. Accuracy là (15+1)/40=2/5, thấp hơn kỳ tham chiếu 7/20. Tỷ lệ đúng theo hai tầng là 1/2 và 1/10, nên phép tính có trọng số cho (3/4)(1/2)+(1/4)(1/10)=3/8+1/40=2/5. Prevalence 16/40=2/5 là hệ quả của các ô đếm.
 
 Đây là dạng thuần X–Y trong phân loại của nguồn và là drift thật trong khảo sát. Bảng này cho thấy accuracy giảm sau khi nhãn trưởng thành; bộ theo dõi đầu vào một mình không thấy được thay đổi này, chỉ phản hồi hiệu năng sau khi nhãn trưởng thành mới làm lộ nó. Ở trường hợp khác, accuracy có thể giữ nguyên dù quan hệ theo tầng đổi, nên cần kiểm tra thêm các điều kiện và thước đo theo tầng. “Chỉ nhìn độ rơi thì chưa biết thành phần nào đã thay đổi,” Minh nói.
 
-Bảng label thuần có a=12, b=13, c=2, d=13. Có 14 nhãn âm và 26 nhãn dương, nên prevalence=26/40=13/20. Điều kiện theo lớp giữ nguyên, $P(X=1\mid Y=0)$=2/14=1/7 và $P(X=1\mid Y=1)$=13/26=1/2.
+Bảng label thuần có a=12, b=13, c=2, d=13. Có 14 nhãn âm và 26 nhãn dương, nên prevalence=26/40=13/20. Điều kiện theo lớp giữ nguyên, \\(P(X=1\\mid Y=0)\\)=2/14=1/7 và \\(P(X=1\\mid Y=1)\\)=13/26=1/2.
 
-Vì Ŷ=X, sensitivity vẫn là 1/2 và specificity là 6/7. Accuracy=(12+13)/40=5/8. Linh kiểm tra lại bằng cách tách theo lớp, $\mathrm{accuracy}=\pi\cdot\mathrm{sensitivity}+(1-\pi)\cdot\mathrm{specificity}=(13/20)(1/2)+(7/20)(6/7)=13/40+12/40=5/8$.
+Vì Ŷ=X, sensitivity vẫn là 1/2 và specificity là 6/7. Accuracy=(12+13)/40=5/8. Linh kiểm tra lại bằng cách tách theo lớp, \\(\\mathrm{accuracy}=\\pi\\cdot\\mathrm{sensitivity}+(1-\\pi)\\cdot\\mathrm{specificity}=(13/20)(1/2)+(7/20)(6/7)=13/40+12/40=5/8\\).
 
-Prevalence làm accuracy đổi dù $P(X\mid Y)$, sensitivity và specificity giữ nguyên. Theo Bayes, $P(X=1)=15/40=3/8$, $P(Y=1\mid X=0)=13/25$ và $P(Y=1\mid X=1)=13/15$. Minh tự gạch câu “accuracy tụt thì retrain ngay”, nhưng để lại nét chữ trên bảng. “Độ rơi mở cuộc điều tra. Nó không phải lệnh huấn luyện lại,” Minh nói, sửa câu hỏi ban đầu.
+Prevalence làm accuracy đổi dù \\(P(X\\mid Y)\\), sensitivity và specificity giữ nguyên. Theo Bayes, \\(\\kern0pt P(X=1)=15/40=3/8\\), \\(P(Y=1\\mid X=0)=13/25\\) và \\(P(Y=1\\mid X=1)=13/15\\). Minh tự gạch câu “accuracy tụt thì retrain ngay”, nhưng để lại nét chữ trên bảng. “Độ rơi mở cuộc điều tra. Nó không phải lệnh huấn luyện lại,” Minh nói, sửa câu hỏi ban đầu.
 
 ## Bảng giám sát và ranh giới của Lan
 
-Linh kẻ bảng tổng hợp tỷ lệ đầu vào $P(X=1)$, prevalence và accuracy. Mỗi ô giữ cả tử số lẫn mẫu số. Các số liên quan đến nhãn được tính hồi cứu sau khi nhãn trưởng thành, chỉ để minh họa phép tính chứ không phải tín hiệu đã sẵn sàng trong thời gian thực.
+Linh kẻ bảng tổng hợp tỷ lệ đầu vào \\(\\kern0pt P(X=1)\\), prevalence và accuracy. Mỗi ô giữ cả tử số lẫn mẫu số. Các số liên quan đến nhãn được tính hồi cứu sau khi nhãn trưởng thành, chỉ để minh họa phép tính chứ không phải tín hiệu đã sẵn sàng trong thời gian thực.
 
 | Bảng | Đầu vào | Prevalence | Accuracy |
 |---|---|---|---|
@@ -108,13 +108,13 @@ Linh kẻ bảng tổng hợp tỷ lệ đầu vào $P(X=1)$, prevalence và acc
 | Concept | 10/40=1/4, Δ0 | 16/40=2/5, Δ+1/10 | 16/40=2/5, Δ−7/20 |
 | Label | 15/40=3/8, Δ+1/8 | 26/40=13/20, Δ+7/20 | 25/40=5/8, Δ−1/8 |
 
-Bảng cho thấy covariate shift làm tín hiệu đầu vào đổi ngay. Accuracy cũng giảm, nhưng mức giảm được giải thích trọn bằng thay đổi trọng số giữa hai tầng. Concept làm hiệu năng rơi nặng nhất trong khi đầu vào đứng yên tuyệt đối. Bộ theo dõi đầu vào riêng lẻ sẽ bỏ sót trường hợp này. Label không tách bằng cột đầu vào — cột đó cũng dịch chuyển như hệ quả — mà tách bằng cột nhãn, vì prevalence đổi trong khi $P(X\mid Y)$, sensitivity và specificity giữ nguyên. Cả ba biến thể đều làm accuracy giảm, nên riêng độ giảm chưa quyết định cách ứng phó. Trong bài toán nhị phân này, ba tỷ lệ cùng tổng mẫu đủ khôi phục bảng đếm. Cụ thể, nếu $N$ là tổng số hàng và $d$ là số hàng $(X=1,Y=1)$ thì
+Bảng cho thấy covariate shift làm tín hiệu đầu vào đổi ngay. Accuracy cũng giảm, nhưng mức giảm được giải thích trọn bằng thay đổi trọng số giữa hai tầng. Concept làm hiệu năng rơi nặng nhất trong khi đầu vào đứng yên tuyệt đối. Bộ theo dõi đầu vào riêng lẻ sẽ bỏ sót trường hợp này. Label không tách bằng cột đầu vào — cột đó cũng dịch chuyển như hệ quả — mà tách bằng cột nhãn, vì prevalence đổi trong khi \\(P(X\\mid Y)\\), sensitivity và specificity giữ nguyên. Cả ba biến thể đều làm accuracy giảm, nên riêng độ giảm chưa quyết định cách ứng phó. Trong bài toán nhị phân này, ba tỷ lệ cùng tổng mẫu đủ khôi phục bảng đếm. Cụ thể, nếu \\(\\kern0pt N\\) là tổng số hàng và \\(\\kern0pt d\\) là số hàng \\(\\kern0pt (X=1,Y=1)\\) thì
 
 $$
-d=\frac{N\cdot\mathrm{accuracy}-N+N\cdot P(X=1)+N\cdot P(Y=1)}{2}.
+d=\\frac{N\\cdot\\mathrm{accuracy}-N+N\\cdot P(X=1)+N\\cdot P(Y=1)}{2}.
 $$
 
-Từ $d$ và các tổng hàng, tổng cột suy ra ba ô còn lại. Với đầu vào nhiều chiều, ba chỉ số tổng hợp không xác định được các phân phối điều kiện. Khi đó cần kiểm tra sâu hơn theo tầng và tìm hiểu nguồn dữ liệu. Không ô nào mang ngưỡng. Đổi/không đổi là mô tả so với tham chiếu đóng băng trên số giả định.
+Từ \\(\\kern0pt d\\) và các tổng hàng, tổng cột suy ra ba ô còn lại. Với đầu vào nhiều chiều, ba chỉ số tổng hợp không xác định được các phân phối điều kiện. Khi đó cần kiểm tra sâu hơn theo tầng và tìm hiểu nguồn dữ liệu. Không ô nào mang ngưỡng. Đổi/không đổi là mô tả so với tham chiếu đóng băng trên số giả định.
 
 Tôi ghi giới hạn ngay dưới bảng. Ba biến thể chỉ đổi một yếu tố để giảng dạy. Khi nhiều yếu tố cùng đổi, ta gặp dịch chuyển phân phối (dataset shift) tổng quát và cần điều tra thay vì ghép máy móc với một mẫu có sẵn. Các loại drift có thể đồng xuất hiện và tổ hợp của chúng có thể ảnh hưởng ranh giới quyết định.
 
@@ -140,13 +140,13 @@ Mỗi nhóm có cách báo động nhầm riêng. Với đầu vào, cửa sổ 
 
 Mỗi tỷ lệ cần ghi tử số, mẫu số, số biến cố và kỳ đo. Tín hiệu đầu vào và tín hiệu cần nhãn phải được đọc trên hai đồng hồ riêng.
 
-Khi có báo động, bước đầu là điều tra. Ta cần xác định thành phần nào đổi trong $P(x)$, $P(y)$, $P(x\mid y)$ hay $P(y\mid x)$, cửa sổ nào bị ảnh hưởng, số đếm nào đứng sau tín hiệu, phiên bản nào tạo ra dự báo và dữ liệu đánh giá có tách khỏi dữ liệu dùng để huấn luyện và chọn mô hình hay không. Một chỉ số thay đổi không tự cho phép huấn luyện lại hoặc triển khai.
+Khi có báo động, bước đầu là điều tra. Ta cần xác định thành phần nào đổi trong \\(\\kern0pt P(x)\\), \\(\\kern0pt P(y)\\), \\(P(x\\mid y)\\) hay \\(P(y\\mid x)\\), cửa sổ nào bị ảnh hưởng, số đếm nào đứng sau tín hiệu, phiên bản nào tạo ra dự báo và dữ liệu đánh giá có tách khỏi dữ liệu dùng để huấn luyện và chọn mô hình hay không. Một chỉ số thay đổi không tự cho phép huấn luyện lại hoặc triển khai.
 
-Nếu đầu vào đổi nhưng $P(y\mid x)$ giữ nguyên sau khi nhãn trưởng thành, cần kiểm tra nguồn dữ liệu và chính sách đo. Phiên bản hiện hành vẫn được giữ dưới rà soát. Tín hiệu đầu vào hoặc accuracy 13/20 chưa đủ lý do để huấn luyện lại.
+Nếu đầu vào đổi nhưng \\(P(y\\mid x)\\) giữ nguyên sau khi nhãn trưởng thành, cần kiểm tra nguồn dữ liệu và chính sách đo. Phiên bản hiện hành vẫn được giữ dưới rà soát. Tín hiệu đầu vào hoặc accuracy 13/20 chưa đủ lý do để huấn luyện lại.
 
-Nếu prevalence đổi trong khi $P(x\mid y)$, sensitivity và specificity giữ nguyên, nhóm có thể xem xét hiệu chuẩn lại xác suất hoặc thay ngưỡng. Con số accuracy 5/8 chưa đủ để tự động làm việc đó. Mọi ứng viên vẫn cần chạy trong bóng và được đánh giá độc lập.
+Nếu prevalence đổi trong khi \\(P(x\\mid y)\\), sensitivity và specificity giữ nguyên, nhóm có thể xem xét hiệu chuẩn lại xác suất hoặc thay ngưỡng. Con số accuracy 5/8 chưa đủ để tự động làm việc đó. Mọi ứng viên vẫn cần chạy trong bóng và được đánh giá độc lập.
 
-Nếu $P(y\mid x)$ đổi, hiệu chuẩn hay đổi ngưỡng có thể là ứng viên, tùy mục tiêu và dữ liệu. Đổi ngưỡng không khôi phục quan hệ xác suất cũ, dù đôi lúc có thể khôi phục quyết định mong muốn. Huấn luyện lại hoặc quay lại phiên bản trước cũng là các phương án cần xem xét. Không thể chọn giữa chúng chỉ bằng tên loại drift hay độ giảm của một chỉ số.
+Nếu \\(P(y\\mid x)\\) đổi, hiệu chuẩn hay đổi ngưỡng có thể là ứng viên, tùy mục tiêu và dữ liệu. Đổi ngưỡng không khôi phục quan hệ xác suất cũ, dù đôi lúc có thể khôi phục quyết định mong muốn. Huấn luyện lại hoặc quay lại phiên bản trước cũng là các phương án cần xem xét. Không thể chọn giữa chúng chỉ bằng tên loại drift hay độ giảm của một chỉ số.
 
 Trong phép chạy **trong bóng**, ứng viên và phiên bản hiện hành chấm dữ liệu mới đã xác minh mà cả hai chưa dùng để huấn luyện. Đầu ra ứng viên được ghi theo ca nhưng không hiển thị. Trước khi đưa ứng viên vào sử dụng, cần so sánh kết quả trong bóng và đánh giá độc lập trên dữ liệu tách khỏi quá trình huấn luyện và chọn mô hình, theo đúng loại kết luận dự định đưa ra. Số liệu trong bóng không chứng minh phản ứng người dùng, sự phù hợp quy trình, hiệu quả hoặc kết cục vì đầu ra chưa được ai nhìn thấy.
 
