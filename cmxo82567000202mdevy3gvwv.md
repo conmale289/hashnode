@@ -20,40 +20,40 @@ Tôi gật đầu. Đây không phải dấu hiệu về báo cáo accuracy cũ 
 
 ## Khi số hàng giả làm đồng hồ
 
-Ta có thể bắt đầu với một đại lượng duy nhất. Gọi chuỗi đơn biến là các cặp thời điểm và giá trị $(t_i,x_i)$, sau khi đã xác định timestamp nào có ý nghĩa cho câu hỏi đang xét. Với nhiều đại lượng, ta nói đến chuỗi đa biến, nhưng từ “đa biến” chỉ nói rằng có nhiều kênh; nó không nói rằng tất cả các kênh có cùng số phép đo, cùng khoảng cách hay cùng timestamp. Đơn vị cũng thuộc về từng biến: một giá trị tính bằng beats/min không thể âm thầm dùng chung trục số với một giá trị tính bằng mmol/L.
+Ta có thể bắt đầu với một đại lượng duy nhất. Gọi chuỗi đơn biến là các cặp thời điểm và giá trị \\(\\relax (t\_i,x\_i)\\), sau khi đã xác định timestamp nào có ý nghĩa cho câu hỏi đang xét. Với nhiều đại lượng, ta nói đến chuỗi đa biến, nhưng từ “đa biến” chỉ nói rằng có nhiều kênh; nó không nói rằng tất cả các kênh có cùng số phép đo, cùng khoảng cách hay cùng timestamp. Đơn vị cũng thuộc về từng biến: một giá trị tính bằng beats/min không thể âm thầm dùng chung trục số với một giá trị tính bằng mmol/L.
 
 Trong bài tập của Minh, các nhãn `HR`, `beats/min` và các số 70, 80, 90 chỉ là ký hiệu giáo dục được tự đặt. Chúng không phải giá trị bệnh nhân, khoảng tham chiếu hay lịch đo của một bệnh viện. Giữ đúng ranh giới ấy giúp ta dùng ví dụ đủ cụ thể để tính toán mà không ngụ ý rằng đã biết điều gì về sinh lý thật.
 
 Minh viết cùng một dãy giá trị hai lần:
 
-| Chỉ số hàng $i$ | 0 | 1 | 2 | 3 |
+| Chỉ số hàng \\(\\relax i\\) | 0 | 1 | 2 | 3 |
 | --- | ---: | ---: | ---: | ---: |
-| Giá trị tự đặt $x_i$ (beats/min) | 70 | 80 | 90 | 80 |
-| Lịch đều $t_i$ (phút) | 0 | 10 | 20 | 30 |
-| Lịch không đều $t_i$ (phút) | 0 | 5 | 25 | 30 |
+| Giá trị tự đặt \\(\\relax x\_i\\) (beats/min) | 70 | 80 | 90 | 80 |
+| Lịch đều \\(\\relax t\_i\\) (phút) | 0 | 10 | 20 | 30 |
+| Lịch không đều \\(\\relax t\_i\\) (phút) | 0 | 5 | 25 | 30 |
 
-Ở hai dòng thời gian, cùng các giá trị và cùng phép trừ theo hàng tạo ra dãy $[10,10,-10]$. Nhưng các khoảng thời gian liền kề lại khác nhau. Với lịch đều, các gap là $[10,10,10]$ phút; với lịch kia, chúng là $[5,20,5]$. Nhìn riêng vào chỉ số hàng, ta không thể biết dãy thứ hai có một khoảng dài gấp bốn lần khoảng bên cạnh. Hình đầu giữ hai cách đọc ấy cạnh nhau: bên trái là thứ tự hàng, bên phải là trục phút. Các điểm vẫn là điểm rời rạc; hình không nối chúng thành một diễn biến liên tục.
+Ở hai dòng thời gian, cùng các giá trị và cùng phép trừ theo hàng tạo ra dãy \\(\\relax \[10,10,-10\]\\). Nhưng các khoảng thời gian liền kề lại khác nhau. Với lịch đều, các gap là \\(\\relax \[10,10,10\]\\) phút; với lịch kia, chúng là \\(\\relax \[5,20,5\]\\). Nhìn riêng vào chỉ số hàng, ta không thể biết dãy thứ hai có một khoảng dài gấp bốn lần khoảng bên cạnh. Hình đầu giữ hai cách đọc ấy cạnh nhau: bên trái là thứ tự hàng, bên phải là trục phút. Các điểm vẫn là điểm rời rạc; hình không nối chúng thành một diễn biến liên tục.
 
 ![Hai panel cùng dải HR 65–95 beats/min. Panel trái đặt bốn điểm theo chỉ số hàng 0–3 nên cách đều. Panel phải đặt hai bộ giá trị trên trục 0–40 phút: lịch đều xanh ở 0,10,20,30; lịch không đều cam ở 0,5,25,30. Không có đường nối giữa các điểm.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/5ef5edd9-65d4-4768-ae13-e51ed80ae07e.png)
 
 *Cùng bốn giá trị HR tự đặt, (70, 80, 90, 80) beats/min, tạo hai lịch: đều tại phút 0, 10, 20, 30 và không đều tại phút 0, 5, 25, 30. Trục số thứ tự làm hai lịch trông cách đều; trục phút giữ các khoảng 5/20/5 nhìn thấy được. Hình vẽ điểm quan sát rời rạc, không nối chúng thành quỹ đạo.*
 
 
-Nếu các thời điểm đã sắp thứ tự là $t_1,\ldots,t_n$, khoảng cách giữa hai quan sát liền nhau được định nghĩa là
+Nếu các thời điểm đã sắp thứ tự là \\(t\_1,\\ldots,t\_n\\), khoảng cách giữa hai quan sát liền nhau được định nghĩa là
 
 $$
-\Delta t_i=t_i-t_{i-1}, \qquad i=2,\ldots,n.
+\\Delta t\_i=t\_i-t\_{i-1}, \\qquad i=2,\\ldots,n.
 $$
 
-Với dữ liệu thời gian hợp lệ trong ví dụ, ta cần $t_i>t_{i-1}$ để gap dương; timestamp trùng đòi hỏi một quy tắc xử lý va chạm, còn thứ tự giảm thường cho thấy đầu vào chưa được sắp theo clock đã chọn. Không nên chia cho một khoảng bằng không hoặc lặng lẽ gộp hai bản ghi có cùng khóa. Đây là điều kiện của phép tính, chưa phải quy tắc xử lý cho một nguồn dữ liệu cụ thể.
+Với dữ liệu thời gian hợp lệ trong ví dụ, ta cần \\(\\relax t\_i>t\_{i-1}\\) để gap dương; timestamp trùng đòi hỏi một quy tắc xử lý va chạm, còn thứ tự giảm thường cho thấy đầu vào chưa được sắp theo clock đã chọn. Không nên chia cho một khoảng bằng không hoặc lặng lẽ gộp hai bản ghi có cùng khóa. Đây là điều kiện của phép tính, chưa phải quy tắc xử lý cho một nguồn dữ liệu cụ thể.
 
-Một chuỗi được lấy mẫu đều nếu khoảng cách cố định $\Delta$ lặp lại theo thời gian, có thể viết $t_i=t_0+i\Delta$ khi bắt đầu đánh số từ 0. Khi đó ta định nghĩa tần số lấy mẫu
+Một chuỗi được lấy mẫu đều nếu khoảng cách cố định \\(\\Delta\\) lặp lại theo thời gian, có thể viết \\(t\_i=t\_0+i\\Delta\\) khi bắt đầu đánh số từ 0. Khi đó ta định nghĩa tần số lấy mẫu
 
 $$
-f_s=\frac{1}{\Delta}.
+f\_s=\\frac{1}{\\Delta}.
 $$
 
-Nếu $\Delta$ tính bằng phút, $f_s$ có đơn vị phút nghịch đảo; nếu dùng giây thì đơn vị là giây nghịch đảo. Nó không phải một con số trần tách khỏi đơn vị thời gian. Với lịch đều trong bảng, $\Delta=10$ phút nên $f_s=1/10$ mỗi phút. Với lịch có gap 5, 20, 5 phút, không có một $\Delta$ duy nhất mô tả mọi khoảng; gán cho nó một tần số lấy mẫu đều chính xác sẽ xóa mất thông tin không đều mà ta vừa giữ lại.
+Nếu \\(\\Delta\\) tính bằng phút, \\(\\relax f\_s\\) có đơn vị phút nghịch đảo; nếu dùng giây thì đơn vị là giây nghịch đảo. Nó không phải một con số trần tách khỏi đơn vị thời gian. Với lịch đều trong bảng, \\(\\Delta=10\\) phút nên \\(\\relax f\_s=1/10\\) mỗi phút. Với lịch có gap 5, 20, 5 phút, không có một \\(\\Delta\\) duy nhất mô tả mọi khoảng; gán cho nó một tần số lấy mẫu đều chính xác sẽ xóa mất thông tin không đều mà ta vừa giữ lại.
 
 Linh bước qua cạnh bàn, nhìn vào cách tôi ghi chữ “tốc độ”.
 
@@ -62,26 +62,26 @@ Linh bước qua cạnh bàn, nhìn vào cách tôi ghi chữ “tốc độ”.
 Đó là câu hỏi quan trọng. Tên gọi “tốc độ” thường che giấu một quy ước đếm. Nếu chỉ muốn tốc độ trên span giữa hai điểm đầu và cuối, với ít nhất hai quan sát, ta có thể định nghĩa
 
 $$
-r_{\mathrm{span}}=\frac{n-1}{t_n-t_1}.
+r\_{\\mathrm{span}}=\\frac{n-1}{t\_n-t\_1}.
 $$
 
 Tử số là số khoảng giữa các mốc, không phải số mốc. Một đại lượng khác có thể là số điểm thuộc một cửa sổ đã khai báo chia cho độ dài cửa sổ:
 
 $$
-r_{[a,b]}=\frac{\#\{i:a\le t_i\le b\}}{b-a},\qquad b>a.
+r\_{\[a,b\]}=\\frac{\\#\\{i:a\\le t\_i\\le b\\}}{b-a},\\qquad b>a.
 $$
 
-Ở đây ví dụ dùng hai đầu mút đóng để đếm điểm, nhưng mẫu số vẫn là độ dài $b-a$. Nếu khoảng được định nghĩa theo quy ước nửa mở, tập điểm đếm có thể khác. Các đại lượng này là định nghĩa với mẫu số và quy tắc endpoint được nói rõ, không phải một “tốc độ thực” duy nhất do dãy tự khai báo.
+Ở đây ví dụ dùng hai đầu mút đóng để đếm điểm, nhưng mẫu số vẫn là độ dài \\(\\relax b-a\\). Nếu khoảng được định nghĩa theo quy ước nửa mở, tập điểm đếm có thể khác. Các đại lượng này là định nghĩa với mẫu số và quy tắc endpoint được nói rõ, không phải một “tốc độ thực” duy nhất do dãy tự khai báo.
 
-Trên lịch đều từ phút 0 đến phút 30, ba gap cho $r_{\mathrm{span}}=3/30=1/10$ mỗi phút. Nếu đếm cả bốn điểm trong cửa sổ ngoài $[0,40]$, ta cũng được $4/40=1/10$ mỗi phút. Hai con số trùng nhau do lựa chọn cụ thể. Đổi cửa sổ ngoài thành $[0,30]$, vẫn đếm cả hai đầu, thì $r_{[0,30]}=4/30=2/15$, trong khi span rate vẫn là $3/30=1/10$. Kết quả bằng nhau ở một cửa sổ không biến hai công thức thành một. Chỉ số hàng không có đơn vị thời gian nên không thể tự nói rằng ba bước tương ứng ba phút hay ba giờ.
+Trên lịch đều từ phút 0 đến phút 30, ba gap cho \\(r\_{\\mathrm{span}}=3/30=1/10\\) mỗi phút. Nếu đếm cả bốn điểm trong cửa sổ ngoài \\(\\relax \[0,40\]\\), ta cũng được \\(\\relax 4/40=1/10\\) mỗi phút. Hai con số trùng nhau do lựa chọn cụ thể. Đổi cửa sổ ngoài thành \\(\\relax \[0,30\]\\), vẫn đếm cả hai đầu, thì \\(\\relax r\_{\[0,30\]}=4/30=2/15\\), trong khi span rate vẫn là \\(\\relax 3/30=1/10\\). Kết quả bằng nhau ở một cửa sổ không biến hai công thức thành một. Chỉ số hàng không có đơn vị thời gian nên không thể tự nói rằng ba bước tương ứng ba phút hay ba giờ.
 
-Tôi trở lại phép tính ban đầu. Sai phân theo hàng $x_i-x_{i-1}$ nói mức thay đổi giữa hai giá trị; nó chưa nói thời gian đã trôi qua. Nếu muốn tính một secant giữa hai endpoint quan sát, ta chia cho gap:
+Tôi trở lại phép tính ban đầu. Sai phân theo hàng \\(\\relax x\_i-x\_{i-1}\\) nói mức thay đổi giữa hai giá trị; nó chưa nói thời gian đã trôi qua. Nếu muốn tính một secant giữa hai endpoint quan sát, ta chia cho gap:
 
 $$
-s_i=\frac{x_i-x_{i-1}}{t_i-t_{i-1}}.
+s\_i=\\frac{x\_i-x\_{i-1}}{t\_i-t\_{i-1}}.
 $$
 
-Với HR tự đặt và gap tính bằng phút, đơn vị của $s_i$ là $(\mathrm{beats/min})/\mathrm{min}$. Trên lịch đều, ba secant lần lượt là $[1,1,-1]$ theo đơn vị ấy; trên lịch không đều, chúng là $[2,1/2,-2]$. Phép chia này mô tả độ dốc trung bình giữa hai đầu mút, không đo đạo hàm tức thời, không tái dựng đường ở giữa, và không được gọi là tốc độ sinh lý đã quan sát.
+Với HR tự đặt và gap tính bằng phút, đơn vị của \\(\\relax s\_i\\) là \\((\\mathrm{beats/min})/\\mathrm{min}\\). Trên lịch đều, ba secant lần lượt là \\(\\relax \[1,1,-1\]\\) theo đơn vị ấy; trên lịch không đều, chúng là \\(\\relax \[2,1/2,-2\]\\). Phép chia này mô tả độ dốc trung bình giữa hai đầu mút, không đo đạo hàm tức thời, không tái dựng đường ở giữa, và không được gọi là tốc độ sinh lý đã quan sát.
 
 Đó là lý do biểu diễn theo hàng không đủ: nó giữ thứ tự, nhưng không thời lượng nếu thiếu timestamp hoặc quy tắc suy ra. Mảng `[70, 80, 90, 80]` không cho biết clock, đơn vị, nguồn hay trạng thái đo. “Mỗi bước” có thể là chỉ số hoặc khoảng thật; tên `time_series` không bổ sung thông tin ấy.
 
@@ -93,7 +93,7 @@ Huy kéo bản trace của buổi trước lại gần và dùng bút khoanh ba 
 
 Trong các hệ thống dữ liệu lâm sàng, một quan sát, một báo cáo kết quả và thời điểm hệ thống thực sự có thể truy cập phiên bản ấy có thể mang những ý nghĩa thời gian khác nhau. Phạm vi các khái niệm được ghi nhận trong tài liệu đã đọc không xác nhận rằng một timestamp địa phương cụ thể tương ứng hoàn hảo với từng nghĩa đó. Vì thế, ví dụ này dùng ba trường riêng làm provenance; nó không định nghĩa schema chuẩn và cũng không khẳng định đã xác minh clock của PROMETHEUS.
 
-Hãy mô tả mỗi sự kiện bằng ít nhất một mã biến, một timestamp theo clock đã khai báo, một giá trị và đơn vị. Với biến $j$, ký hiệu các bản ghi là $(t_{ij},x_{ij},u_j)$. Chỉ số $j$ chọn kênh; $i$ đếm các sự kiện của riêng kênh đó. Khi nhiều biến có lịch riêng, $n_j$ có thể khác nhau. Muốn so sánh hai bản ghi theo thời điểm, cần so timestamp của chúng, chứ không thể kết luận chúng đồng thời chỉ vì cùng đứng ở hàng 2 trong hai danh sách.
+Hãy mô tả mỗi sự kiện bằng ít nhất một mã biến, một timestamp theo clock đã khai báo, một giá trị và đơn vị. Với biến \\(\\relax j\\), ký hiệu các bản ghi là \\(\\relax (t\_{ij},x\_{ij},u\_j)\\). Chỉ số \\(\\relax j\\) chọn kênh; \\(\\relax i\\) đếm các sự kiện của riêng kênh đó. Khi nhiều biến có lịch riêng, \\(\\relax n\_j\\) có thể khác nhau. Muốn so sánh hai bản ghi theo thời điểm, cần so timestamp của chúng, chứ không thể kết luận chúng đồng thời chỉ vì cùng đứng ở hàng 2 trong hai danh sách.
 
 Minh đưa một ví dụ tổng hợp khác lên bảng. Bốn sự kiện HR có thời điểm hiệu lực ở phút 0, 5, 25, 30; hai sự kiện của một kênh lab minh họa có thời điểm 2 và 18. Nhãn HR dùng beats/min, còn lab dùng mmol/L. Để giữ provenance, từng sự kiện trong ví dụ cũng có issued time và available time riêng. Các số, nhãn và clock đều được dựng để dạy về cấu trúc; chúng không phải đơn vị hoặc cadence đã được kiểm chứng trong một hệ thống bệnh viện.
 
@@ -108,23 +108,23 @@ Một biểu diễn là danh sách sự kiện:
 | L2 | lab | 18 | 6 mmol/L | 24 | 28 |
 | HR4 | HR | 30 | 80 beats/min | 31 | 32 |
 
-Danh sách này không buộc hai kênh phải chung nhịp lấy mẫu. Nếu cần bảng chữ nhật, có thể tạo trục $\tau_1<\cdots<\tau_T$ từ hợp timestamp đã chọn rồi quy định cách đặt biến vào hàng/cột. Ví dụ lấy hợp đã sắp xếp của thời điểm hiệu lực: $[0,2,5,18,25,30]$, tạo matrix $T\times p=6\times2$. Cột có chung trục thời gian nhưng đơn vị HR và lab vẫn khác nhau.
+Danh sách này không buộc hai kênh phải chung nhịp lấy mẫu. Nếu cần bảng chữ nhật, có thể tạo trục \\(\\tau\_1<\\cdots<\\tau\_T\\) từ hợp timestamp đã chọn rồi quy định cách đặt biến vào hàng/cột. Ví dụ lấy hợp đã sắp xếp của thời điểm hiệu lực: \\(\\relax \[0,2,5,18,25,30\]\\), tạo matrix \\(T\\times p=6\\times2\\). Cột có chung trục thời gian nhưng đơn vị HR và lab vẫn khác nhau.
 
-Tại một hàng $\tau_k$, một biến có thể được đo đúng ở thời điểm ấy, hoặc không có sự kiện tương ứng. Vì thế, ô không quan sát không nên tự động mang số 0. Có thể biểu diễn mặt nạ quan sát $M$ bằng 1 nếu có phép đo gốc đúng thời điểm, bằng 0 nếu không. Một lược đồ rõ ràng giữ giá trị vắng mặt riêng với số 0:
+Tại một hàng \\(\\tau\_k\\), một biến có thể được đo đúng ở thời điểm ấy, hoặc không có sự kiện tương ứng. Vì thế, ô không quan sát không nên tự động mang số 0. Có thể biểu diễn mặt nạ quan sát \\(\\relax M\\) bằng 1 nếu có phép đo gốc đúng thời điểm, bằng 0 nếu không. Một lược đồ rõ ràng giữ giá trị vắng mặt riêng với số 0:
 
 $$
-X_{kj}=
-\begin{cases}
-x_{ij},& t_{ij}=\tau_k,\\
-\bot,& \text{không có phép đo đúng thời điểm},
-\end{cases}
-\qquad
-M_{kj}=\mathbf{1}\{\exists i:t_{ij}=\tau_k\}.
+X\_{kj}=
+\\begin{cases}
+x\_{ij},& t\_{ij}=\\tau\_k,\\\\
+\\bot,& \\text{không có phép đo đúng thời điểm},
+\\end{cases}
+\\qquad
+M\_{kj}=\\mathbf{1}\\{\\exists i:t\_{ij}=\\tau\_k\\}.
 $$
 
-Ở đây $\bot$ là ký hiệu “không có quan sát đúng tại ô”, còn $M_{kj}$ chỉ ghi nhận sự có mặt của quan sát. Với $p$ biến, $X$ có dạng $T\times p$ nhưng các giá trị thuộc đơn vị riêng theo cột; nếu phải lưu trong một tensor số học thuần, hệ thống cần một quy ước mã hóa giá trị vắng mặt mà không nhầm nó với dữ liệu số. Mặt nạ vẫn là một mảng cùng hình dạng, có phần tử 0 hoặc 1. Các ký hiệu này là một lược đồ bài học, không phải lựa chọn feature hay alignment cho PC001.
+Ở đây \\(\\bot\\) là ký hiệu “không có quan sát đúng tại ô”, còn \\(\\relax M\_{kj}\\) chỉ ghi nhận sự có mặt của quan sát. Với \\(\\relax p\\) biến, \\(\\relax X\\) có dạng \\(T\\times p\\) nhưng các giá trị thuộc đơn vị riêng theo cột; nếu phải lưu trong một tensor số học thuần, hệ thống cần một quy ước mã hóa giá trị vắng mặt mà không nhầm nó với dữ liệu số. Mặt nạ vẫn là một mảng cùng hình dạng, có phần tử 0 hoặc 1. Các ký hiệu này là một lược đồ bài học, không phải lựa chọn feature hay alignment cho PC001.
 
-Linh và tôi cùng xếp sự kiện theo vị trí trong hai danh sách: HR1 đi với L1, HR2 với L2. Những cặp ấy có thời điểm hiệu lực lần lượt $(0,2)$ và $(5,18)$ phút. Cùng vị trí không có nghĩa cùng thời điểm. Nếu ta dựng ma trận bằng cách ghép “đo thứ nhất với đo thứ nhất”, hình chữ nhật có thể khiến người đọc tưởng phép đo xảy ra đồng bộ trong khi nguồn chỉ cho thấy các mốc khác nhau. Bất kỳ ma trận chung nào vì thế cần công bố quy tắc tạo hàng, clock, thứ tự cột, xử lý trùng thời điểm và trạng thái từng ô.
+Linh và tôi cùng xếp sự kiện theo vị trí trong hai danh sách: HR1 đi với L1, HR2 với L2. Những cặp ấy có thời điểm hiệu lực lần lượt \\(\\relax (0,2)\\) và \\(\\relax (5,18)\\) phút. Cùng vị trí không có nghĩa cùng thời điểm. Nếu ta dựng ma trận bằng cách ghép “đo thứ nhất với đo thứ nhất”, hình chữ nhật có thể khiến người đọc tưởng phép đo xảy ra đồng bộ trong khi nguồn chỉ cho thấy các mốc khác nhau. Bất kỳ ma trận chung nào vì thế cần công bố quy tắc tạo hàng, clock, thứ tự cột, xử lý trùng thời điểm và trạng thái từng ô.
 
 ![Hai lane sự kiện HR và lab có trục chung 0–40 phút; vòng tròn là effective, hình vuông outline là issued, hình vuông đặc là available, tại các tọa độ riêng. Bóng vàng đánh dấu (5,25). Bảng sáu hàng union time hiển thị HR/lab exact value, mask, display value và elapsed minutes; nó phân biệt null, quan sát mới và giá trị carry. Có 4/6 quan sát HR, 2/6 lab, 5 ô carry và một ô lab trước lần quan sát đầu tiên.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/9531c720-beb6-487d-9a19-827d26879d63.png)
 
@@ -144,13 +144,13 @@ Chúng không thể thay thế nhau. Số 0 có thể là phép đo; ô vắng m
 
 Ngay cả khi ta lưu sự kiện theo thời gian hiệu lực, dữ liệu ấy chưa chắc đã sẵn sàng cho một quyết định trực tuyến. Quy tắc carry trong hình tra sự kiện mới nhất có effective time không muộn hơn hàng và dùng nó để minh họa. Nó cố tình không xét issued/available time. Vì thế đây là dựng hình hồi cứu, không phải “giá trị có thể biết được ở thời điểm dự báo”. Để tái dựng dữ liệu tại một thời điểm đã chọn, ta phải kiểm tra clock khả dụng phù hợp và lineage của từng phiên bản theo câu hỏi đã định nghĩa. Chỉ đồng bộ hóa trục thời gian không đủ để xác định dữ liệu đã khả dụng hay chưa.
 
-Trong code của ví dụ, $E$ là số sự kiện, $V$ số biến và $T$ số timestamp hàng chung. Dò sự kiện trùng bằng set/dict dựa trên cặp biến–thời điểm; sau đó sắp hợp timestamp, mất $O(E\log E)$. Implementation minh họa duyệt input để chia sự kiện theo từng biến, tốn $O(VE)$, rồi với mỗi hàng và mỗi biến quét danh sách của biến để tìm sự kiện gần nhất trước hoặc tại hàng. Tổng bước dựng ma trận là $O(TE)$ trong code này. Không có chỉ mục thời gian hoặc thuật toán tối ưu được tuyên bố; đây là phân tích thao tác cụ thể trên chương trình đã đọc, không phải benchmark, độ phức tạp của mọi cách dựng ma trận, hay lời hứa về tốc độ production.
+Trong code của ví dụ, \\(\\relax E\\) là số sự kiện, \\(\\relax V\\) số biến và \\(\\relax T\\) số timestamp hàng chung. Dò sự kiện trùng bằng set/dict dựa trên cặp biến–thời điểm; sau đó sắp hợp timestamp, mất \\(O(E\\log E)\\). Implementation minh họa duyệt input để chia sự kiện theo từng biến, tốn \\(\\relax O(VE)\\), rồi với mỗi hàng và mỗi biến quét danh sách của biến để tìm sự kiện gần nhất trước hoặc tại hàng. Tổng bước dựng ma trận là \\(\\relax O(TE)\\) trong code này. Không có chỉ mục thời gian hoặc thuật toán tối ưu được tuyên bố; đây là phân tích thao tác cụ thể trên chương trình đã đọc, không phải benchmark, độ phức tạp của mọi cách dựng ma trận, hay lời hứa về tốc độ production.
 
 Một thiết kế có thể giữ danh sách sự kiện gốc làm dữ liệu chính, rồi sinh bảng chữ nhật theo nhu cầu. Danh sách giữ lại thời điểm và thông tin truy xuất nguồn gốc của từng sự kiện. Ma trận thuận tiện cho thuật toán cần tensor. Tuy nhiên, việc tạo lưới, chia khoảng, gộp bản ghi trùng, mang giá trị cũ sang hàng sau hay xử lý ô trống đều đưa thêm giả định và cần được ghi lại. Với schema chưa xác nhận, nhóm chưa chọn cách nào cho PC001.
 
 ## Khoảng trống giữa hai phép đo
 
-Minh dùng bút đen chấm hai điểm ở $(0,70)$ và $(30,80)$, rồi nối chúng bằng một đường thẳng.
+Minh dùng bút đen chấm hai điểm ở \\(\\relax (0,70)\\) và \\(\\relax (30,80)\\), rồi nối chúng bằng một đường thẳng.
 
 — Đường này nhìn hợp lý.
 
@@ -159,9 +159,9 @@ Minh dùng bút đen chấm hai điểm ở $(0,70)$ và $(30,80)$, rồi nối 
 Ta có thể viết hai đường giả định:
 
 $$
-z_A(t)=70+\frac{t}{3},
-\qquad
-z_B(t)=70+\frac{t}{3}+12\frac{t}{30}\left(1-\frac{t}{30}\right).
+z\_A(t)=70+\\frac{t}{3},
+\\qquad
+z\_B(t)=70+\\frac{t}{3}+12\\frac{t}{30}\\left(1-\\frac{t}{30}\\right).
 $$
 
 Các công thức áp dụng trên đoạn từ 0 đến 30 phút trong bài tập. Cả hai bằng 70 tại đầu đoạn và 80 tại cuối đoạn. Ở phút 15, đường A cho 75 còn đường B cho 78. Nếu chỉ có hai endpoint, không có quan sát nào trong ví dụ quyết định đường nào nằm giữa. Nét đứt trong hình nhắc rằng đây là hai path được gán để minh họa, không phải quỹ đạo sinh lý đo được, khoảng tin cậy hay nội suy đã xác minh.
@@ -174,12 +174,12 @@ Các công thức áp dụng trên đoạn từ 0 đến 30 phút trong bài t�
 Ta có thể mô tả rất đơn giản một phép đo giả định:
 
 $$
-x_i=z(t_i)+\varepsilon_i.
+x\_i=z(t\_i)+\\varepsilon\_i.
 $$
 
-Trong ký hiệu này, $x_i$ là giá trị quan sát, $z(t_i)$ là thành phần nền ta giả định tại thời điểm đó, và $\varepsilon_i$ là phần dư quan sát so với thành phần ấy. Ba đại lượng phải cùng đơn vị. Công thức chỉ tách hai phần theo một giả định bài học; nó không nói rằng dữ liệu y tế thực sự tuân theo luật cộng này, cũng không chỉ định một phân phối nhiễu.
+Trong ký hiệu này, \\(\\relax x\_i\\) là giá trị quan sát, \\(\\relax z(t\_i)\\) là thành phần nền ta giả định tại thời điểm đó, và \\(\\varepsilon\_i\\) là phần dư quan sát so với thành phần ấy. Ba đại lượng phải cùng đơn vị. Công thức chỉ tách hai phần theo một giả định bài học; nó không nói rằng dữ liệu y tế thực sự tuân theo luật cộng này, cũng không chỉ định một phân phối nhiễu.
 
-Ngay cả với đúng hai giá trị quan sát 70 và 80, có thể gán phần nền $(70,80)$ và phần dư $(0,0)$; cũng có thể gán phần nền $(68,78)$ cùng phần dư $(2,2)$. Cả hai cách cộng đều tái tạo cùng endpoints. Nếu không có thêm dữ liệu và assumptions, quan sát không tự xác định duy nhất phần nào là nền, phần nào là nhiễu, hoặc path giữa các lần đo. Ta không suy ra Gaussianity, independence, stationarity, độ chính xác của thiết bị, sai số xét nghiệm hay nguyên nhân sinh lý từ bài tập này.
+Ngay cả với đúng hai giá trị quan sát 70 và 80, có thể gán phần nền \\(\\relax (70,80)\\) và phần dư \\(\\relax (0,0)\\); cũng có thể gán phần nền \\(\\relax (68,78)\\) cùng phần dư \\(\\relax (2,2)\\). Cả hai cách cộng đều tái tạo cùng endpoints. Nếu không có thêm dữ liệu và assumptions, quan sát không tự xác định duy nhất phần nào là nền, phần nào là nhiễu, hoặc path giữa các lần đo. Ta không suy ra Gaussianity, independence, stationarity, độ chính xác của thiết bị, sai số xét nghiệm hay nguyên nhân sinh lý từ bài tập này.
 
 Lan đã nghe chúng tôi bàn về những con số tự đặt. Cô chỉ vào hình:
 
