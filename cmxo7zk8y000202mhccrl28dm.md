@@ -84,16 +84,16 @@ Tôi viết thêm vào cuối worksheet: **model-ready time phải được đ�
 
 Ở đây, version 2 có giá trị tùy ý `6.8`. Mọi ID, giá trị, timestamp và bước pipeline đều là dữ liệu tổng hợp để giải thích thuật toán. Tên các lane là nhãn khái niệm của ví dụ. Không được đọc `effective_time` hay `issued_time` ở đây thành một mapping FHIR cụ thể.
 
-Để nói chính xác hơn về “biết được”, ta cần định nghĩa một cutoff $t$: thời điểm dự báo mà ta muốn tái dựng. Với công thức dưới đây, chỉ xét trường hợp feature hồi cứu có thời điểm sự kiện dạng điểm: gọi $e_r$ là thời điểm đơn mà record $r$ mô tả; gọi $a_{\text{model}}(r)$ là lúc phiên bản đã hoàn tất, xác nhận và thực sự khả dụng trên đường phục vụ model; gọi $v_r$ là định danh phiên bản. Nếu effective time của record là một khoảng $[s_r,u_r]$, bất đẳng thức điểm bên dưới không quyết định khoảng đó có đủ điều kiện hay không. Trước khi tính eligibility, phải chọn quy tắc riêng cho feature ấy, chẳng hạn khoảng phải nằm trọn trong cửa sổ hay chỉ cần giao với cửa sổ; lựa chọn này phụ thuộc định nghĩa feature. Nếu cửa sổ quan sát dài $W$, quy tắc ứng viên cho trường hợp thời điểm dạng điểm có thể viết:
+Để nói chính xác hơn về “biết được”, ta cần định nghĩa một cutoff \\(\\relax t\\): thời điểm dự báo mà ta muốn tái dựng. Với công thức dưới đây, chỉ xét trường hợp feature hồi cứu có thời điểm sự kiện dạng điểm: gọi \\(\\relax e\_r\\) là thời điểm đơn mà record \\(\\relax r\\) mô tả; gọi \\(a\_{\\text{model}}(r)\\) là lúc phiên bản đã hoàn tất, xác nhận và thực sự khả dụng trên đường phục vụ model; gọi \\(\\relax v\_r\\) là định danh phiên bản. Nếu effective time của record là một khoảng \\(\\relax \[s\_r,u\_r\]\\), bất đẳng thức điểm bên dưới không quyết định khoảng đó có đủ điều kiện hay không. Trước khi tính eligibility, phải chọn quy tắc riêng cho feature ấy, chẳng hạn khoảng phải nằm trọn trong cửa sổ hay chỉ cần giao với cửa sổ; lựa chọn này phụ thuộc định nghĩa feature. Nếu cửa sổ quan sát dài \\(\\relax W\\), quy tắc ứng viên cho trường hợp thời điểm dạng điểm có thể viết:
 
 $$
-I_{\text{eligible}}(r,t) =
-I(t-W \le e_r \le t)
-\times I(a_{\text{model}}(r) \le t)
-\times I(r \text{ là phiên bản mới nhất đã khả dụng tại } t).
+I\_{\\text{eligible}}(r,t) =
+I(t-W \\le e\_r \\le t)
+\\times I(a\_{\\text{model}}(r) \\le t)
+\\times I(r \\text{ là phiên bản mới nhất đã khả dụng tại } t).
 $$
 
-Ở đây, $I(\cdot)$ bằng 1 khi điều kiện bên trong đúng và bằng 0 khi sai. Tích ba điều kiện chỉ bằng 1 nếu thời điểm dạng điểm nằm trong cửa sổ phù hợp, feature đã sẵn sàng không muộn hơn cutoff, và phiên bản được chọn là phiên bản mới nhất mà model có thể biết tại cutoff ấy. Với effective time dạng khoảng, phải thay điều kiện cửa sổ bằng predicate chứa đựng hoặc giao nhau đã được định nghĩa cho feature cụ thể; công thức điểm này không chọn thay ta. Điều kiện availability và phiên bản vẫn cần được áp dụng cho cutoff đó. Quy tắc ở đây chỉ dành cho feature quan sát hồi cứu, không phải định nghĩa đầy đủ mọi loại input.
+Ở đây, \\(I(\\cdot)\\) bằng 1 khi điều kiện bên trong đúng và bằng 0 khi sai. Tích ba điều kiện chỉ bằng 1 nếu thời điểm dạng điểm nằm trong cửa sổ phù hợp, feature đã sẵn sàng không muộn hơn cutoff, và phiên bản được chọn là phiên bản mới nhất mà model có thể biết tại cutoff ấy. Với effective time dạng khoảng, phải thay điều kiện cửa sổ bằng predicate chứa đựng hoặc giao nhau đã được định nghĩa cho feature cụ thể; công thức điểm này không chọn thay ta. Điều kiện availability và phiên bản vẫn cần được áp dụng cho cutoff đó. Quy tắc ở đây chỉ dành cho feature quan sát hồi cứu, không phải định nghĩa đầy đủ mọi loại input.
 
 Trong ví dụ tuần tự này, nhóm **định nghĩa** model-ready time bằng cực đại của source-issued, ingestion và feature-processing completion. Với version 1, các mốc đó là 09:42, 09:51 và 10:05, nên kết quả định nghĩa là 10:05. Với version 2, chúng là 11:36, 11:40 và 11:45, nên kết quả là 11:45. Chữ “định nghĩa” ở đây rất quan trọng: nó là quy tắc đã cài trong ví dụ này, không phải một trường có sẵn trong FHIR R4 hay một kết luận đã được xác minh trong hệ thống thực.
 
