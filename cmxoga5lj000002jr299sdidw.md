@@ -27,8 +27,7 @@ Tôi viết hai dòng:
 
 Hai câu nhìn gần nhau trên màn hình, nhưng chúng không phải một câu. **(Nguồn 72; 74)**
 
-
-![Ba biểu đồ. Reliability diagram: điểm thô nằm xa đường chéo vì tự tin quá mức, điểm sau Platt và isotonic bám đường chéo hơn. Histogram: điểm thô dồn vào hai đầu. ECE giảm từ khoảng 0.139 xuống khoảng 0.012 sau Platt trong khi AUC gần như không đổi.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/5c538ed4-74c2-4c81-855b-4afb8eee2c11.png)
+![Ba biểu đồ. Reliability diagram: điểm thô nằm xa đường chéo vì tự tin quá mức, điểm sau Platt và isotonic bám đường chéo hơn. Histogram: điểm thô dồn vào hai đầu. ECE giảm từ khoảng 0.139 xuống khoảng 0.012 sau Platt trong khi AUC gần như không đổi.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/5c538ed4-74c2-4c81-855b-4afb8eee2c11.png align="center")
 
 *Hình 9. Điểm thô tự tin quá mức (ECE ≈ 0.139); Platt và isotonic học trên tập hiệu chỉnh rồi đánh giá trên tập test tách biệt (ECE ≈ 0.012 và 0.015). Dữ liệu tổng hợp; kích thước chấm tỉ lệ số hàng trong bin.*
 
@@ -61,7 +60,7 @@ Minh hỏi: “Chia bao nhiêu bins?”
 Để thấy vấn đề, chúng tôi dùng một bảng **synthetic/illustrative** nhỏ, không phải ASCLEPIUS:
 
 | Bin | Số dòng | Mean prediction | Observed frequency |
-|---|---:|---:|---:|
+| --- | --: | --: | --: |
 | 0.0–0.2 | 10 | 0.10 | 0.30 |
 | 0.4–0.6 | 12 | 0.54 | 0.50 |
 | 0.8–1.0 | 8 | 0.94 | 0.625 |
@@ -92,7 +91,7 @@ Reliability đo độ lệch giữa prediction trung bình và frequency trung b
 
 Linh cầm bút. “Đừng gọi mọi dòng trong decomposition là một định nghĩa duy nhất. Ta phải ghi convention.”
 
-Trong fixture local, convention được khóa rõ: năm equal-width bins trên [0,1];
+Trong fixture local, convention được khóa rõ: năm equal-width bins trên \[0,1\];
 
 $$Reliability=\sum_b\frac{n_b}{N}(\bar p_b-\bar y_b)^2,$$
 
@@ -107,7 +106,7 @@ $$Uncertainty=\bar y(1-\bar y).$$
 Để không nhầm công thức với kết quả lâm sàng, hãy lấy bốn dòng **synthetic**:
 
 | i | $p_i$ | $y_i$ | $(p_i-y_i)^2$ |
-|---:|---:|---:|---:|
+| --: | --: | --: | --: |
 | 1 | 0.20 | 0 | 0.04 |
 | 2 | 0.30 | 1 | 0.49 |
 | 3 | 0.70 | 1 | 0.09 |
@@ -205,18 +204,12 @@ Tôi đóng bảng comparison. Hai model vẫn có thể xếp gần cùng thứ
 
 Đó là câu hỏi của phần tiếp theo. Không phải câu hỏi model nào thắng, mà là một con người có thể chịu được hành động nào, với bằng chứng nào, và hệ thống phải dừng ở đâu.
 
-## Phòng thí nghiệm nhỏ: hiệu chỉnh một điểm số quá tự tin
-
-Trong `labs/l03_calibration`, một điểm số tổng hợp có xếp hạng khá (AUC 0,748) nhưng quá tự tin: trên 3.000 hàng kiểm tra, các dự đoán dồn chủ yếu về đầu thấp (bin thấp nhất có 1.702 trong 4.000 hàng), và với bin dự đoán thấp nhất, xác suất trung bình dự đoán chỉ 0,026 trong khi tần suất quan sát được là 0,173. Sai số hiệu chỉnh kỳ vọng (ECE, 10 bin đều) là 0,139. Sau khi co lại logit bằng Platt scaling, ECE xuống 0,012; hồi quy đẳng hướng (isotonic) cho 0,015. AUC gần như không đổi (0,748 → 0,748 và 0,747), vì hiệu chỉnh đơn điệu giữ thứ tự xếp hạng; chênh lệch nhỏ còn lại đến từ việc gộp các điểm số khác nhau thành cùng một giá trị (chỉ còn 60 điểm số phân biệt), tạo ra các cặp hoà.
-
-Hai việc này khác nhau: AUC hỏi “có xếp đúng thứ tự không”, còn hiệu chỉnh hỏi “con số 0,3 có nghĩa là khoảng ba trong mười không”. Một mô hình có thể tốt ở việc đầu và tệ ở việc sau. Bin dự đoán cao có ít hàng hơn nên đường hiệu chỉnh ở đó nhiễu hơn; hiệu chỉnh trên tập này không bảo đảm hiệu chỉnh ở một bệnh viện khác.
-
 ## Tài liệu tham khảo
 
-- **[72]** Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Medicine. 2019;17:230. https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-019-1466-7 and https://pmc.ncbi.nlm.nih.gov/articles/PMC6515566/ (retrieved 2026-12-13), PDF pp. 1–5, 7. Open-access methodological perspective defining calibration-in-the-large/mean, weak, moderate and strong calibration, discussing calibration curves, sample-size caveats, external validation, updating and population shifts. It is not clinical evidence for ASCLEPIUS and does not establish a universal sample-size threshold or action policy. (nguồn).
-- **[73]** Guo C, Pleiss G, Sun Y, Weinberger KQ. On Calibration of Modern Neural Networks. PMLR 70 (2017), pp. 1321–1330. https://proceedings.mlr.press/v70/guo17a.html and https://proceedings.mlr.press/v70/guo17a/guo17a.pdf (retrieved 2026-12-13), §§2, 4.1, 5. Open-access primary methodological paper defining reliability diagrams and binned ECE/MCE and describing histogram binning, isotonic regression and Platt scaling. Its experiments concern non-clinical datasets and do not validate ASCLEPIUS. (nguồn).
-- **[74]** scikit-learn User Guide 1.16 Probability calibration, version 1.10.0 documentation, https://scikit-learn.org/stable/modules/calibration.html (retrieved 2026-12-13), §§1.16–1.16.2. Technical documentation cross-check for calibration curves/reliability diagrams, Brier/log-loss decomposition, independent calibration data, cross-validation, sigmoid/isotonic methods and the ranking-metric caveat. It is not clinical evidence or a deployment policy. (nguồn).
-- **[75]** Murphy AH. A new vector partition of the probability score. Journal of Applied Meteorology. 1973;12(4):595–600. Publisher landing page https://journals.ametsoc.org/view/journals/apme/12/4/1520-0450_1973_012_0595_anvpot_2_0_co_2.xml (retrieved 2026-12-13); decomposition cross-checked in E110. Foundational source associated with the Brier/probability-score partition into reliability, resolution and uncertainty. Publisher PDF access was restricted during retrieval; use E110 for the directly verified implementation convention. (nguồn).
-- **[76]** Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. American Journal of Epidemiology. 2018;187(8):1663–1671. https://pubmed.ncbi.nlm.nih.gov/29361026/ and https://pmc.ncbi.nlm.nih.gov/articles/PMC5764205/ (retrieved 2026-12-13); abstract/index checked. Healthcare-specific study showing calibration drift is a studied monitoring problem. Full text was blocked by an anti-bot challenge in this session, so numerical results, methods and detailed conclusions are not imported. (nguồn).
-- **[77]** Output from a deterministic repository-local CPython standard-library run of calibration_fixture.py. The fixture creates 120 invented rows across four synthetic time windows, fits Platt and isotonic mappings only on windows 1–2, evaluates ranking/reliability/Brier summaries on window 3, and evaluates an invented base-rate shift in window 4. This observes implementation behavior only; it is not patient, cohort, clinical-performance, calibration, utility, safety, fairness or causal evidence. (quan sát cục bộ từ thí nghiệm).
-- **[78]** The script invents all 120 rows, raw scores, labels, four time windows, calibration/evaluation split, deterministic drift bonus, and educational Platt/isotonic implementations. The equal-width five-bin decomposition convention is declared in code and output. No row represents a patient, clinical endpoint, ASCLEPIUS feature, deployment event, or healthcare performance estimate. No clinical evidence is implied. (mô phỏng).
+- **\[72\]** Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Medicine. 2019;17:230. <https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-019-1466-7> and <https://pmc.ncbi.nlm.nih.gov/articles/PMC6515566/> (retrieved 2026-12-13), PDF pp. 1–5, 7. Open-access methodological perspective defining calibration-in-the-large/mean, weak, moderate and strong calibration, discussing calibration curves, sample-size caveats, external validation, updating and population shifts. It is not clinical evidence for ASCLEPIUS and does not establish a universal sample-size threshold or action policy. (nguồn).
+- **\[73\]** Guo C, Pleiss G, Sun Y, Weinberger KQ. On Calibration of Modern Neural Networks. PMLR 70 (2017), pp. 1321–1330. <https://proceedings.mlr.press/v70/guo17a.html> and <https://proceedings.mlr.press/v70/guo17a/guo17a.pdf> (retrieved 2026-12-13), §§2, 4.1, 5. Open-access primary methodological paper defining reliability diagrams and binned ECE/MCE and describing histogram binning, isotonic regression and Platt scaling. Its experiments concern non-clinical datasets and do not validate ASCLEPIUS. (nguồn).
+- **\[74\]** scikit-learn User Guide 1.16 Probability calibration, version 1.10.0 documentation, <https://scikit-learn.org/stable/modules/calibration.html> (retrieved 2026-12-13), §§1.16–1.16.2. Technical documentation cross-check for calibration curves/reliability diagrams, Brier/log-loss decomposition, independent calibration data, cross-validation, sigmoid/isotonic methods and the ranking-metric caveat. It is not clinical evidence or a deployment policy. (nguồn).
+- **\[75\]** Murphy AH. A new vector partition of the probability score. Journal of Applied Meteorology. 1973;12(4):595–600. Publisher landing page <https://journals.ametsoc.org/view/journals/apme/12/4/1520-0450_1973_012_0595_anvpot_2_0_co_2.xml> (retrieved 2026-12-13); decomposition cross-checked in E110. Foundational source associated with the Brier/probability-score partition into reliability, resolution and uncertainty. Publisher PDF access was restricted during retrieval; use E110 for the directly verified implementation convention. (nguồn).
+- **\[76\]** Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. American Journal of Epidemiology. 2018;187(8):1663–1671. <https://pubmed.ncbi.nlm.nih.gov/29361026/> and <https://pmc.ncbi.nlm.nih.gov/articles/PMC5764205/> (retrieved 2026-12-13); abstract/index checked. Healthcare-specific study showing calibration drift is a studied monitoring problem. Full text was blocked by an anti-bot challenge in this session, so numerical results, methods and detailed conclusions are not imported. (nguồn).
+- **\[77\]** Output from a deterministic repository-local CPython standard-library run of calibration_fixture.py. The fixture creates 120 invented rows across four synthetic time windows, fits Platt and isotonic mappings only on windows 1–2, evaluates ranking/reliability/Brier summaries on window 3, and evaluates an invented base-rate shift in window 4. This observes implementation behavior only; it is not patient, cohort, clinical-performance, calibration, utility, safety, fairness or causal evidence. (quan sát cục bộ từ thí nghiệm).
+- **\[78\]** The script invents all 120 rows, raw scores, labels, four time windows, calibration/evaluation split, deterministic drift bonus, and educational Platt/isotonic implementations. The equal-width five-bin decomposition convention is declared in code and output. No row represents a patient, clinical endpoint, ASCLEPIUS feature, deployment event, or healthcare performance estimate. No clinical evidence is implied. (mô phỏng).
