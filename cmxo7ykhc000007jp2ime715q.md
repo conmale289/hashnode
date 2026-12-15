@@ -62,7 +62,7 @@ Bản báo cáo vẫn mở trên màn hình. Con số của nó chưa đổi. C�
 
 Trong một notebook, ta có thể lấy một hàng, chạy hàm `predict`, rồi nhận được một nhãn hoặc một con số. Nhưng việc máy tính trả lời một câu hỏi không tự nói câu hỏi đó được đặt vào lúc nào. Một bộ phân loại có thể gán nhãn cho ví dụ mà ta đưa vào; bản thân từ “classification” chưa cho biết ví dụ ấy được dựng từ thông tin trước biến cố, trong lúc biến cố đang diễn ra hay sau khi mọi thứ đã kết thúc. Cách phân biệt trong phần này là quy ước làm việc cho điều tra của chúng tôi, không phải nỗ lực áp đặt một định nghĩa duy nhất cho mọi lĩnh vực.
 
-**Classification** (phân loại) trả lời: “Ví dụ này thuộc lớp nào?” Ta có thể đưa một vector feature \\(\\relax x\\) vào hàm \\(\\relax f\\) và nhận nhãn \\(\\hat y\\), hoặc xác suất dự đoán \\(\\hat p\\). Phép toán không chứa sẵn lịch sử tạo ra \\(\\relax x\\). Nếu mỗi ví dụ là bản tóm tắt cuối cùng của một encounter, ta vẫn phân loại được — nhưng chưa chắc đã mô phỏng được điều hệ thống biết ở một thời điểm trước đó.
+**Classification** (phân loại) trả lời: “Ví dụ này thuộc lớp nào?” Ta có thể đưa một vector feature \\(\\kern0pt x\\) vào hàm \\(\\kern0pt f\\) và nhận nhãn \\(\\hat y\\), hoặc xác suất dự đoán \\(\\hat p\\). Phép toán không chứa sẵn lịch sử tạo ra \\(\\kern0pt x\\). Nếu mỗi ví dụ là bản tóm tắt cuối cùng của một encounter, ta vẫn phân loại được — nhưng chưa chắc đã mô phỏng được điều hệ thống biết ở một thời điểm trước đó.
 
 **Detection** hoặc **recognition** (phát hiện hoặc nhận biết) trả lời: “Tình trạng hay sự kiện này đã hiện diện chưa?” Ví dụ, một bộ phát hiện có thể nhận ra rằng tín hiệu đang vượt ngưỡng hiện tại. Trong một số ứng dụng, detection vẫn rất hữu ích; điểm cần làm rõ là nó không tự động tương đương với lời cảnh báo về một outcome chưa xảy ra.
 
@@ -70,29 +70,29 @@ Trong một notebook, ta có thể lấy một hàng, chạy hàm `predict`, r�
 
 **Forecasting** thường nói đến việc ước lượng giá trị tương lai của một đại lượng theo thời gian, chẳng hạn giá trị tiếp theo của một chuỗi. Forecast một chỉ số sinh hiệu và ước lượng xác suất một biến cố lâm sàng là hai đầu ra khác nhau. Có thể dùng forecasting làm thành phần của một hệ thống dự báo biến cố, nhưng một dự báo giá trị không tự biến thành dự báo outcome.
 
-Hãy hình dung một nhiệt kế đo nhiệt độ ở thời điểm \\(\\relax t\\). Nếu câu hỏi là “giá trị hiện tại có vượt ngưỡng không?”, ta đang phân loại trạng thái tại thời điểm đó. Nếu câu hỏi là “nhiệt độ đã bắt đầu tăng chưa?”, ta có thể đang làm detection xu hướng hiện tại. Nếu câu hỏi là “trong sáu giờ tới có xảy ra outcome được định nghĩa trước không?”, ta đang đặt một bài toán prediction. Nếu ta ước lượng đường nhiệt độ trong sáu giờ tới, ta đang làm forecasting một chuỗi giá trị. Cùng một bộ dữ liệu có thể phục vụ những câu hỏi khác nhau; nhãn cuối cùng trong bảng không quyết định câu hỏi nào đang được trả lời.
+Hãy hình dung một nhiệt kế đo nhiệt độ ở thời điểm \\(\\kern0pt t\\). Nếu câu hỏi là “giá trị hiện tại có vượt ngưỡng không?”, ta đang phân loại trạng thái tại thời điểm đó. Nếu câu hỏi là “nhiệt độ đã bắt đầu tăng chưa?”, ta có thể đang làm detection xu hướng hiện tại. Nếu câu hỏi là “trong sáu giờ tới có xảy ra outcome được định nghĩa trước không?”, ta đang đặt một bài toán prediction. Nếu ta ước lượng đường nhiệt độ trong sáu giờ tới, ta đang làm forecasting một chuỗi giá trị. Cùng một bộ dữ liệu có thể phục vụ những câu hỏi khác nhau; nhãn cuối cùng trong bảng không quyết định câu hỏi nào đang được trả lời.
 
 Khi Minh nói “model dự báo nguy cơ”, tôi muốn biết nó làm phép nào trong bốn phép đó, chứ không chỉ biết hàm Python tên gì. Thông tin về outcome có thể bị đưa vào quá trình học hoặc đánh giá theo cách không được phép. [Davis và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC10746313/) đề xuất một khung để xét khi nào một feature gây lo ngại về label leakage: nhịp phát dự báo, góc nhìn của dự báo và phạm vi áp dụng đều ảnh hưởng đến câu trả lời. Lịch dự báo và mục đích sử dụng quyết định thông tin nào phù hợp tại mỗi thời điểm. Vì vậy, temporal leakage là giả thuyết đáng kiểm tra, nhưng không phải cái nhãn để dán lên mọi feature liên quan đến điều trị.
 
 ## Đặt bài toán lên một trục thời gian
 
-Một prediction cần một chiếc đồng hồ tham chiếu. Ta gọi thời điểm hệ thống phải đưa ra ước lượng là **Prediction Time**, hay \\(\\relax t\\). Tại \\(\\relax t\\), mô hình chỉ được dùng thông tin đã sẵn có theo intended use. Phần lịch sử được phép nhìn lại gọi là **Observation Window**. Nếu độ dài cửa sổ là \\(\\relax W\\), ta có thể biểu diễn khoảng quan sát là:
+Một prediction cần một chiếc đồng hồ tham chiếu. Ta gọi thời điểm hệ thống phải đưa ra ước lượng là **Prediction Time**, hay \\(\\kern0pt t\\). Tại \\(\\kern0pt t\\), mô hình chỉ được dùng thông tin đã sẵn có theo intended use. Phần lịch sử được phép nhìn lại gọi là **Observation Window**. Nếu độ dài cửa sổ là \\(\\kern0pt W\\), ta có thể biểu diễn khoảng quan sát là:
 
 $$
 \[t-W,\\ t\].
 $$
 
-Khoảng thời gian tương lai mà ta quan tâm là **Prediction Horizon**, ký hiệu \\(\\relax H\\):
+Khoảng thời gian tương lai mà ta quan tâm là **Prediction Horizon**, ký hiệu \\(\\kern0pt H\\):
 
 $$
 (t,\\ t+H\].
 $$
 
-Hai đầu mút không chỉ là ký hiệu trang trí. Dấu ngoặc vuông bên trái nói rằng, trong thiết kế này, ta cho phép lấy dữ liệu ở đúng mốc bắt đầu lịch sử; dấu ngoặc vuông bên phải của horizon nói rằng outcome tại \\(\\relax t+H\\) vẫn được tính. Dấu ngoặc tròn ở \\(\\relax t\\) nhắc rằng outcome đã xảy ra đúng trước hoặc tại mốc dự báo không còn là outcome tương lai của dự báo đó. Khi dùng những quy ước này, ta phải ghi chúng vào hợp đồng để người khác có thể tái tạo cùng một tập ví dụ.
+Hai đầu mút không chỉ là ký hiệu trang trí. Dấu ngoặc vuông bên trái nói rằng, trong thiết kế này, ta cho phép lấy dữ liệu ở đúng mốc bắt đầu lịch sử; dấu ngoặc vuông bên phải của horizon nói rằng outcome tại \\(\\kern0pt t+H\\) vẫn được tính. Dấu ngoặc tròn ở \\(\\kern0pt t\\) nhắc rằng outcome đã xảy ra đúng trước hoặc tại mốc dự báo không còn là outcome tương lai của dự báo đó. Khi dùng những quy ước này, ta phải ghi chúng vào hợp đồng để người khác có thể tái tạo cùng một tập ví dụ.
 
 **Outcome** là sự kiện hoặc trạng thái mà mô hình phải ước lượng. Một outcome như “trở nặng” quá rộng nếu không nói rõ điều kiện, thời điểm, cách xác nhận và trường hợp nào được xem là ngoài phạm vi. **Lead time** là độ dài từ lúc một cảnh báo được đưa ra đến mốc tham chiếu của outcome. Mốc tham chiếu cần nói rõ: thời điểm biến cố được ghi nhận, thời điểm bác sĩ nhận ra, hay thời điểm một quyết định được ghi vào hệ thống có thể khác nhau. Lead time dương chưa đủ chứng minh cảnh báo hữu ích; nó chỉ có ý nghĩa khi outcome, lịch dự báo và hành động dự kiến được định nghĩa cùng nhau.
 
-Để gom những lựa chọn đó thành một bài toán, ta có thể mô tả mỗi ví dụ bằng landmark \\(\\relax t\\), tập thông tin cho phép \\(\\mathcal{F}\_t\\), horizon \\(\\relax H\\), và biến outcome:
+Để gom những lựa chọn đó thành một bài toán, ta có thể mô tả mỗi ví dụ bằng landmark \\(\\kern0pt t\\), tập thông tin cho phép \\(\\mathcal{F}\_t\\), horizon \\(\\kern0pt H\\), và biến outcome:
 
 $$
 Y\_{t,H} =
@@ -110,9 +110,9 @@ $$
 \\hat p\_t = \\widehat{P}\\!\\left(Y\_{t,H}=1 \\mid \\mathcal{F}\_t\\right).
 $$
 
-Ký hiệu \\(\\widehat{P}\\) nhắc rằng đây là xác suất do mô hình ước lượng, không phải outcome đã biết. \\(\\mathcal{F}\_t\\) là thông tin được phép dùng và có sẵn ở mốc \\(\\relax t\\), còn \\(\\relax Y\_{t,H}\\) nói về outcome trong tương lai. Công thức này chưa nói cách học xác suất, liệu nó đã calibration chưa, có phù hợp với cohort nào, hoặc có thể dùng để ra quyết định gì. Nó chỉ làm lộ ra cấu trúc câu hỏi mà notebook cần trả lời.
+Ký hiệu \\(\\widehat{P}\\) nhắc rằng đây là xác suất do mô hình ước lượng, không phải outcome đã biết. \\(\\mathcal{F}\_t\\) là thông tin được phép dùng và có sẵn ở mốc \\(\\kern0pt t\\), còn \\(\\kern0pt Y\_{t,H}\\) nói về outcome trong tương lai. Công thức này chưa nói cách học xác suất, liệu nó đã calibration chưa, có phù hợp với cohort nào, hoặc có thể dùng để ra quyết định gì. Nó chỉ làm lộ ra cấu trúc câu hỏi mà notebook cần trả lời.
 
-Một cách hiểu nghiêm ngặt hơn là xem \\(\\mathcal{F}\_t\\) như “mọi thứ hệ thống được phép biết vào lúc \\(\\relax t\\)”, chứ không chỉ là các giá trị nằm trong bảng về sau. Với từng feature \\(\\relax j\\), ta cần ít nhất phân biệt thời điểm sự kiện hoặc phép đo có hiệu lực với thời điểm giá trị trở nên khả dụng. Với các phép đo và quan sát hồi cứu nằm trong Observation Window, một kiểm tra đơn giản là:
+Một cách hiểu nghiêm ngặt hơn là xem \\(\\mathcal{F}\_t\\) như “mọi thứ hệ thống được phép biết vào lúc \\(\\kern0pt t\\)”, chứ không chỉ là các giá trị nằm trong bảng về sau. Với từng feature \\(\\kern0pt j\\), ta cần ít nhất phân biệt thời điểm sự kiện hoặc phép đo có hiệu lực với thời điểm giá trị trở nên khả dụng. Với các phép đo và quan sát hồi cứu nằm trong Observation Window, một kiểm tra đơn giản là:
 
 $$
 \\text{eligible}(x\_j,t) =
@@ -123,13 +123,13 @@ $$
 \\right).
 $$
 
-Hàm chỉ báo \\(\\mathbf{1}(\\cdot)\\) bằng 1 khi cả hai điều kiện đúng. Trong hệ thống thật, kiểm tra còn có thể cần phiên bản record, provenance, quy tắc sửa dữ liệu và timestamp cụ thể của nền tảng. Công thức ở đây là khung để hỏi đúng câu hỏi; nó không chứng minh rằng một EHR cụ thể lưu timestamp theo đúng cách này. Một kế hoạch tương lai vẫn có thể là đầu vào hợp lệ nếu hệ thống đã biết kế hoạch đó tại \\(\\relax t\\) và intended use cùng Prediction Contract cho phép dùng nó; không thể loại bỏ mọi feature liên quan đến điều trị theo một quy tắc chung, vì tính phù hợp còn tùy thời điểm và mục đích dự báo. Nếu dựng ví dụ quanh outcome thay vì quanh mốc dự báo phù hợp với mục đích sử dụng, phép đánh giá có thể không còn phản ánh câu hỏi mà hệ thống cần trả lời. Đây là điều nhóm phải kiểm tra khi thiết kế ví dụ. [Sherman và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC5977714/) làm việc này trên một bộ dữ liệu ICU công khai với hai tác vụ, và cho thấy cách chọn thời điểm dự báo có thể đổi đáng kể cả hiệu năng đo được lẫn giá trị sử dụng; họ khuyến nghị đánh giá bằng mốc tham chiếu không phụ thuộc vào outcome.
+Hàm chỉ báo \\(\\mathbf{1}(\\cdot)\\) bằng 1 khi cả hai điều kiện đúng. Trong hệ thống thật, kiểm tra còn có thể cần phiên bản record, provenance, quy tắc sửa dữ liệu và timestamp cụ thể của nền tảng. Công thức ở đây là khung để hỏi đúng câu hỏi; nó không chứng minh rằng một EHR cụ thể lưu timestamp theo đúng cách này. Một kế hoạch tương lai vẫn có thể là đầu vào hợp lệ nếu hệ thống đã biết kế hoạch đó tại \\(\\kern0pt t\\) và intended use cùng Prediction Contract cho phép dùng nó; không thể loại bỏ mọi feature liên quan đến điều trị theo một quy tắc chung, vì tính phù hợp còn tùy thời điểm và mục đích dự báo. Nếu dựng ví dụ quanh outcome thay vì quanh mốc dự báo phù hợp với mục đích sử dụng, phép đánh giá có thể không còn phản ánh câu hỏi mà hệ thống cần trả lời. Đây là điều nhóm phải kiểm tra khi thiết kế ví dụ. [Sherman và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC5977714/) làm việc này trên một bộ dữ liệu ICU công khai với hai tác vụ, và cho thấy cách chọn thời điểm dự báo có thể đổi đáng kể cả hiệu năng đo được lẫn giá trị sử dụng; họ khuyến nghị đánh giá bằng mốc tham chiếu không phụ thuộc vào outcome.
 
 ### Một ví dụ về thời điểm khả dụng
 
 Giả sử — hoàn toàn để minh họa — hệ thống được yêu cầu phát điểm số lúc 14:00. Observation Window dài một giờ, tức là từ 13:00 đến 14:00, và horizon kéo dài đến 20:00. Một phép đo có `event_time = 13:40`, nhưng kết quả chỉ xuất hiện trong hệ thống lúc 14:20. Nếu ta chỉ nhìn `event_time`, phép đo có vẻ nằm trong quá khứ. Nhưng lúc 14:00, bộ phận dự báo chưa thể đọc kết quả đó; do vậy giá trị không thuộc thông tin sẵn có cho dự báo lúc 14:00. Một record khác có event time 13:50 và availability time 13:52 có thể qua được hai điều kiện thời gian của ví dụ này. Đây là ví dụ đồng hồ giả định, không mô tả bệnh nhân, quy trình xét nghiệm hay hệ thống bệnh viện thật.
 
-Điều này cũng cho thấy vì sao “em lấy từ hồ sơ bệnh nhân” chưa trả lời câu hỏi của tôi. Hồ sơ có thể được xem nhiều ngày sau khi encounter kết thúc. Nó có thể chứa dữ liệu đã bổ sung, hiệu chỉnh, xác nhận hoặc nhập muộn. Một bản ghi có timestamp lâm sàng trước \\(\\relax t\\) không nhất thiết có nghĩa là giá trị đã sẵn sàng cho phần mềm tại \\(\\relax t\\). Huy sẽ giúp chúng tôi tách các mốc thời gian đó khỏi nhãn chung chung “thời gian”; còn ở đây, điều cần giữ lại chỉ là điều kiện point-in-time: feature phải tồn tại trong thông tin hệ thống có thể sử dụng tại thời điểm dự báo.
+Điều này cũng cho thấy vì sao “em lấy từ hồ sơ bệnh nhân” chưa trả lời câu hỏi của tôi. Hồ sơ có thể được xem nhiều ngày sau khi encounter kết thúc. Nó có thể chứa dữ liệu đã bổ sung, hiệu chỉnh, xác nhận hoặc nhập muộn. Một bản ghi có timestamp lâm sàng trước \\(\\kern0pt t\\) không nhất thiết có nghĩa là giá trị đã sẵn sàng cho phần mềm tại \\(\\kern0pt t\\). Huy sẽ giúp chúng tôi tách các mốc thời gian đó khỏi nhãn chung chung “thời gian”; còn ở đây, điều cần giữ lại chỉ là điều kiện point-in-time: feature phải tồn tại trong thông tin hệ thống có thể sử dụng tại thời điểm dự báo.
 
 ### Tại sao một feature đáng ngờ chưa phải bằng chứng leakage
 
@@ -141,7 +141,7 @@ Tôi viết lên bảng: `event`, `measurement`, `recorded`, `available`, `inges
 
 Accuracy là tỷ lệ ví dụ được gán đúng nhãn theo một quy tắc phân loại đã chọn. Nó không tự mô tả thời gian lead, số lần cảnh báo lặp, xác suất có hiệu chỉnh hay việc một cảnh báo đến đủ sớm cho intended use. Nếu ví dụ được lập từ cửa sổ chồng lấn, nhiều cửa sổ từ cùng một người bệnh còn có thể phụ thuộc lẫn nhau; khi đó câu hỏi “mỗi hàng đúng hay sai?” không nhất thiết tương ứng với câu hỏi “bao nhiêu biến cố được cảnh báo trước?”. Cách đo cần khớp với unit of prediction và outcome.
 
-Để thấy một giới hạn cơ bản, hãy lấy một ví dụ số học tưởng tượng gồm 100 hàng: một hàng dương và 99 hàng âm. Một quy tắc luôn dự đoán “âm” sẽ đúng trên 99 hàng, vì thế accuracy bằng \\(\\relax 99/100=0.99\\). Nhưng quy tắc này bỏ qua hàng dương duy nhất. Đây chỉ là phép tính minh họa trên số đếm giả định; nó không phải benchmark, thống kê bệnh viện hay kết quả mô hình.
+Để thấy một giới hạn cơ bản, hãy lấy một ví dụ số học tưởng tượng gồm 100 hàng: một hàng dương và 99 hàng âm. Một quy tắc luôn dự đoán “âm” sẽ đúng trên 99 hàng, vì thế accuracy bằng \\(\\kern0pt 99/100=0.99\\). Nhưng quy tắc này bỏ qua hàng dương duy nhất. Đây chỉ là phép tính minh họa trên số đếm giả định; nó không phải benchmark, thống kê bệnh viện hay kết quả mô hình.
 
 Ví dụ đó không chứng minh accuracy vô dụng. Accuracy có thể trả lời một câu hẹp nếu lớp, đơn vị phân tích và chi phí lỗi đã được nêu. Nó không thay thế những câu hỏi còn lại. Với cảnh báo sớm, ta cần biết cảnh báo có được phát trước biến cố hay không và bao nhiêu biến cố được cảnh báo trước. Ta cũng cần đo số cảnh báo không đi kèm biến cố trong khoảng đã định, kiểm tra hiệu chuẩn xác suất và xem khối lượng cảnh báo có phù hợp với quy trình làm việc hay không. Các câu hỏi ấy cần metric và thiết kế đánh giá tương ứng, không thể suy ra từ một con số tổng hợp.
 
@@ -149,9 +149,9 @@ Vì vậy, khi đọc “accuracy gần 99%” trong báo cáo hư cấu của M
 
 ## Kiểm tra một quy tắc bằng dữ liệu tổng hợp
 
-Chúng tôi chưa có notebook thật để kiểm tra. Thay vì dựng lại điều chưa biết, tôi muốn đặt một phép thử nhỏ hơn mà nhóm có thể thực hiện sau: liệu phép lọc theo availability có loại bỏ một giá trị đo trước \\(\\relax t\\) nhưng chỉ xuất hiện sau \\(\\relax t\\) hay không?
+Chúng tôi chưa có notebook thật để kiểm tra. Thay vì dựng lại điều chưa biết, tôi muốn đặt một phép thử nhỏ hơn mà nhóm có thể thực hiện sau: liệu phép lọc theo availability có loại bỏ một giá trị đo trước \\(\\kern0pt t\\) nhưng chỉ xuất hiện sau \\(\\kern0pt t\\) hay không?
 
-Tôi phác thảo một bộ dữ liệu minh họa gồm bốn record. Prediction Time đặt ở giờ 6; Observation Window dài 24 giờ, nên khoảng đó bắt đầu tại giờ \\(\\relax -18\\). Hai record — `heart_rate` và `blood_pressure` — có event time và availability time trước giờ 6. `serum_marker` có event time ở giờ 5 nhưng chỉ available ở giờ 7. `escalation_order` có cả event time lẫn availability sau giờ 6. Tên, giá trị, đơn vị và timestamp đều là dữ liệu giả định chỉ để kiểm tra logic.
+Tôi phác thảo một bộ dữ liệu minh họa gồm bốn record. Prediction Time đặt ở giờ 6; Observation Window dài 24 giờ, nên khoảng đó bắt đầu tại giờ \\(\\kern0pt -18\\). Hai record — `heart_rate` và `blood_pressure` — có event time và availability time trước giờ 6. `serum_marker` có event time ở giờ 5 nhưng chỉ available ở giờ 7. `escalation_order` có cả event time lẫn availability sau giờ 6. Tên, giá trị, đơn vị và timestamp đều là dữ liệu giả định chỉ để kiểm tra logic.
 
 Minh ghi lại yêu cầu cho một script Python dùng thư viện chuẩn: với mỗi record, kiểm tra event time có nằm trong observation window hay không, event có ở tương lai so với prediction time hay không, và giá trị đã available chưa. Script cần có assertion để kiểm tra danh sách bao gồm và loại trừ theo rule. Trong buổi chiều ấy, đó mới là thiết kế kiểm tra; chúng tôi chưa chạy thử, chưa có output và chưa biết gì thêm về notebook hư cấu. Nó cũng chỉ có thể kiểm tra quy tắc trên ví dụ, không phải pipeline lâm sàng hay performance của một mô hình.
 
