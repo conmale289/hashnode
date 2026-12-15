@@ -17,8 +17,7 @@ Phương phóng to phần claim. “Citation tồn tại không có nghĩa đo�
 
 Đây là một phòng threat-model giả lập và packet trên màn hình là thiết kế hư cấu/synthetic. Chúng tôi không gọi service thật, không dùng patient data, không chạy verifier hay policy engine, không tạo approval, order, alert hoặc write. Các kiểm tra L33-A đến L33-H và giả thuyết H33-A đến H33-H đều đề xuất, chưa chạy. Nhưng sai lầm Minh chỉ ra một vấn đề thật của thiết kế: một đường link có thể đúng mà claim vẫn sai span, sai phiên bản, sai quần thể hoặc sai thời điểm.
 
-
-![Ba nhóm dòng. Lần chạy sạch: cả năm claim khớp nguồn, kết cục sẵn sàng cho bác sĩ xem. Lần chạy sai liều: claim atorvastatin 40 mg không khớp nguồn (nguồn ghi 20 mg), kết cục HOLD. Lần chạy bịa claim: có thêm claim bệnh nhân dị ứng penicillin không có nguồn, kết cục HOLD.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/d8d827ea-1e3a-4fc3-9fbd-7cdee76bc4ad.png)
+![Ba nhóm dòng. Lần chạy sạch: cả năm claim khớp nguồn, kết cục sẵn sàng cho bác sĩ xem. Lần chạy sai liều: claim atorvastatin 40 mg không khớp nguồn (nguồn ghi 20 mg), kết cục HOLD. Lần chạy bịa claim: có thêm claim bệnh nhân dị ứng penicillin không có nguồn, kết cục HOLD.](https://cdn.hashnode.com/uploads/gql/6b1bf3f8e18ee61c73f846cd/d8d827ea-1e3a-4fc3-9fbd-7cdee76bc4ad.png align="center")
 
 *Hình 33. Mỗi claim trong bản tóm tắt có nguồn và một trạng thái kiểm chứng; claim không khớp nguồn (sai liều) hoặc không có nguồn (bịa) khiến bản tóm tắt bị giữ lại. Dấu vết thật từ cài đặt tham chiếu trên dữ liệu tổng hợp; validator chưa phát hiện được lỗi nằm ở chính bước trích xuất.*
 
@@ -33,7 +32,7 @@ Tôi viết lên bảng một proposition nhỏ:
 Bảng tối thiểu của tôi có dạng:
 
 | Thành phần | Câu hỏi verifier phải giữ lại |
-|---|---|
+| --- | --- |
 | Proposition | Claim đang khẳng định chính xác điều gì? |
 | Span/field | Những ký tự hoặc trường nào trực tiếp liên quan? |
 | Locator/version | Tài liệu/resource nào, phiên bản nào? |
@@ -84,7 +83,7 @@ Các trạng thái này không thể đổi tên cho tiện. `permission_denied`
 Đây là suy luận thiết kế dựa trên semantics của resource và governance (Nguồn 1; 314; 327). Nó chưa phải observed behavior. Policy phải giữ state gốc, reason code, locator và redaction; verifier không được collapse chúng thành `false` để model dễ dùng.
 
 | Evidence state | Output được phép chuẩn bị | Bước dự kiến |
-|---|---|---|
+| --- | --- | --- |
 | fresh, comparable | claim, span, uncertainty và provenance | reviewable_support nếu các obligation khác đủ |
 | stale | claim kèm tuổi dữ liệu và gap | hold hoặc request_more_evidence |
 | permission_denied | reason đã redacted trong phạm vi cho phép | hold hoặc escalate |
@@ -193,18 +192,14 @@ Tôi đóng bảng. Điều nhóm có thể bàn giao là một ranh giới rõ 
 
 Ở cuối backlog, Phương để lại một câu hỏi chưa có người nhận: nếu evidence không đủ và role được escalate không thể nhận việc, ai chịu trách nhiệm giữ hệ thống ở trạng thái dừng? Chúng tôi chưa giải quyết câu hỏi đó. Nhưng lần đầu tiên, nó đã xuất hiện như một obligation bắt buộc của thiết kế, thay vì một khoảng trắng trong packet.
 
-### Ranh giới bằng chứng
-
-Phần này là educational technical fiction. Nhân vật, phòng họp, packet, graph, fixture và threat tree là hư cấu/synthetic design. P014, P024, P025 và các record FHIR/CDS Hooks, human-factors, GMLP được dùng cho semantics, governance và vocabulary; chúng không phải bằng chứng ASCLEPIUS an toàn, hiệu quả, compliant, clinically useful, approved hoặc deployed. L33-A–L33-H và H33-A–H33-H đều đề xuất, chưa chạy. Không có nguồn nào trong phần này chứng minh SUMMARY-17, I001 hay một kết quả lâm sàng.
-
 ## Tài liệu tham khảo
 
-- **[1]** HL7 FHIR R4.0.1 specification, https://hl7.org/fhir/R4/ (retrieved 2026-12-12) Normative R4 resource model and RESTful interoperability specification. Validate each resource/profile assertion against the exact R4 section used in a chapter. (nguồn).
-- **[314]** U.S. Food and Drug Administration, Clinical Decision Support Software, FDA guidance page, https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software; guidance and CDS criteria (retrieved 2026-12-14 using curl -L --max-time 30). CDS concepts and intended user/use factors; does not classify or clear ASCLEPIUS. (nguồn).
-- **[315]** World Health Organization, Ethics and Governance of Artificial Intelligence for Health, 2021, https://www.who.int/publications/i/item/9789240029200; executive summary and recommendations (retrieved 2026-12-14 using curl -L --max-time 30). Health-AI governance guidance on autonomy, safety, transparency, accountability and human responsibility; not performance or approval. (nguồn).
-- **[322]** M. Vasey et al., DECIDE-AI, Nature Medicine 28, 2022, 924–933, DOI 10.1038/s41591-022-01772-9, https://www.nature.com/articles/s41591-022-01772-9; guideline items on setting, workflow, human factors and monitoring (retrieved 2026-12-14 using curl -L --max-time 30). Early-stage AI decision-support evaluation reporting guidance; not clinical effectiveness evidence. (nguồn).
-- **[323]** Xiaoxuan Liu et al., CONSORT-AI Extension, Nature Medicine 26, 2020, 1364–1374, DOI 10.1038/s41591-020-1034-x, https://www.nature.com/articles/s41591-020-1034-x; checklist items on input/output, human interaction and errors (retrieved 2026-12-14 using curl -L --max-time 30). AI clinical-trial reporting extension; not safety evidence. (nguồn).
-- **[324]** HL7 International, CDS Hooks 2.0, https://cds-hooks.hl7.org/2.0/; service discovery, prefetch, cards, suggestions, actions and links (retrieved 2026-12-14 using curl -L --max-time 30). Normative CDS Hooks invocation/card contract; does not define queue ownership, SLA or complete audit policy. (nguồn).
-- **[325]** HL7 International, FHIR R4 Task, https://hl7.org/fhir/R4/task.html; definition, status, intent, priority, owner, restriction, input and output (retrieved 2026-12-14 using curl -L --max-time 30). Normative task lifecycle and ownership resource; completed status does not prove recommendation correctness. (nguồn).
-- **[326]** HL7 International, FHIR R4 Provenance, https://hl7.org/fhir/R4/provenance.html; target, recorded, agent, entity, activity and reason (retrieved 2026-12-14 using curl -L --max-time 30). Normative provenance/audit resource; not truth, authorization or competency certificate. (nguồn).
-- **[327]** U.S. FDA, Health Canada and UK MHRA, Good Machine Learning Practice for Medical Device Development: Guiding Principles, 2021, https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles; intended use, representative data, independent testing, human-AI performance and monitoring (retrieved 2026-12-14 using curl -L --max-time 30). Regulator-authored lifecycle principles; not clearance or ASCLEPIUS safety evidence. (nguồn).
+- **\[1\]** HL7 FHIR R4.0.1 specification, <https://hl7.org/fhir/R4/> (retrieved 2026-12-12) Normative R4 resource model and RESTful interoperability specification. Validate each resource/profile assertion against the exact R4 section used in a chapter. (nguồn).
+- **\[314\]** U.S. Food and Drug Administration, Clinical Decision Support Software, FDA guidance page, <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software>; guidance and CDS criteria (retrieved 2026-12-14 using curl -L --max-time 30). CDS concepts and intended user/use factors; does not classify or clear ASCLEPIUS. (nguồn).
+- **\[315\]** World Health Organization, Ethics and Governance of Artificial Intelligence for Health, 2021, <https://www.who.int/publications/i/item/9789240029200>; executive summary and recommendations (retrieved 2026-12-14 using curl -L --max-time 30). Health-AI governance guidance on autonomy, safety, transparency, accountability and human responsibility; not performance or approval. (nguồn).
+- **\[322\]** M. Vasey et al., DECIDE-AI, Nature Medicine 28, 2022, 924–933, DOI 10.1038/s41591-022-01772-9, <https://www.nature.com/articles/s41591-022-01772-9>; guideline items on setting, workflow, human factors and monitoring (retrieved 2026-12-14 using curl -L --max-time 30). Early-stage AI decision-support evaluation reporting guidance; not clinical effectiveness evidence. (nguồn).
+- **\[323\]** Xiaoxuan Liu et al., CONSORT-AI Extension, Nature Medicine 26, 2020, 1364–1374, DOI 10.1038/s41591-020-1034-x, <https://www.nature.com/articles/s41591-020-1034-x>; checklist items on input/output, human interaction and errors (retrieved 2026-12-14 using curl -L --max-time 30). AI clinical-trial reporting extension; not safety evidence. (nguồn).
+- **\[324\]** HL7 International, CDS Hooks 2.0, <https://cds-hooks.hl7.org/2.0/>; service discovery, prefetch, cards, suggestions, actions and links (retrieved 2026-12-14 using curl -L --max-time 30). Normative CDS Hooks invocation/card contract; does not define queue ownership, SLA or complete audit policy. (nguồn).
+- **\[325\]** HL7 International, FHIR R4 Task, <https://hl7.org/fhir/R4/task.html>; definition, status, intent, priority, owner, restriction, input and output (retrieved 2026-12-14 using curl -L --max-time 30). Normative task lifecycle and ownership resource; completed status does not prove recommendation correctness. (nguồn).
+- **\[326\]** HL7 International, FHIR R4 Provenance, <https://hl7.org/fhir/R4/provenance.html>; target, recorded, agent, entity, activity and reason (retrieved 2026-12-14 using curl -L --max-time 30). Normative provenance/audit resource; not truth, authorization or competency certificate. (nguồn).
+- **\[327\]** U.S. FDA, Health Canada and UK MHRA, Good Machine Learning Practice for Medical Device Development: Guiding Principles, 2021, <https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles>; intended use, representative data, independent testing, human-AI performance and monitoring (retrieved 2026-12-14 using curl -L --max-time 30). Regulator-authored lifecycle principles; not clearance or ASCLEPIUS safety evidence. (nguồn).
