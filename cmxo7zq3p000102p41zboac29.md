@@ -37,24 +37,24 @@ Một clinical prediction contract mô tả dự báo định phục vụ mục 
 
 Một bản mô tả đầy đủ không chứng minh mô hình hữu ích. Chúng tôi vẫn cần dữ liệu phù hợp, đánh giá lâm sàng và bằng chứng về tác động.
 
-Để đặt bài toán toán học, ký hiệu $i$ là một bệnh nhân và $t$ là một thời điểm dự báo. Gọi $\mathcal{F}_i(t)$ là toàn bộ thông tin hợp lệ có thể biết được ở thời điểm $t$, sau khi áp dụng quy tắc availability đã bàn ở các buổi trước. Với biến cố $E$, và chân trời dự báo $H$, câu hỏi nhị phân có thể viết:
+Để đặt bài toán toán học, ký hiệu \\(\\relax i\\) là một bệnh nhân và \\(\\relax t\\) là một thời điểm dự báo. Gọi \\(\\mathcal{F}\_i(t)\\) là toàn bộ thông tin hợp lệ có thể biết được ở thời điểm \\(\\relax t\\), sau khi áp dụng quy tắc availability đã bàn ở các buổi trước. Với biến cố \\(\\relax E\\), và chân trời dự báo \\(\\relax H\\), câu hỏi nhị phân có thể viết:
 
 $$
-Y_i(t;H)=
-\begin{cases}
-1, & \text{nếu biến cố đủ điều kiện xảy ra trong }(t,t+H],\\
-0, & \text{nếu theo dõi đủ để xác định biến cố không xảy ra trong khoảng đó},\\
-\text{chưa xác định theo contract}, & \text{nếu không thể phân loại hợp lệ.}
-\end{cases}
+Y\_i(t;H)=
+\\begin{cases}
+1, & \\text{nếu biến cố đủ điều kiện xảy ra trong }(t,t+H\],\\\\
+0, & \\text{nếu theo dõi đủ để xác định biến cố không xảy ra trong khoảng đó},\\\\
+\\text{chưa xác định theo contract}, & \\text{nếu không thể phân loại hợp lệ.}
+\\end{cases}
 $$
 
 Một mô hình nếu được phát triển sau này có thể ước lượng
 
 $$
-\Pr\!\left(Y_i(t;H)=1\mid\mathcal{F}_i(t),\ i,t\text{ đủ điều kiện}\right).
+\\Pr\\!\\left(Y\_i(t;H)=1\\mid\\mathcal{F}\_i(t),\\ i,t\\text{ đủ điều kiện}\\right).
 $$
 
-Ký hiệu ấy chưa nói rằng xác suất đã được hiệu chỉnh, chưa nêu ngưỡng hành động, và cũng chưa hàm ý rằng người bệnh cần một can thiệp. Nó chỉ làm rõ đối tượng của một ước lượng tương lai. Các thành phần của contract quyết định cách tạo $Y$, $\mathcal{F}$, và tập các mốc đủ điều kiện.
+Ký hiệu ấy chưa nói rằng xác suất đã được hiệu chỉnh, chưa nêu ngưỡng hành động, và cũng chưa hàm ý rằng người bệnh cần một can thiệp. Nó chỉ làm rõ đối tượng của một ước lượng tương lai. Các thành phần của contract quyết định cách tạo \\(\\relax Y\\), \\(\\mathcal{F}\\), và tập các mốc đủ điều kiện.
 
 Tôi viết dưới phương trình một dòng: **dự báo là ước lượng về một mục tiêu đã định nghĩa; hành động là một chính sách riêng**.
 
@@ -72,7 +72,7 @@ Huy xoay cây bút giữa các ngón tay.
 
 — Có thể đặt đó thành yêu cầu. Còn trường nào thể hiện vị trí tại mỗi thời điểm, cập nhật trễ bao lâu, và có bao phủ mọi lần chuyển khu hay không thì phải xem data dictionary cùng luồng sự kiện. Hiện tôi chưa xem hệ thống nguồn nào của PROMETHEUS.
 
-Trong contract, điều kiện đủ tiêu chuẩn không phải là một lời mô tả chung; nó phải có thể áp dụng vào từng landmark bằng thông tin hợp lệ tại mốc đó. Nếu không thể xác định bệnh nhân đang ở ngoài ICU tại $t$, ta không thể âm thầm xem họ là eligible chỉ vì bảng dữ liệu có một dòng. Các quy tắc tuổi, encounter, vị trí, lịch sử tối thiểu, và mốc sau biến cố phải được ghi rõ khi có căn cứ.
+Trong contract, điều kiện đủ tiêu chuẩn không phải là một lời mô tả chung; nó phải có thể áp dụng vào từng landmark bằng thông tin hợp lệ tại mốc đó. Nếu không thể xác định bệnh nhân đang ở ngoài ICU tại \\(\\relax t\\), ta không thể âm thầm xem họ là eligible chỉ vì bảng dữ liệu có một dòng. Các quy tắc tuổi, encounter, vị trí, lịch sử tối thiểu, và mốc sau biến cố phải được ghi rõ khi có căn cứ.
 
 Tôi chia bảng thành hai nhóm: **đã đề xuất** và **chưa thể kết luận**. Ở nhóm đầu là adult non-ICU ward, mốc hàng giờ, cửa sổ 24 giờ, chân trời 6 giờ, và lần chuyển ICU ngoài kế hoạch đầu tiên. Ở nhóm sau là định nghĩa nguồn cho từng từ: “adult”, “ward”, “unplanned”, “first”, và cả “available”.
 
@@ -83,10 +83,10 @@ Tôi chia bảng thành hai nhóm: **đã đề xuất** và **chưa thể kết
 Một hàng dữ liệu không nhất thiết bằng một người. Trong PC001, đơn vị dự báo dự kiến là **một bệnh nhân tại một landmark hàng giờ**. Vì vậy, cùng một người có thể tạo nhiều đơn vị dự báo:
 
 $$
-u_{i,k}=(i,\ e_i,\ t_{i,k}),
+u\_{i,k}=(i,\\ e\_i,\\ t\_{i,k}),
 $$
 
-trong đó $i$ là mã bệnh nhân, $e_i$ là encounter, còn $t_{i,k}$ là landmark thứ $k$ của người đó. Cửa sổ quan sát là $[t-24\text{ giờ},t]$; chân trời outcome là $(t,t+6\text{ giờ}]$. Điểm cuối cửa sổ quan sát chạm đúng landmark. Chân trời bắt đầu sau landmark, nhờ vậy một sự kiện đúng tại $t$ không bị tính vào tương lai theo định nghĩa này. Các mốc được giữ như đề xuất của PC001, chưa phải kết quả xác nhận rằng nguồn dữ liệu hỗ trợ lấy mẫu hàng giờ.
+trong đó \\(\\relax i\\) là mã bệnh nhân, \\(\\relax e\_i\\) là encounter, còn \\(\\relax t\_{i,k}\\) là landmark thứ \\(\\relax k\\) của người đó. Cửa sổ quan sát là \\(\[t-24\\text{ giờ},t\]\\); chân trời outcome là \\((t,t+6\\text{ giờ}\]\\). Điểm cuối cửa sổ quan sát chạm đúng landmark. Chân trời bắt đầu sau landmark, nhờ vậy một sự kiện đúng tại \\(\\relax t\\) không bị tính vào tương lai theo định nghĩa này. Các mốc được giữ như đề xuất của PC001, chưa phải kết quả xác nhận rằng nguồn dữ liệu hỗ trợ lấy mẫu hàng giờ.
 
 ### Ví dụ thời gian giả định
 
@@ -139,7 +139,7 @@ Tôi thêm hai hàng vào bảng: **event occurrence** và **outcome ascertainme
 
 ## Nhãn dương, nhãn âm, và theo dõi chưa đủ
 
-Với một outcome nhị phân trong cửa sổ sáu giờ, trường hợp dương có thể định nghĩa là một biến cố đủ tiêu chuẩn được xác nhận trong $(t,t+6\text{ giờ}]$. Nhưng một trường hợp không có biến cố được ghi trong bảng chưa chắc là âm. Để gán âm, dữ liệu phải cho phép xác định rằng người đó được theo dõi đủ theo estimand đã chọn, không chỉ là ta không nhìn thấy một sự kiện trong phần dữ liệu còn lại. Việc xác định ai tham gia, predictor nào có sẵn, outcome được đo thế nào và phân tích ra sao là các phần cốt yếu khi báo cáo và thẩm định mô hình dự báo.
+Với một outcome nhị phân trong cửa sổ sáu giờ, trường hợp dương có thể định nghĩa là một biến cố đủ tiêu chuẩn được xác nhận trong \\((t,t+6\\text{ giờ}\]\\). Nhưng một trường hợp không có biến cố được ghi trong bảng chưa chắc là âm. Để gán âm, dữ liệu phải cho phép xác định rằng người đó được theo dõi đủ theo estimand đã chọn, không chỉ là ta không nhìn thấy một sự kiện trong phần dữ liệu còn lại. Việc xác định ai tham gia, predictor nào có sẵn, outcome được đo thế nào và phân tích ra sao là các phần cốt yếu khi báo cáo và thẩm định mô hình dự báo.
 
 Một vài trường hợp cho thấy vì sao PC001 chưa thể điền một nhãn máy móc:
 
@@ -198,8 +198,8 @@ Tôi gom các dòng chưa thống nhất vào một khung màu xám:
 | Intended use | Nghiên cứu phương pháp; không dùng cho chăm sóc | Governance, quyền truy cập và phê duyệt cần thiết |
 | Population | Người lớn ở ward ngoài ICU | Định nghĩa tuổi, khu, encounter, lịch sử tối thiểu và exclusions |
 | Prediction unit | Một bệnh nhân tại mỗi landmark giờ | Nguồn có đủ thời gian/vị trí để xác định landmark không |
-| Observation window | $[t-24h,t]$ | Tính khả thi, độ phủ và độ mới của dữ liệu |
-| Horizon | $(t,t+6h]$ | Phù hợp với câu hỏi và độ phân giải sự kiện |
+| Observation window | \\(\\relax \[t-24h,t\]\\) | Tính khả thi, độ phủ và độ mới của dữ liệu |
+| Horizon | \\(\\relax (t,t+6h\]\\) | Phù hợp với câu hỏi và độ phân giải sự kiện |
 | Outcome | Lần chuyển ICU ngoài kế hoạch đầu tiên | Định nghĩa planned/unplanned, timestamp, ascertainment, reference standard |
 | Follow-up | Chưa chốt estimand cho censoring/competing events | Discharge, death, other transfer, unknown location, loss to follow-up |
 | Evaluation | Nhóm theo patient; cân nhắc holdout thời gian nếu khả thi | Dataset, cỡ mẫu, phụ thuộc landmark, mục tiêu transport |
