@@ -192,7 +192,7 @@ d\_M^2(\\mathbf{x},\\mathbf{y})
 \\Sigma^{-1}(\\mathbf{x}-\\mathbf{y}).
 $$
 
-Lấy căn bậc hai cho khoảng cách \\(\\kern0pt d\_M\\). Nếu so sánh một điểm với trung bình \\(\\boldsymbol{\\mu}\\), dùng \\(\\mathbf{x}-\\boldsymbol{\\mu}\\) thay cho hiệu hai điểm. Ma trận nghịch đảo làm thay đổi trọng số theo phương sai và hiệp phương sai trong mẫu tham chiếu. Công thức cần ma trận khả nghịch; nếu có cột dư thừa tuyến tính hoặc ít hàng hơn số chiều, ma trận có thể không khả nghịch. Khi đó phải chọn một cách xử lý được biện minh, như giảm chiều hoặc ước lượng có điều chuẩn; không thể âm thầm dùng nghịch đảo như thể luôn tồn tại.
+Lấy căn bậc hai cho khoảng cách \\(\\kern0pt d\_M\\). Nếu so sánh một điểm với trung bình \\(\\pmb{\\mu}\\), dùng \\(\\mathbf{x}-\\pmb{\\mu}\\) thay cho hiệu hai điểm. Ma trận nghịch đảo làm thay đổi trọng số theo phương sai và hiệp phương sai trong mẫu tham chiếu. Công thức cần ma trận khả nghịch; nếu có cột dư thừa tuyến tính hoặc ít hàng hơn số chiều, ma trận có thể không khả nghịch. Khi đó phải chọn một cách xử lý được biện minh, như giảm chiều hoặc ước lượng có điều chuẩn; không thể âm thầm dùng nghịch đảo như thể luôn tồn tại.
 
 Trong ví dụ, định thức của \\(\\kern0pt S\\) là \\(\\kern0pt 16/9\\), nên:
 
