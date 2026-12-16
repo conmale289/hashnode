@@ -46,7 +46,7 @@ trong đó $C$ là số channel, $H$ là chiều cao và $W$ là chiều rộng.
 
 Tôi vẽ ma trận 4×4, mỗi ô là một số khác nhau để vị trí không thể bị che lấp:
 
-$$X=\begin{bmatrix}1&2&3&4\\5&6&7&8\\9&10&11&12\\13&14&15&16\end{bmatrix}, \qquad K=\begin{bmatrix}1&2\\3&4\end{bmatrix}.$$
+$$X=\begin{bmatrix}1&2&3&4\\\\5&6&7&8\\\\9&10&11&12\\\\13&14&15&16\end{bmatrix}, \qquad K=\begin{bmatrix}1&2\\\\3&4\end{bmatrix}.$$
 
 Kernel bất đối xứng rất hữu ích: nếu ta đảo nó, kết quả có thể đổi. Với valid cross-correlation, cửa sổ đầu tiên là góc trên trái. Ô output tương ứng là
 
@@ -54,7 +54,7 @@ $$Y_{0,0}=1\cdot1+2\cdot2+5\cdot3+6\cdot4=44.$$
 
 Nếu gọi convolution theo nghĩa toán học, ta đảo kernel theo cả hai chiều:
 
-$$K^{\mathrm{flip}}=\begin{bmatrix}4&3\\2&1\end{bmatrix}.$$
+$$K^{\mathrm{flip}}=\begin{bmatrix}4&3\\\\2&1\end{bmatrix}.$$
 
 Cùng cửa sổ ấy cho
 
@@ -130,7 +130,7 @@ Minh tưởng tượng tensor chỉ là một tấm ma trận xám. Tôi thêm c
 
 Tôi viết công thức nhiều channel để Minh thấy vì sao một feature map không chỉ là một cửa sổ phẳng:
 
-$$Y_{n,o,p,q}=b_o+\sum_{c=1}^{C_{in}}\sum_{i=0}^{K_h-1}\sum_{j=0}^{K_w-1}W_{o,c,i,j}\,X_{n,c,\,pS+i-P,\,qS+j-P}.$$ 
+$$Y_{n,o,p,q}=b_o+\sum_{c=1}^{C_{in}}\sum_{i=0}^{K_h-1}\sum_{j=0}^{K_w-1}W_{o,c,i,j}\cdot X_{n,c,pS+i-P,qS+j-P}.$$ 
 
 Các chỉ số ngoài biên phải được xử lý theo policy padding; trong ví dụ zero padding, chúng trở thành số 0. $o$ là output channel, $c$ là input channel, còn $p,q$ là tọa độ không gian. Một output channel có cả một lát kernel cho từng input channel, cộng tất cả đóng góp rồi cộng bias riêng của nó. Vì vậy, khi $C_{in}=3$ và $C_{out}=16$, số map đầu ra là 16 chứ không phải ba; còn “ba” có ý nghĩa gì vẫn là câu hỏi của object contract.
 
